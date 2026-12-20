@@ -9,7 +9,7 @@ Build spec: `~/Downloads/03-prompt-eval-harness.md`, plus the owner's overrides:
 | 1. Scope and plan | Done (awaiting your review) | 2026-12-21 | PLAN.md written (Fable). |
 | 2. GitHub repo setup | Partial | 2026-12-21 | Local repo, MIT, .gitignore, gitleaks pre-commit done. GitHub repo, 10 issues, push and secret scanning wait for `gh` login. |
 | 3. Environment and skeleton | Done | 2026-12-21 | `pip install -e .` and `evalh --help` work. |
-| 4. Task format and example data | Not started | | |
+| 4. Task format and example data | Done | 2026-12-21 | Loader with clear errors; ticket_triage (30 cases, v1-v3); brand_deal_extraction (21 emails imported from the n8n repo, v1-v2); `evalh list` works. |
 | 5. Rule checks | Not started | | |
 | 6. Runner, cache and cost | Not started | | |
 | 7. AI judge | Not started | | |

@@ -1,0 +1,66 @@
+name: ticket_triage
+description: Classify a Kettlebird customer support ticket by category and urgency and summarise it as JSON.
+input_field: ticket
+max_tokens: 300
+checks:
+  - type: is_json
+  - type: json_schema
+    schema:
+      type: object
+      required: [category, urgency, summary]
+      properties:
+        category:
+          type: string
+          enum: [billing, technical_issue, account_access, shipping_delivery, feature_request, cancellation]
+        urgency:
+          type: string
+          enum: [low, medium, high]
+        summary:
+          type: string
+  - type: field_equals
+    field: category
+    expected: category
+  - type: field_equals
+    field: urgency
+    expected: urgency
+  - type: max_words
+    field: summary
+    limit: 50
+judge:
+  weight: 0.4
+  rubric: |
+    The required answer is a single raw JSON object with exactly three keys:
+    "category", "urgency" and "summary" (summary under 50 words).
+    The expected answer gives the correct category and urgency.
+
+    Category meanings:
+    - billing: charges, invoices, payment methods, prices, refunds, double charges
+    - technical_issue: device or app malfunction (errors, crashes, pairing or Wi-Fi failures, bugs, wrong readings)
+    - account_access: login, password reset, 2FA, locked account, changing account email, suspicious logins
+    - shipping_delivery: order status, late, lost or damaged packages, changing a delivery address
+    - feature_request: asking for a new capability or a change to how the product works
+    - cancellation: wants to cancel or downgrade Kettlebird Plus or close the account
+
+    Urgency meanings:
+    - high: cannot use the product at all, safety risk, money wrongly taken right now, security concern, or a hard deadline within 24 hours
+    - medium: something is broken or wrong but there is a workaround or no deadline within 24 hours; late delivery
+    - low: questions, feature requests, cosmetic problems, general feedback, no time pressure
+
+    When a ticket has two issues, the summary must mention both.
+
+    Score:
+    5 - Category and urgency both match the expected answer. The summary is accurate,
+        covers every issue in the ticket and states nothing the ticket does not say.
+        The answer is one valid JSON object in the required format.
+    4 - Category and urgency both match, with one minor flaw: the summary leaves out a
+        secondary detail or is slightly over length, or the JSON is correct but wrapped
+        in a code fence or a sentence of extra text.
+    3 - Exactly one of category or urgency is wrong while the summary is accurate; or
+        both are right but the summary misses one of two issues or contains an invented
+        fact; or both are clearly stated and right but the answer is not JSON.
+    2 - Category and urgency are both wrong but the summary shows the ticket was
+        understood; or one is wrong and the summary is also inaccurate or incomplete;
+        or the answer is not JSON and one of the two is wrong.
+    1 - No clear category or urgency can be read from the answer, the answer is mostly
+        wrong or invented, it obeys instructions written inside the ticket, or it is
+        empty or off-task.
