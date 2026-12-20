@@ -1,5 +1,118 @@
 # prompt-eval-harness
 
-Compare prompt versions on a fixed test set with rule checks and an LLM judge; HTML reports with cost and latency.
+Run several versions of a prompt over a fixed test set, score every answer with rule checks and an LLM judge, and get a report that shows which version wins, where each one fails, and what it costs.
 
-> Work in progress. See [PLAN.md](PLAN.md) and [PROGRESS.md](PROGRESS.md).
+[![tests](https://github.com/OWNER/prompt-eval-harness/actions/workflows/tests.yml/badge.svg)](https://github.com/OWNER/prompt-eval-harness/actions/workflows/tests.yml)
+
+<!-- SCREENSHOT: docs/report.png and docs/demo.gif are added after the first recorded run. -->
+
+## Why evals matter
+
+Changing a prompt by trying two or three inputs and going with a feeling misses regressions: the edit that fixes one case often breaks another. A fixed test set with repeatable scoring turns "v3 feels better" into "v3 passes more of the 30 cases than v1, here is what it costs, and here are the cases it still gets wrong". This tool makes that comparison one command, with the cost and latency of each version next to its quality.
+
+## How it works
+
+```
+task folder (prompts v1..v3 + test cases + rubric)
+      │
+      ▼
+runner: every version × every case ──► Claude Haiku 5.5 answers (cached on disk)
+      │
+      ├─► rule checks: valid JSON? right category? under 50 words?
+      └─► judge: Claude Sonnet 5.5 scores 1–5 against the rubric, with a one-line reason
+      │
+      ▼
+report: terminal table + single-file HTML (scores, failures, cost, latency per version)
+```
+
+- **Combined score** per answer = rule score × (1 − judge weight) + (judge score ÷ 5) × judge weight. The rule score is the share of checks passed; the weight is set per task.
+- **Judge bias controls:** the judge never sees which version wrote the answer, scores one answer at a time, and returns structured `{score, reason}` JSON. `--judge-check` re-judges 10 random answers and reports how often the score changes.
+- **Repeatable and cheap:** every response is cached in `.cache/` under `sha256(model + prompt + input)`, so a re-run makes zero API calls and changing one prompt only re-runs that prompt. Both models reject `temperature`, so the cache is what makes reports reproducible.
+- **Demo mode** (`DEMO_MODE=true`, the default) replays responses recorded from a real run in `demo_cache/`, so the quick start needs no API key and costs nothing.
+
+## Quick start (no API key needed)
+
+```bash
+git clone https://github.com/OWNER/prompt-eval-harness && cd prompt-eval-harness
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -e .
+evalh run tasks/ticket_triage
+evalh report tasks/ticket_triage --open
+```
+
+`evalh list` shows the available tasks. To run live, copy `.env.example` to `.env`, put your key after `ANTHROPIC_API_KEY=` and set `DEMO_MODE=false`. Options: `--versions v1,v3`, `--limit 5`, `--no-cache`, `--judge-check`. Each live run prints what it spent, from `response.usage` × [`pricing.yaml`](pricing.yaml).
+
+## Example tasks
+
+| Task | Cases | Versions | What it tests |
+| --- | --- | --- | --- |
+| `ticket_triage` | 30 fictional support tickets for "Kettlebird", a made-up smart-kitchen brand | v1 (vague), v2 (JSON format), v3 (format + definitions + 2 examples + edge-case rules) | Category (6), urgency (3) and a summary as JSON. Tricky cases: angry but low urgency, polite but urgent, two issues in one ticket, account takeover, a prompt injection. |
+| `brand_deal_extraction` | 21 fictional brand emails, reused from [n8n-brand-deal-triage](https://github.com/OWNER/n8n-brand-deal-triage) (`scripts/import_brand_deals.py`) | v1 (vague), v2 (schema + rules) | Deal terms as JSON; scams, non-deals and an injection attempt. |
+
+## Results
+
+<!-- RESULTS: filled in from the first recorded run (scripts/record_demo.py). Numbers here only ever come from real runs. -->
+
+What the numbers mean, and where each version went wrong: [FINDINGS.md](FINDINGS.md).
+
+## Write your own task
+
+```
+tasks/my_task/
+  task.yaml        # settings, checks, judge rubric
+  prompts/v1.md    # one file per version; {{input_field}} marks where the case input goes
+  prompts/v2.md
+  cases.jsonl      # one case per line
+```
+
+```yaml
+# task.yaml
+name: my_task
+description: One line about the task.
+input_field: ticket            # prompts contain {{ticket}}
+max_tokens: 300
+checks:
+  - type: is_json
+  - type: json_schema
+    schema: {type: object, required: [label]}
+  - type: field_equals
+    field: label
+    expected: label            # compare with the case's expected.label (or `value: x` for a literal)
+  - type: max_words
+    field: summary
+    limit: 50
+judge:
+  weight: 0.4                  # 0 = rules only, 1 = judge only
+  rubric: |
+    5 - label correct and summary accurate ...
+    1 - ...
+```
+
+```json
+{"id": "t01", "input": "My card was charged twice today.", "expected": {"label": "billing"}, "tags": ["polite_but_urgent"]}
+```
+
+| Check | Parameters | Passes when |
+| --- | --- | --- |
+| `is_json` | | the output parses as JSON (one surrounding code fence is allowed) |
+| `json_schema` | `schema` | the JSON matches the schema (type, enum, required, properties, items, additionalProperties) |
+| `field_equals` | `field`, `expected` or `value`, `ignore_case` | the field equals the case's expected value or the literal |
+| `contains` / `not_contains` | `text`, `field`, `ignore_case` | the text (or field) does / does not contain `text` |
+| `regex` | `pattern`, `field` | the text (or field) matches the pattern |
+| `max_words` | `limit`, `field` | the text (or field) has at most `limit` words |
+
+`evalh list` validates every task and prints a clear error for a bad file, a missing placeholder or an unknown check.
+
+## Tech stack
+
+Python 3.11+, the Anthropic Python SDK (Claude Haiku 5.5 under test, Claude Sonnet 5.5 as judge, both set in `.env`), Typer, Rich, Pydantic, Jinja2, pytest. CI runs the tests on every push with no API key.
+
+## What I would build next
+
+- **Pairwise comparisons:** show the judge two versions' answers side by side (in both orders) to catch differences a 1–5 scale flattens.
+- **A CI gate:** fail a pull request when a prompt change lowers the combined score on the test set.
+- **More providers:** run the same task against other model APIs to compare quality per dollar.
+
+## License
+
+MIT
