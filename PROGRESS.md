@@ -14,7 +14,7 @@ Build spec: `~/Downloads/03-prompt-eval-harness.md`, plus the owner's overrides:
 | 6. Runner, cache and cost | Done (live check waits for your key) | 2026-12-21 | 4 concurrent calls, SDK retries 429/5xx with backoff, sha256 cache, demo replay, cost from usage x pricing.yaml. Cache-hit, demo, retry and cost tests pass with a mocked client. Live run not done: no API key by design. |
 | 7. AI judge | Done (live check waits for your key) | 2026-12-21 | Sonnet 5.5 judge with structured {score, reason}, blind to version, cached; `--judge-check`; combined score; invalid-JSON fallback. 84 tests pass. |
 | 8. Report | Done (example report waits for a real run) | 2026-12-21 | Rich table with best version in bold; single-file HTML (winner, 3 key numbers, bars, failures-by-check, click-to-expand grid, cost/latency). Layout checked at 1280px on a synthetic preview. `docs/example_report.html` is copied after the first real run. |
-| 9. Tests, CI and findings | Not started | | |
+| 9. Tests, CI and findings | Partial | 2026-12-21 | 92 tests, 98% coverage on evalh/. GitHub Actions workflow (3.11 and 3.14, demo mode, no key) committed; green check waits for the push. FINDINGS.md headings ready for you to write. |
 | 10. README and publishing | Not started | | |
 
 ## Waiting on the owner (morning list)
