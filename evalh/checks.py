@@ -158,6 +158,16 @@ def max_words(output: str, answer: dict, limit: int, field: str | None = None) -
     return words <= limit, f"{words} words (limit {limit})"
 
 
+def _unknown_types(schema) -> list:
+    if not isinstance(schema, dict):
+        return []
+    names = schema.get("type", [])
+    found = [t for t in (names if isinstance(names, list) else [names]) if t not in _TYPES]
+    for sub in [*schema.get("properties", {}).values(), schema.get("items")]:
+        found += _unknown_types(sub)
+    return found
+
+
 def validate_check(type_: str, params: dict) -> str | None:
     """Why a check config from task.yaml is unusable, or None if it is fine."""
     fn = CHECKS.get(type_)
@@ -167,6 +177,19 @@ def validate_check(type_: str, params: dict) -> str | None:
         inspect.signature(fn).bind("output", {}, **params)
     except TypeError as e:
         return f"bad parameters ({e})"
+    if "pattern" in params:
+        try:
+            re.compile(params["pattern"])
+        except re.error as e:
+            return f"invalid regex ({e})"
+    if "limit" in params and (isinstance(params["limit"], bool) or not isinstance(params["limit"], int)):
+        return "'limit' must be a whole number"
+    if "schema" in params:
+        if not isinstance(params["schema"], dict):
+            return "'schema' must be a mapping"
+        unknown = _unknown_types(params["schema"])
+        if unknown:
+            return f"unknown schema type(s) {unknown}; use {sorted(_TYPES)}"
     if type_ == "field_equals" and ("expected" in params) == ("value" in params):
         return "give exactly one of 'expected' (a key of the case's expected answer) or 'value'"
     return None

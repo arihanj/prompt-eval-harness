@@ -29,7 +29,7 @@ evalh = "evalh.cli:app"
 packages = ["evalh"]
 
 [tool.setuptools.package-data]
-evalh = ["*.md", "templates/*"]
+evalh = ["*.md", "*.yaml", "templates/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

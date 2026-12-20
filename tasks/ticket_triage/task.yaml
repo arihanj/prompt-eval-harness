@@ -25,7 +25,7 @@ checks:
     expected: urgency
   - type: max_words
     field: summary
-    limit: 50
+    limit: 49   # the prompts ask for under 50 words
 judge:
   weight: 0.4
   rubric: |

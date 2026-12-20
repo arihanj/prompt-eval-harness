@@ -15,11 +15,15 @@ Build spec: `~/Downloads/03-prompt-eval-harness.md`, plus the owner's overrides:
 | 7. AI judge | Done (live check waits for your key) | 2026-12-21 | Sonnet 5.5 judge with structured {score, reason}, blind to version, cached; `--judge-check`; combined score; invalid-JSON fallback. 84 tests pass. |
 | 8. Report | Done (example report waits for a real run) | 2026-12-21 | Rich table with best version in bold; single-file HTML (winner, 3 key numbers, bars, failures-by-check, click-to-expand grid, cost/latency). Layout checked at 1280px on a synthetic preview. `docs/example_report.html` is copied after the first real run. |
 | 9. Tests, CI and findings | Partial | 2026-12-21 | 92 tests, 98% coverage on evalh/. GitHub Actions workflow (3.11 and 3.14, demo mode, no key) committed; green check waits for the push. FINDINGS.md headings ready for you to write. |
-| 10. README and publishing | Not started | | |
+| 10. README and publishing | Partial | 2026-12-21 | README written (quick start, task format, roadmap); fresh clone with no .env installs and passes 92 tests; independent review done. Results table, screenshot and going public wait for the morning steps. |
 
 ## Waiting on the owner (morning list)
 
-1. Log in to GitHub: `gh auth login --web --git-protocol https` (then I create the private repo, issues, and push).
-2. Turn on Secret scanning and Push protection in the repo settings.
-3. Put your key in `.env` and run `python scripts/record_demo.py` once (records the demo cache and the real numbers for the README).
-4. Write FINDINGS.md in your own words, record `docs/demo.gif`, approve going public.
+Do these in order; Claude does everything in between.
+
+1. **GitHub login** (2 min): run `gh auth login --web --git-protocol https`, paste the code in the browser, approve. Then Claude creates the private repo `prompt-eval-harness` (description + topics), pushes `main`, opens the 10 phase issues and closes the finished ones, and fills in the `OWNER` placeholders in README.md.
+2. **Secret scanning** (1 min): repo Settings → Code security → turn on Secret scanning and Push protection.
+3. **Record the demo** (2 min): put your key after `ANTHROPIC_API_KEY=` in `.env` (Claude creates it from `.env.example`; it is git-ignored), then run `python scripts/record_demo.py`. Claude then commits `demo_cache/`, copies `docs/example_report.html` and `docs/ticket_triage_run.json`, takes `docs/report.png`, and writes the README results table from those real numbers.
+4. **Demo GIF**: screen-record `evalh run tasks/ticket_triage` then `evalh report tasks/ticket_triage --open` and save it as `docs/demo.gif`.
+5. **FINDINGS.md**: write 3 to 5 sentences per heading, in your own words, with numbers from the report.
+6. **Going public**: Claude runs the final checks (history scan, fresh-clone quick start, CI green) and asks you; only on your yes does the repo go public. Then: social preview image, pin the repo, resume line.

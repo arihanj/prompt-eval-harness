@@ -69,7 +69,8 @@ def render_html(run: RunResult) -> str:
         failures=failures,
         answered=answered,
         grid=[{"case": c, "cells": [_cell(cells.get((v, c["id"]))) for v in run.versions]} for c in run.cases],
-        judge_cost=sum(r.judge_cost_usd for r in run.results),
+        judge_cost=sum(r.judge_cost_usd for r in run.results) + (run.judge_check or {}).get("cost_usd", 0),
+        total_errors=sum(1 for r in run.results if r.error),
         pct=lambda x: "-" if x is None else f"{x:.0%}",
         ms=lambda x: "-" if x is None else f"{x:,.0f} ms",
     )

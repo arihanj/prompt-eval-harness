@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-PRICING_FILE = Path(__file__).resolve().parent.parent / "pricing.yaml"
+PRICING_FILE = Path(__file__).resolve().parent / "pricing.yaml"
 
 
 @lru_cache

@@ -50,6 +50,7 @@
 
   {% if best %}
   <p class="winner"><b>{{ best.version }}</b> wins with a combined score of <b>{{ "%.2f"|format(best.combined) }}</b>{% if first and first.version != best.version and first.combined is not none %}, up from {{ "%.2f"|format(first.combined) }} for {{ first.version }}{% endif %}.</p>
+  {% if total_errors %}<p class="note fail">{{ total_errors }} answers errored and are left out of the scores, so versions may be compared on different cases.</p>{% endif %}
   <div class="kpis">
     <div class="kpi"><div class="num">{{ pct(best.pass_rate) }}</div><div class="label">cases passing every rule check with {{ best.version }}{% if first and first.version != best.version %} ({{ pct(first.pass_rate) }} with {{ first.version }}){% endif %}</div></div>
     <div class="kpi"><div class="num">{{ "-" if best.judge is none else "%.1f"|format(best.judge) }}<span class="label"> / 5</span></div><div class="label">average judge score for {{ best.version }}{% if first and first.version != best.version and first.judge is not none %} ({{ "%.1f"|format(first.judge) }} for {{ first.version }}){% endif %}</div></div>

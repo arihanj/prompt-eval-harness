@@ -51,7 +51,8 @@ judge:
     - Newsletters, receipts and other non-offers: is_deal false, brand and budget_usd
       null, priority low, red_flags empty.
     - Red flags (an upfront fee, payment in gift cards, perpetual or unlimited rights
-      for a tiny fee, pay-to-play, free product only with no cash, a sender domain
+      for a tiny fee, pay-to-play, free product or commission only with no guaranteed
+      fee, a sender domain
       that does not match the brand) must each appear in red_flags, and the priority
       must then be low.
     - A clean offer has an empty red_flags list.

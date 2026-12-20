@@ -102,6 +102,13 @@ def test_judge_call_error_is_reported(tmp_path):
     assert verdict.score is None and verdict.reason.startswith("judge error: no recorded response")
 
 
+def test_weight_zero_skips_the_judge(tmp_path):
+    task = load_task(make_task(tmp_path, yaml_text=TASK_YAML.replace("weight: 0.4", "weight: 0"), cases=CASES))
+    fake = FakeClient()
+    run = run_task(task, Caller(demo=False, client=fake, cache_dir=tmp_path / "c"), HAIKU, SONNET)
+    assert fake.judge_calls == [] and all(r.judge_score is None and r.combined == 1.0 for r in run.results)
+
+
 def test_judge_is_cached(task, tmp_path):
     fake = FakeClient()
     run_task(task, Caller(demo=False, client=fake, cache_dir=tmp_path), HAIKU, SONNET, concurrency=1)
@@ -116,7 +123,10 @@ def test_judge_check_reports_score_changes(task, tmp_path):
     run = run_task(task, caller, HAIKU, SONNET, concurrency=1)  # sequential, so the call numbering is fixed
     check = judge_check(caller, SONNET, task.config.judge.rubric, task.cases, run.results, n=10)
     assert (check["sampled"], check["compared"], check["changed"], check["max_change"]) == (6, 6, 6, 2)
+    assert check["spent_usd"] == pytest.approx(3 * (900 * 2 + 80 * 10) / 1e6)  # 3 fresh calls; repeats came from cache
+    assert check["cost_usd"] == pytest.approx(6 * (900 * 2 + 80 * 10) / 1e6)
     # Fixed seed and cached re-judgements: a second check replays without new calls.
     calls = len(fake.judge_calls)
-    assert judge_check(caller, SONNET, task.config.judge.rubric, task.cases, run.results, n=10) == check
+    replay = judge_check(caller, SONNET, task.config.judge.rubric, task.cases, run.results, n=10)
+    assert replay["spent_usd"] == 0 and {**replay, "spent_usd": check["spent_usd"]} == check
     assert len(fake.judge_calls) == calls

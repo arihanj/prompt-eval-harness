@@ -88,8 +88,13 @@ def run(
         console.print(f"Judge check: score changed on {jc['changed']} of {jc['compared']} re-judged answers "
                       f"(largest change {jc['max_change']} point(s)).")
     rs = result.results
-    full = sum(r.cost_usd + r.judge_cost_usd for r in rs)
-    spent = sum(r.cost_usd * (not r.cached) + r.judge_cost_usd * (not r.judge_cached) for r in rs)
+    errors = [r for r in rs if r.error]
+    if errors:
+        hint = " Some answers are not in demo_cache/: re-record with scripts/record_demo.py." if any(r.error == DEMO_MISS for r in errors) else ""
+        console.print(f"[yellow]{len(errors)} answers failed and are left out of the scores, so versions may be compared on different cases.{hint}[/yellow]")
+    jc = result.judge_check or {}
+    full = sum(r.cost_usd + r.judge_cost_usd for r in rs) + jc.get("cost_usd", 0)
+    spent = sum(r.cost_usd * (not r.cached) + r.judge_cost_usd * (not r.judge_cached) for r in rs) + jc.get("spent_usd", 0)
     mode = "Demo mode: replayed, no API calls" if demo else f"Live: {result.api_calls} API calls, {sum(r.cached for r in rs)} answers from cache"
     console.print(f"{mode}. {result.seconds:.1f}s. Spent ${0 if demo else spent:.4f} this run; "
                   f"a full uncached run costs ${full:.4f}. Saved {path}")

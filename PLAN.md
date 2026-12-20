@@ -25,6 +25,8 @@ Every response is cached on disk in `.cache/`, keyed by `sha256(model + prompt +
 
 ## Phases
 
+Live status: [PROGRESS.md](PROGRESS.md).
+
 - [x] 0. Machine setup
 - [x] 1. Scope and plan
 - [ ] 2. GitHub repo setup

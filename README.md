@@ -40,7 +40,7 @@ evalh run tasks/ticket_triage
 evalh report tasks/ticket_triage --open
 ```
 
-`evalh list` shows the available tasks. To run live, copy `.env.example` to `.env`, put your key after `ANTHROPIC_API_KEY=` and set `DEMO_MODE=false`. Options: `--versions v1,v3`, `--limit 5`, `--no-cache`, `--judge-check`. Each live run prints what it spent, from `response.usage` × [`pricing.yaml`](pricing.yaml).
+`evalh list` shows the available tasks. To run live, copy `.env.example` to `.env`, put your key after `ANTHROPIC_API_KEY=` and set `DEMO_MODE=false`. Options: `--versions v1,v3`, `--limit 5`, `--no-cache`, `--judge-check`. Each live run prints what it spent, from `response.usage` × [`pricing.yaml`](evalh/pricing.yaml).
 
 ## Example tasks
 
@@ -82,7 +82,7 @@ checks:
     field: summary
     limit: 50
 judge:
-  weight: 0.4                  # 0 = rules only, 1 = judge only
+  weight: 0.4                  # 0 = rules only (no judge calls), 1 = judge only
   rubric: |
     5 - label correct and summary accurate ...
     1 - ...

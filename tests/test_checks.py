@@ -133,6 +133,13 @@ def test_run_checks_and_rule_score():
         ("max_words", {"limit": 5, "colour": "red"}, "bad parameters"),
         ("field_equals", {"field": "a"}, "exactly one of"),
         ("field_equals", {"field": "a", "value": 1, "expected": "a"}, "exactly one of"),
+        ("regex", {"pattern": "(unclosed"}, "invalid regex"),
+        ("max_words", {"limit": "50"}, "whole number"),
+        ("max_words", {"limit": True}, "whole number"),
+        ("json_schema", {"schema": {"type": "object", "properties": {"a": {"type": "str"}}}}, "unknown schema type(s) ['str']"),
+        ("json_schema", {"schema": {"type": "array", "items": {"type": ["string", "int"]}}}, "['int']"),
+        ("json_schema", {"schema": "object"}, "must be a mapping"),
+        ("json_schema", {"schema": SCHEMA}, None),
     ],
 )
 def test_validate_check(type_, params, problem):

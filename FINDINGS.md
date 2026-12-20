@@ -1,6 +1,6 @@
 # Findings
 
-What the evaluation showed, in my own words, with numbers from the latest run (`reports/ticket_triage_latest.json` and the HTML report).
+What the evaluation showed, in my own words, with numbers from the recorded run ([docs/example_report.html](docs/example_report.html) and [docs/ticket_triage_run.json](docs/ticket_triage_run.json)).
 
 ## Where v1 failed
 

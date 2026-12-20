@@ -167,7 +167,7 @@ def _run_one(task: Task, caller: Caller, subject_model: str, judge_model: str | 
     result.checks = run_checks(call.output, case.expected, task.config.checks)
     result.rule_score = rule_score(result.checks)
     result.combined = result.rule_score
-    if judge_model and task.config.judge:
+    if judge_model and task.config.judge and task.config.judge.weight > 0:
         verdict = judge_one(caller, judge_model, task.config.judge.rubric, case, call.output)
         result.judge_score, result.judge_reason = verdict.score, verdict.reason
         result.judge_cost_usd, result.judge_cached = verdict.cost_usd, verdict.cached

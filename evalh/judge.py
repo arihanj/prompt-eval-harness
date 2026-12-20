@@ -74,9 +74,11 @@ def judge_check(caller, model: str, rubric: str, cases: list[Case], results: lis
     by_id = {c.id: c for c in cases}
     judged = [r for r in results if r.judge_score is not None]
     sample = random.Random(seed).sample(judged, min(n, len(judged)))  # fixed seed, so demo mode can replay it
-    rows = []
+    rows, cost, spent = [], 0.0, 0.0
     for r in sample:
         again = judge_one(caller, model, rubric, by_id[r.case_id], r.output, tag="judge-check")
+        cost += again.cost_usd
+        spent += 0 if again.cached else again.cost_usd
         rows.append({"version": r.version, "case_id": r.case_id, "first": r.judge_score, "second": again.score})
     changed = [row for row in rows if row["second"] is not None and row["second"] != row["first"]]
     return {
@@ -84,5 +86,7 @@ def judge_check(caller, model: str, rubric: str, cases: list[Case], results: lis
         "compared": sum(row["second"] is not None for row in rows),
         "changed": len(changed),
         "max_change": max((abs(row["second"] - row["first"]) for row in changed), default=0),
+        "cost_usd": cost,
+        "spent_usd": spent,
         "rows": rows,
     }

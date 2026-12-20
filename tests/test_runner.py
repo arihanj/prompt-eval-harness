@@ -145,6 +145,15 @@ def test_placeholder_key_aborts(tmp_path, monkeypatch):
         Caller(demo=False, cache_dir=tmp_path).call(HAIKU, "hi", 10)
 
 
+def test_corrupt_cache_entry_is_a_miss(tmp_path):
+    from evalh.cache import Cache
+    cache = Cache(tmp_path)
+    cache.put("k", {"output": "x"})
+    assert cache.get("k") == {"output": "x"} and [p.name for p in tmp_path.iterdir()] == ["k.json"]
+    (tmp_path / "k.json").write_text('{"output": "trunc', encoding="utf-8")
+    assert cache.get("k") is None
+
+
 def test_cost_math():
     assert cost_usd(HAIKU, 1_000_000, 1_000_000) == pytest.approx(0.60)
     assert cost_usd("claude-sonnet-5-5", 900, 80) == pytest.approx((900 * 2.00 + 80 * 10.00) / 1e6)

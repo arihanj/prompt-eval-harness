@@ -5,6 +5,7 @@ Usage: python scripts/import_brand_deals.py <path to n8n-brand-deal-triage>
 The emails and the answer key come from that repo. Two fields are mapped to this task's rules
 (prompts/v2.md): budget_usd is null unless the email states US dollars, and priority is
 derived as high = clean offer >= $5,000, medium = other clean offer, low = red flag or non-deal.
+Only is_deal, brand, budget_usd and priority are kept as the answer key.
 """
 import json
 import sys
@@ -26,10 +27,7 @@ def to_expected(answer: dict) -> dict:
         "brand": answer["brand"] if deal else None,
         "budget_usd": budget,
         "priority": priority,
-        "red_flags": flags,
-        "deliverables": "; ".join(answer.get("deliverables") or []) or None,
-        "deadline": answer.get("deadline"),
-    }
+    }  # only the fields the rubric treats as ground truth; the judge checks the rest against the email
 
 
 def main(src: str) -> None:
