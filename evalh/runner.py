@@ -12,6 +12,7 @@ from pathlib import Path
 from evalh.cache import CACHE_DIR, DEMO_DIR, Cache, cache_key
 from evalh.checks import CheckResult, rule_score, run_checks
 from evalh.cost import cost_usd
+from evalh.judge import combined_score, judge_one
 from evalh.loader import Case, Task
 
 CONCURRENCY = 4
@@ -124,6 +125,7 @@ class CaseResult:
     cost_usd: float = 0.0
     judge_cost_usd: float = 0.0
     cached: bool = False
+    judge_cached: bool = False
 
 
 @dataclass
@@ -165,6 +167,11 @@ def _run_one(task: Task, caller: Caller, subject_model: str, judge_model: str | 
     result.checks = run_checks(call.output, case.expected, task.config.checks)
     result.rule_score = rule_score(result.checks)
     result.combined = result.rule_score
+    if judge_model and task.config.judge:
+        verdict = judge_one(caller, judge_model, task.config.judge.rubric, case, call.output)
+        result.judge_score, result.judge_reason = verdict.score, verdict.reason
+        result.judge_cost_usd, result.judge_cached = verdict.cost_usd, verdict.cached
+        result.combined = combined_score(result.rule_score, verdict.score, task.config.judge.weight)
     return result
 
 

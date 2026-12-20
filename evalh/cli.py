@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from rich.console import Console
 from rich.table import Table
 
+from evalh.judge import judge_check as check_judge
 from evalh.loader import TaskError, find_tasks, load_task
 from evalh.runner import DEMO_MISS, Caller, RunAborted, run_task
 
@@ -58,6 +59,7 @@ def run(
     versions: str = typer.Option(None, help="Comma-separated versions to run, e.g. v1,v3"),
     limit: int = typer.Option(None, help="Only run the first N cases"),
     no_cache: bool = typer.Option(False, "--no-cache", help="Ignore cached responses (live mode only)"),
+    judge_check: bool = typer.Option(False, "--judge-check", help="Re-judge 10 random answers and report how often the score changes"),
 ) -> None:
     """Run every prompt version of TASK over its cases, then score them."""
     from evalh.report import print_summary
@@ -68,6 +70,9 @@ def run(
     try:
         result = run_task(t, caller, subject_model, judge_model if t.config.judge else None,
                           versions=versions.split(",") if versions else None, limit=limit)
+        if judge_check and t.config.judge:
+            result.judge_check = check_judge(caller, judge_model, t.config.judge.rubric, t.cases, result.results)
+            result.api_calls = caller.api_calls
     except RunAborted as e:
         console.print(f"[red]{e}[/red]")
         raise typer.Exit(1) from None
@@ -77,12 +82,16 @@ def run(
         raise typer.Exit(1)
     path = result.save(REPORTS_DIR / f"{t.name}_latest.json")
     print_summary(result)
-    cached = sum(r.cached for r in result.results)
-    subject_cost = sum(r.cost_usd for r in result.results)
-    judge_cost = sum(r.judge_cost_usd for r in result.results)
-    mode = "Demo mode (replayed, no API calls)" if demo else f"Live: {result.api_calls} API calls, {cached} answers from cache"
-    console.print(f"{mode}. {result.seconds:.1f}s. Cost ${subject_cost + judge_cost:.4f} "
-                  f"(model under test ${subject_cost:.4f}, judge ${judge_cost:.4f}). Saved {path}")
+    if result.judge_check:
+        jc = result.judge_check
+        console.print(f"Judge check: score changed on {jc['changed']} of {jc['compared']} re-judged answers "
+                      f"(largest change {jc['max_change']} point(s)).")
+    rs = result.results
+    full = sum(r.cost_usd + r.judge_cost_usd for r in rs)
+    spent = sum(r.cost_usd * (not r.cached) + r.judge_cost_usd * (not r.judge_cached) for r in rs)
+    mode = "Demo mode: replayed, no API calls" if demo else f"Live: {result.api_calls} API calls, {sum(r.cached for r in rs)} answers from cache"
+    console.print(f"{mode}. {result.seconds:.1f}s. Spent ${0 if demo else spent:.4f} this run; "
+                  f"a full uncached run costs ${full:.4f}. Saved {path}")
 
 
 @app.command()

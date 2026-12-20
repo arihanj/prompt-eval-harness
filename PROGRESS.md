@@ -12,7 +12,7 @@ Build spec: `~/Downloads/03-prompt-eval-harness.md`, plus the owner's overrides:
 | 4. Task format and example data | Done | 2026-12-21 | Loader with clear errors; ticket_triage (30 cases, v1-v3); brand_deal_extraction (21 emails imported from the n8n repo, v1-v2); `evalh list` works. |
 | 5. Rule checks | Done | 2026-12-21 | is_json, json_schema, field_equals, contains, not_contains, regex, max_words; validated at load time; 56 tests pass. |
 | 6. Runner, cache and cost | Done (live check waits for your key) | 2026-12-21 | 4 concurrent calls, SDK retries 429/5xx with backoff, sha256 cache, demo replay, cost from usage x pricing.yaml. Cache-hit, demo, retry and cost tests pass with a mocked client. Live run not done: no API key by design. |
-| 7. AI judge | Not started | | |
+| 7. AI judge | Done (live check waits for your key) | 2026-12-21 | Sonnet 5.5 judge with structured {score, reason}, blind to version, cached; `--judge-check`; combined score; invalid-JSON fallback. 84 tests pass. |
 | 8. Report | Not started | | |
 | 9. Tests, CI and findings | Not started | | |
 | 10. README and publishing | Not started | | |
