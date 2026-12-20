@@ -1,0 +1,48 @@
+from evalh.checks import CheckResult
+from evalh.report import best_version, print_summary, render_html, write_html
+from evalh.runner import CaseResult, RunResult, summarize
+
+OK = [CheckResult("is_json", True, "valid JSON")]
+BAD = [CheckResult("is_json", False, "not valid JSON (Expecting value)")]
+
+
+def make_run() -> RunResult:
+    results = [
+        CaseResult("v1", "c1", "<script>alert(1)</script>", None, BAD, 0.0, 2, "Not JSON.", 0.16, 100, 20, 400, 0.00002, 0.001),
+        CaseResult("v1", "c2", "", "APIError: boom", [], None),
+        CaseResult("v2", "c1", '{"a": 1}', None, OK, 1.0, 5, "Correct and complete.", 1.0, 120, 30, 600, 0.00003, 0.001),
+        CaseResult("v2", "c2", '{"a": 2}', None, OK, 1.0, 4, "Summary misses a detail.", 0.92, 120, 30, 800, 0.00003, 0.001),
+    ]
+    cases = [{"id": "c1", "input": "first <b>input</b>", "expected": {}, "tags": ["tricky"]},
+             {"id": "c2", "input": "second input", "expected": {}, "tags": []}]
+    return RunResult(task="demo", description="A demo task.", subject_model="claude-haiku-5-5", judge_model="claude-sonnet-5-5",
+                     demo=False, versions=["v1", "v2"], cases=cases, results=results,
+                     judge_check={"sampled": 2, "compared": 2, "changed": 1, "max_change": 1, "rows": []})
+
+
+def test_summary_rows_and_winner():
+    rows = {r["version"]: r for r in summarize(make_run())}
+    assert rows["v1"]["errors"] == 1 and rows["v1"]["pass_rate"] == 0 and rows["v1"]["combined"] == 0.16
+    assert rows["v2"]["judge"] == 4.5 and rows["v2"]["latency_ms"] == 700 and rows["v2"]["tokens"] == 300
+    assert best_version(list(rows.values())) == "v2"
+    assert best_version([{"version": "v1", "combined": None}]) is None
+
+
+def test_html_report():
+    html = render_html(make_run())
+    assert "<b>v2</b> wins with a combined score of <b>0.96</b>, up from 0.16 for v1." in html
+    assert "<script>alert(1)</script>" not in html and "&lt;script&gt;alert(1)&lt;/script&gt;" in html
+    assert "first &lt;b&gt;input&lt;/b&gt;" in html
+    assert '<td class="num fail">1 / 1</td>' in html  # v1 failed is_json on its one answered case
+    assert "APIError: boom" in html and ">error<" in html
+    assert "4/5. Summary misses a detail." in html
+    assert "changed the score on 1 (largest change 1 point)" in html
+    assert "http://" not in html and "https://" not in html  # self-contained: no CDN or external assets
+
+
+def test_write_html_and_terminal_summary(tmp_path, capsys):
+    path = write_html(make_run(), tmp_path / "reports")
+    assert path.name.startswith("demo_") and path.suffix == ".html" and path.read_text(encoding="utf-8").startswith("<!DOCTYPE html>")
+    print_summary(make_run())
+    out = capsys.readouterr().out
+    assert "v2" in out and "0.960" in out and "700 ms" in out

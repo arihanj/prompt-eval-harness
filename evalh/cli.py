@@ -1,15 +1,16 @@
 """Command-line interface: `evalh list | run | report`."""
 import os
+import webbrowser
 from pathlib import Path
 
 import typer
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 from rich.console import Console
 from rich.table import Table
 
 from evalh.judge import judge_check as check_judge
 from evalh.loader import TaskError, find_tasks, load_task
-from evalh.runner import DEMO_MISS, Caller, RunAborted, run_task
+from evalh.runner import DEMO_MISS, Caller, RunAborted, RunResult, run_task
 
 app = typer.Typer(help="Compare prompt versions on a fixed test set.", no_args_is_help=True)
 console = Console()
@@ -18,7 +19,7 @@ REPORTS_DIR = Path("reports")
 
 def settings() -> tuple[bool, str, str]:
     """(demo mode, subject model, judge model) from the environment and .env."""
-    load_dotenv()
+    load_dotenv(find_dotenv(usecwd=True))
     demo = os.getenv("DEMO_MODE", "true").strip().lower() not in {"false", "0", "no", "off"}
     return demo, os.getenv("SUBJECT_MODEL", "claude-haiku-5-5"), os.getenv("JUDGE_MODEL", "claude-sonnet-5-5")
 
@@ -95,5 +96,21 @@ def run(
 
 
 @app.command()
-def report(task: str) -> None:
-    """Write the HTML report for TASK's latest run."""
+def report(
+    task: str = typer.Argument(..., help="Task folder or name, e.g. tasks/ticket_triage"),
+    open_: bool = typer.Option(False, "--open", help="Open the report in your browser"),
+) -> None:
+    """Write a self-contained HTML report for TASK's latest run."""
+    from evalh.report import print_summary, write_html
+
+    t = _load(task)
+    latest = REPORTS_DIR / f"{t.name}_latest.json"
+    if not latest.is_file():
+        console.print(f"No run found for {t.name}. Run `evalh run {task}` first.")
+        raise typer.Exit(1)
+    result = RunResult.load(latest)
+    print_summary(result)
+    path = write_html(result, REPORTS_DIR)
+    console.print(f"Wrote {path}")
+    if open_:
+        webbrowser.open(path.resolve().as_uri())

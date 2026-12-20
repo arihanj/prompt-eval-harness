@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ run.task }}: prompt evaluation</title>
+<style>
+  :root { --accent: #C8102E; --ink: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea; --good: #1f8a4c; --warn: #b7791f; --bad: #c0392b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 40px 32px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  .sub { color: var(--muted); margin: 0; }
+  .winner { margin-top: 28px; border-left: 4px solid var(--accent); padding: 4px 0 4px 16px; font-size: 20px; }
+  .winner b { color: var(--accent); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  .kpi { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .kpi .num { font-size: 30px; font-weight: 700; }
+  .kpi .label { color: var(--muted); font-size: 13px; }
+  .bars { display: grid; grid-template-columns: 60px 1fr 60px; gap: 8px 12px; align-items: center; }
+  .track { background: #f2f2f5; border-radius: 6px; height: 22px; }
+  .fill { background: #b9b9c3; height: 100%; border-radius: 6px; }
+  .fill.best { background: var(--accent); }
+  table { border-collapse: collapse; width: 100%; }
+  table.grid { table-layout: fixed; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.best td { font-weight: 700; }
+  .case { width: 34%; font-size: 13px; }
+  .case .id { font-weight: 600; }
+  .tag { display: inline-block; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+  td.cell { cursor: pointer; font-size: 13px; }
+  .badge { display: inline-block; min-width: 52px; text-align: center; color: #fff; border-radius: 5px; padding: 2px 8px; font-weight: 600; }
+  .green .badge { background: var(--good); } .amber .badge { background: var(--warn); } .red .badge { background: var(--bad); } .grey .badge { background: #8e8e93; }
+  .hint { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .more { display: none; margin-top: 8px; }
+  td.cell.open .more { display: block; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #f7f7f9; border-radius: 6px; padding: 8px; margin: 4px 0; font-size: 12px; max-height: 240px; overflow: auto; }
+  .fail { color: var(--bad); }
+  .note { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{ run.task }}</h1>
+  <p class="sub">{{ run.description }}</p>
+  <p class="sub">{{ run.cases|length }} cases &middot; model under test {{ run.subject_model }}{% if run.judge_model %} &middot; judge {{ run.judge_model }}{% endif %} &middot; {{ run.timestamp }}{% if run.demo %} &middot; replayed from demo_cache{% endif %}</p>
+
+  {% if best %}
+  <p class="winner"><b>{{ best.version }}</b> wins with a combined score of <b>{{ "%.2f"|format(best.combined) }}</b>{% if first and first.version != best.version and first.combined is not none %}, up from {{ "%.2f"|format(first.combined) }} for {{ first.version }}{% endif %}.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="num">{{ pct(best.pass_rate) }}</div><div class="label">cases passing every rule check with {{ best.version }}{% if first and first.version != best.version %} ({{ pct(first.pass_rate) }} with {{ first.version }}){% endif %}</div></div>
+    <div class="kpi"><div class="num">{{ "-" if best.judge is none else "%.1f"|format(best.judge) }}<span class="label"> / 5</span></div><div class="label">average judge score for {{ best.version }}{% if first and first.version != best.version and first.judge is not none %} ({{ "%.1f"|format(first.judge) }} for {{ first.version }}){% endif %}</div></div>
+    <div class="kpi"><div class="num">${{ "%.4f"|format(best.cost_usd) }}</div><div class="label">to run {{ best.version }} on all {{ best.cases }} cases, {{ ms(best.latency_ms) }} average latency</div></div>
+  </div>
+  {% endif %}
+
+  <h2>Combined score by version</h2>
+  <div class="bars">
+    {% for r in rows %}
+    <div>{{ r.version }}</div>
+    <div class="track"><div class="fill{% if best and r.version == best.version %} best{% endif %}" style="width: {{ ((r.combined or 0) * 100)|round(1) }}%"></div></div>
+    <div class="num">{{ "-" if r.combined is none else "%.2f"|format(r.combined) }}</div>
+    {% endfor %}
+  </div>
+  <p class="note">Combined score = rule score &times; (1 &minus; judge weight) + (judge score &divide; 5) &times; judge weight, averaged over cases.</p>
+
+  {% if failures %}
+  <h2>Where each version fails</h2>
+  <table>
+    <tr><th>check</th>{% for v in run.versions %}<th class="num">{{ v }}</th>{% endfor %}</tr>
+    {% for name, counts in failures.items() %}
+    <tr><td>{{ name }}</td>{% for v in run.versions %}<td class="num{% if counts[v] %} fail{% endif %}">{{ counts[v] }} / {{ answered[v] }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <h2>Every case <span class="hint">click a cell to see the answer, failed checks and the judge's reason</span></h2>
+  <table class="grid">
+    <tr><th class="case">case</th>{% for v in run.versions %}<th>{{ v }}</th>{% endfor %}</tr>
+    {% for row in grid %}
+    <tr>
+      <td class="case"><span class="id">{{ row.case.id }}</span>{% for t in row.case.tags %}<span class="tag">{{ t }}</span>{% endfor %}<br><span title="{{ row.case.input }}">{{ row.case.input|truncate(110) }}</span></td>
+      {% for c in row.cells %}
+      <td class="cell {{ c.cls }}">
+        <span class="badge">{{ c.label }}</span>
+        <div class="more">
+          {% if c.error %}<div class="fail">{{ c.error }}</div>{% else %}
+          {% if c.judge %}<div><b>Judge:</b> {{ c.judge }}</div>{% endif %}
+          {% if c.failed %}<div class="fail">{% for f in c.failed %}&#10007; {{ f }}<br>{% endfor %}</div>{% else %}<div>All checks passed.</div>{% endif %}
+          <pre>{{ c.output }}</pre>{% endif %}
+        </div>
+      </td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Cost and latency</h2>
+  <table>
+    <tr><th>version</th><th class="num">pass rate</th><th class="num">judge (1-5)</th><th class="num">combined</th><th class="num">avg latency</th><th class="num">tokens</th><th class="num">cost, all cases</th><th class="num">errors</th></tr>
+    {% for r in rows %}
+    <tr{% if best and r.version == best.version %} class="best"{% endif %}><td>{{ r.version }}</td><td class="num">{{ pct(r.pass_rate) }}</td><td class="num">{{ "-" if r.judge is none else "%.2f"|format(r.judge) }}</td><td class="num">{{ "-" if r.combined is none else "%.3f"|format(r.combined) }}</td><td class="num">{{ ms(r.latency_ms) }}</td><td class="num">{{ "{:,}".format(r.tokens) }}</td><td class="num">${{ "%.4f"|format(r.cost_usd) }}</td><td class="num">{{ r.errors }}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="note">Cost is the model under test only (tokens &times; pricing.yaml); judging this run cost ${{ "%.4f"|format(judge_cost) }} more. Latency is per call as first recorded, so cached re-runs report the original timings.</p>
+  {% if run.judge_check %}
+  <p class="note">Judge check: re-judging {{ run.judge_check.compared }} random answers changed the score on {{ run.judge_check.changed }} (largest change {{ run.judge_check.max_change }} point{{ "" if run.judge_check.max_change == 1 else "s" }}).</p>
+  {% endif %}
+</main>
+<script>
+  document.querySelectorAll("td.cell").forEach(function (cell) {
+    cell.addEventListener("click", function () { cell.classList.toggle("open"); });
+  });
+</script>
+</body>
+</html>
