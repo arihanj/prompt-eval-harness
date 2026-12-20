@@ -6,9 +6,9 @@ Build spec: `~/Downloads/03-prompt-eval-harness.md`, plus the owner's overrides:
 | Phase | Status | Date | Notes |
 | --- | --- | --- | --- |
 | 0. Machine setup | Partial | 2026-12-21 | git 2.54, Python 3.14, gh 2.108 installed. gh not logged in (morning step). Workspace is this folder. |
-| 1. Scope and plan | In progress | 2026-12-21 | |
-| 2. GitHub repo setup | In progress | 2026-12-21 | Local repo first; GitHub repo, issues and secret scanning wait for `gh` login. |
-| 3. Environment and skeleton | Not started | | |
+| 1. Scope and plan | Done (awaiting your review) | 2026-12-21 | PLAN.md written (Fable). |
+| 2. GitHub repo setup | Partial | 2026-12-21 | Local repo, MIT, .gitignore, gitleaks pre-commit done. GitHub repo, 10 issues, push and secret scanning wait for `gh` login. |
+| 3. Environment and skeleton | Done | 2026-12-21 | `pip install -e .` and `evalh --help` work. |
 | 4. Task format and example data | Not started | | |
 | 5. Rule checks | Not started | | |
 | 6. Runner, cache and cost | Not started | | |

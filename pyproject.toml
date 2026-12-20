@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-eval-harness"
+version = "0.1.0"
+description = "Compare prompt versions on a fixed test set with rule checks and an LLM judge; HTML reports with cost and latency"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2,<3",
+    "typer",
+    "rich",
+    "pydantic>=2",
+    "pyyaml",
+    "jinja2",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-mock", "pytest-cov", "pre-commit"]
+
+[project.scripts]
+evalh = "evalh.cli:app"
+
+[tool.setuptools]
+packages = ["evalh"]
+
+[tool.setuptools.package-data]
+evalh = ["*.md", "templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
