@@ -8,6 +8,8 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from evalh.checks import validate_check
+
 TASKS_DIR = Path("tasks")
 
 
@@ -116,6 +118,10 @@ def load_task(task: str | Path) -> Task:
         raise TaskError(f"{cfg_file}: invalid YAML ({e})") from None
     except ValidationError as e:
         raise TaskError(f"{cfg_file}: {_fmt(e)}") from None
+    for i, check in enumerate(config.checks):
+        problem = validate_check(check.type, check.params)
+        if problem:
+            raise TaskError(f"{cfg_file}: checks[{i}] ({check.type}): {problem}")
 
     files = sorted((path / "prompts").glob("*.md"), key=lambda p: (len(p.stem), p.stem))
     prompts = {p.stem: p.read_text(encoding="utf-8") for p in files}
