@@ -1,0 +1,25 @@
+# Progress
+
+One line per phase. A new Claude Code session reads this first and resumes from the first unfinished phase.
+Build spec: `~/Downloads/03-prompt-eval-harness.md`, plus the owner's overrides: no API-key setup or cost reports, no system installs except git/gh, manual steps saved for the end.
+
+| Phase | Status | Date | Notes |
+| --- | --- | --- | --- |
+| 0. Machine setup | Partial | 2026-12-21 | git 2.54, Python 3.14, gh 2.108 installed. gh not logged in (morning step). Workspace is this folder. |
+| 1. Scope and plan | In progress | 2026-12-21 | |
+| 2. GitHub repo setup | In progress | 2026-12-21 | Local repo first; GitHub repo, issues and secret scanning wait for `gh` login. |
+| 3. Environment and skeleton | Not started | | |
+| 4. Task format and example data | Not started | | |
+| 5. Rule checks | Not started | | |
+| 6. Runner, cache and cost | Not started | | |
+| 7. AI judge | Not started | | |
+| 8. Report | Not started | | |
+| 9. Tests, CI and findings | Not started | | |
+| 10. README and publishing | Not started | | |
+
+## Waiting on the owner (morning list)
+
+1. Log in to GitHub: `gh auth login --web --git-protocol https` (then I create the private repo, issues, and push).
+2. Turn on Secret scanning and Push protection in the repo settings.
+3. Put your key in `.env` and run `python scripts/record_demo.py` once (records the demo cache and the real numbers for the README).
+4. Write FINDINGS.md in your own words, record `docs/demo.gif`, approve going public.
