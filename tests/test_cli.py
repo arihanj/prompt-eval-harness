@@ -55,6 +55,12 @@ def test_live_run_then_cached_rerun_then_report(project, tmp_path):
     assert len(html_files) == 1 and opened == [html_files[0].resolve().as_uri()]
 
 
+def test_failed_judge_is_reported(project):
+    project[0].verdict = lambda n: "not json"
+    result = evalh("run", "demo", demo=False)
+    assert result.exit_code == 0 and "The judge gave no usable score for 6 answers" in " ".join(result.output.split())
+
+
 def test_versions_limit_and_errors(project):
     result = evalh("run", "demo", "--versions", "v2", "--limit", "1", demo=False)
     assert result.exit_code == 0 and len(project[0].calls) == 1

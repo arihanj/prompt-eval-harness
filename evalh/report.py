@@ -6,6 +6,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from rich.console import Console
 from rich.table import Table
 
+from evalh.checks import NOT_JSON
 from evalh.runner import CaseResult, RunResult, summarize
 
 console = Console()
@@ -40,15 +41,38 @@ def print_summary(run: RunResult) -> None:
 def _cell(r: CaseResult | None) -> dict:
     if r is None or r.error:
         return {"cls": "grey", "label": "error", "error": r.error if r else "not run"}
-    score = r.combined or 0
+    score = r.combined
     return {
-        "cls": "green" if score >= 0.8 else "amber" if score >= 0.5 else "red",
-        "label": f"{score:.2f}",
+        "cls": "grey" if score is None else "green" if score >= 0.8 else "amber" if score >= 0.5 else "red",
+        "label": "no score" if score is None else f"{score:.2f}",
         "output": r.output,
         "failed": [f"{c.name}: {c.reason}" for c in r.checks if not c.passed],
-        "judge": None if r.judge_reason is None else f"{r.judge_score or '-'}/5. {r.judge_reason}",
+        "judge": r.judge_reason if r.judge_score is None else f"{r.judge_score}/5. {r.judge_reason}",
         "error": None,
     }
+
+
+def count_failures(results: list[CaseResult], versions: list[str]) -> dict[str, dict[str, list[int]]]:
+    """{check: {version: [failed, answers checked]}}.
+
+    Invalid JSON is one mistake, so it counts once, under is_json, and not again for every check that needed JSON.
+    """
+    table: dict[str, dict[str, list[int]]] = {}
+    every_check = [c for r in results for c in r.checks]
+    add_json_row = any(c.reason == NOT_JSON for c in every_check) and not any(c.name == "is_json" for c in every_check)
+
+    def count(name: str, version: str, failed: bool, checked: bool = True) -> None:
+        cell = table.setdefault(name, {v: [0, 0] for v in versions})[version]
+        cell[0] += failed
+        cell[1] += checked
+
+    for r in results:
+        if add_json_row and r.checks:
+            count("is_json", r.version, any(c.reason == NOT_JSON for c in r.checks))
+        for c in r.checks:
+            blocked = c.reason == NOT_JSON
+            count(c.name, r.version, not c.passed and not blocked, not blocked)
+    return table
 
 
 def render_html(run: RunResult) -> str:
@@ -56,21 +80,16 @@ def render_html(run: RunResult) -> str:
     by_version = {r["version"]: r for r in rows}
     best = by_version.get(best_version(rows))
     cells = {(r.version, r.case_id): r for r in run.results}
-    answered = {v: sum(1 for r in run.results if r.version == v and not r.error) for v in run.versions}
-    failures: dict[str, dict[str, int]] = {}
-    for r in run.results:
-        for c in r.checks:
-            failures.setdefault(c.name, dict.fromkeys(run.versions, 0))[r.version] += not c.passed
     return TEMPLATES.get_template("report.html.j2").render(
         run=run,
         rows=rows,
         best=best,
         first=by_version.get(run.versions[0]),
-        failures=failures,
-        answered=answered,
+        failures=count_failures(run.results, run.versions),
         grid=[{"case": c, "cells": [_cell(cells.get((v, c["id"]))) for v in run.versions]} for c in run.cases],
         judge_cost=sum(r.judge_cost_usd for r in run.results) + (run.judge_check or {}).get("cost_usd", 0),
         total_errors=sum(1 for r in run.results if r.error),
+        unjudged=sum(r["unjudged"] for r in rows),
         pct=lambda x: "-" if x is None else f"{x:.0%}",
         ms=lambda x: "-" if x is None else f"{x:,.0f} ms",
     )

@@ -71,7 +71,7 @@ def test_parse_verdict(text, score, reason):
 
 def test_combined_score():
     assert combined_score(1.0, 3, 0.4) == pytest.approx(0.6 + 0.24)
-    assert combined_score(0.5, None, 0.4) == 0.5
+    assert combined_score(0.5, None, 0.4) is None  # judge failed: no combined score, never the rule score alone
     assert combined_score(None, 4, 0.4) == pytest.approx(0.8)
     assert combined_score(None, None, 0.4) is None
 
@@ -90,11 +90,16 @@ def test_run_judges_every_answer_blind_to_version(task, tmp_path):
     assert summarize(run)[0]["judge"] == 4
 
 
-def test_judge_invalid_json_falls_back_to_rule_score(task, tmp_path):
-    run = run_task(task, Caller(demo=False, client=FakeClient(verdict=lambda n: "Score: 5/5"), cache_dir=tmp_path), HAIKU, SONNET)
-    assert all(r.judge_score is None and "invalid JSON" in r.judge_reason for r in run.results)
-    assert all(r.combined == 1.0 for r in run.results)
-    assert summarize(run)[0]["judge"] is None
+def test_judge_invalid_json_leaves_the_answer_out_of_the_combined_score(task, tmp_path):
+    # The judge fails on the first answer only and scores the other two 3/5.
+    fake = FakeClient(verdict=lambda n: "Score: 5/5" if n == 1 else json.dumps({"score": 3, "reason": "x"}))
+    run = run_task(task, Caller(demo=False, client=fake, cache_dir=tmp_path), HAIKU, SONNET, concurrency=1)
+    failed = run.results[0]
+    assert failed.judge_score is None and "invalid JSON" in failed.judge_reason
+    assert failed.combined is None and failed.rule_score == 1.0
+    row = summarize(run)[0]
+    assert row["combined"] == pytest.approx(0.6 + 0.6 * 0.4)  # the rule score of 1.0 does not pull the mean up
+    assert (row["unjudged"], row["judge"], row["pass_rate"], row["errors"]) == (1, 3, 1.0, 0)
 
 
 def test_judge_call_error_is_reported(tmp_path):
@@ -107,6 +112,7 @@ def test_weight_zero_skips_the_judge(tmp_path):
     fake = FakeClient()
     run = run_task(task, Caller(demo=False, client=fake, cache_dir=tmp_path / "c"), HAIKU, SONNET)
     assert fake.judge_calls == [] and all(r.judge_score is None and r.combined == 1.0 for r in run.results)
+    assert summarize(run)[0]["unjudged"] == 0  # not judged on purpose is not a judge failure
 
 
 def test_judge_is_cached(task, tmp_path):

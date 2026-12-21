@@ -14,6 +14,7 @@ from typing import Any, Callable
 
 CHECKS: dict[str, Callable[..., tuple[bool, str]]] = {}
 _UNSET: Any = object()
+NOT_JSON = "output is not valid JSON"  # the reason given by every check that needed JSON and could not run
 _FENCE = re.compile(r"^\s*```[a-zA-Z]*\s*\n(.*?)\n\s*```\s*$", re.S)
 
 
@@ -42,7 +43,7 @@ def _target(output: str, field: str | None) -> tuple[Any, str | None]:
     try:
         data = parse_json(output)
     except ValueError:
-        return None, "output is not valid JSON"
+        return None, NOT_JSON
     if not isinstance(data, dict) or field not in data:
         return None, f"field '{field}' is missing"
     return data[field], None
@@ -94,7 +95,7 @@ def json_schema(output: str, answer: dict, schema: dict) -> tuple[bool, str]:
     try:
         data = parse_json(output)
     except ValueError:
-        return False, "output is not valid JSON"
+        return False, NOT_JSON
     errors = schema_errors(data, schema)
     return (False, "; ".join(errors[:3])) if errors else (True, "matches the schema")
 
@@ -134,7 +135,7 @@ def contains(output: str, answer: dict, text: str, field: str | None = None, ign
 @check
 def not_contains(output: str, answer: dict, text: str, field: str | None = None, ignore_case: bool = False) -> tuple[bool, str]:
     passed, reason = contains(output, answer, text, field, ignore_case)
-    if reason.startswith(("output is not", "field '")):
+    if reason.startswith((NOT_JSON, "field '")):
         return False, reason
     return (False, f"contains '{text}'") if passed else (True, f"does not contain '{text}'")
 

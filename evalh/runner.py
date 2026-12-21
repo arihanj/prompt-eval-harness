@@ -211,6 +211,7 @@ def summarize(run: RunResult) -> list[dict]:
             "version": version,
             "cases": len(rs),
             "errors": len(rs) - len(ok),
+            "unjudged": sum(r.judge_reason is not None and r.judge_score is None for r in ok),  # judge asked, no usable score
             "pass_rate": _mean(all(c.passed for c in r.checks) for r in ok if r.checks),
             "judge": _mean(r.judge_score for r in ok),
             "combined": _mean(r.combined for r in ok),

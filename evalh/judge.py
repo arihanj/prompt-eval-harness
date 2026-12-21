@@ -61,9 +61,12 @@ def judge_one(caller, model: str, rubric: str, case: Case, output: str, tag: str
 
 
 def combined_score(rule: float | None, judge: int | None, weight: float) -> float | None:
-    """rule x (1 - weight) + (judge / 5) x weight; falls back to whichever score exists."""
+    """rule x (1 - weight) + (judge / 5) x weight; the judge alone when the task has no checks.
+
+    None when the judge failed: the rule score alone is on a different scale, so it would skew the version's mean.
+    """
     if judge is None:
-        return rule
+        return None
     if rule is None:
         return judge / 5
     return rule * (1 - weight) + (judge / 5) * weight

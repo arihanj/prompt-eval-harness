@@ -51,6 +51,7 @@
   {% if best %}
   <p class="winner"><b>{{ best.version }}</b> wins with a combined score of <b>{{ "%.2f"|format(best.combined) }}</b>{% if first and first.version != best.version and first.combined is not none %}, up from {{ "%.2f"|format(first.combined) }} for {{ first.version }}{% endif %}.</p>
   {% if total_errors %}<p class="note fail">{{ total_errors }} answers errored and are left out of the scores, so versions may be compared on different cases.</p>{% endif %}
+  {% if unjudged %}<p class="note fail">The judge gave no usable score for {{ unjudged }} answer{{ "" if unjudged == 1 else "s" }}. The judge and combined averages leave {{ "it" if unjudged == 1 else "them" }} out, so versions may be compared on different cases.</p>{% endif %}
   <div class="kpis">
     <div class="kpi"><div class="num">{{ pct(best.pass_rate) }}</div><div class="label">cases passing every rule check with {{ best.version }}{% if first and first.version != best.version %} ({{ pct(first.pass_rate) }} with {{ first.version }}){% endif %}</div></div>
     <div class="kpi"><div class="num">{{ "-" if best.judge is none else "%.1f"|format(best.judge) }}<span class="label"> / 5</span></div><div class="label">average judge score for {{ best.version }}{% if first and first.version != best.version and first.judge is not none %} ({{ "%.1f"|format(first.judge) }} for {{ first.version }}){% endif %}</div></div>
@@ -73,9 +74,10 @@
   <table>
     <tr><th>check</th>{% for v in run.versions %}<th class="num">{{ v }}</th>{% endfor %}</tr>
     {% for name, counts in failures.items() %}
-    <tr><td>{{ name }}</td>{% for v in run.versions %}<td class="num{% if counts[v] %} fail{% endif %}">{{ counts[v] }} / {{ answered[v] }}</td>{% endfor %}</tr>
+    <tr><td>{{ name }}</td>{% for v in run.versions %}{% set failed, checked = counts[v] %}<td class="num{% if failed %} fail{% endif %}">{% if checked %}{{ failed }} / {{ checked }}{% else %}-{% endif %}</td>{% endfor %}</tr>
     {% endfor %}
   </table>
+  <p class="note">Failed answers / answers the check could read. An answer that is not valid JSON counts once, under is_json, and not again for the checks that needed JSON.</p>
   {% endif %}
 
   <h2>Every case <span class="hint">click a cell to see the answer, failed checks and the judge's reason</span></h2>

@@ -25,7 +25,7 @@ runner: every version × every case ──► Claude Haiku 5.5 answers (cached o
 report: terminal table + single-file HTML (scores, failures, cost, latency per version)
 ```
 
-- **Combined score** per answer = rule score × (1 − judge weight) + (judge score ÷ 5) × judge weight. The rule score is the share of checks passed; the weight is set per task.
+- **Combined score** per answer = rule score × (1 − judge weight) + (judge score ÷ 5) × judge weight. The rule score is the share of checks passed; the weight is set per task. If the judge fails on an answer, that answer is left out of the average and the report says so.
 - **Judge bias controls:** the judge never sees which version wrote the answer, scores one answer at a time, and returns structured `{score, reason}` JSON. `--judge-check` re-judges 10 random answers and reports how often the score changes.
 - **Repeatable and cheap:** every response is cached in `.cache/` under `sha256(model + prompt + input)`, so a re-run makes zero API calls and changing one prompt only re-runs that prompt. Both models reject `temperature`, so the cache is what makes reports reproducible.
 - **Demo mode** (`DEMO_MODE=true`, the default) replays responses recorded from a real run in `demo_cache/`, so the quick start needs no API key and costs nothing.

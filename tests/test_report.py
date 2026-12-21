@@ -1,5 +1,5 @@
-from evalh.checks import CheckResult
-from evalh.report import best_version, print_summary, render_html, write_html
+from evalh.checks import NOT_JSON, CheckResult
+from evalh.report import best_version, count_failures, print_summary, render_html, write_html
 from evalh.runner import CaseResult, RunResult, summarize
 
 OK = [CheckResult("is_json", True, "valid JSON")]
@@ -46,3 +46,37 @@ def test_write_html_and_terminal_summary(tmp_path, capsys):
     print_summary(make_run())
     out = capsys.readouterr().out
     assert "v2" in out and "0.960" in out and "700 ms" in out
+
+
+def test_invalid_json_is_counted_once_in_the_failure_table():
+    def result(version, case_id, category, json_ok=True):
+        blocked = CheckResult("field_equals:category", False, NOT_JSON)
+        checks = [CheckResult("is_json", json_ok, "x"), CheckResult("field_equals:category", category, "x") if json_ok else blocked]
+        return CaseResult(version, case_id, "x", None, checks, 0.0)
+
+    results = [
+        result("v1", "c1", False, json_ok=False), result("v1", "c2", False, json_ok=False), result("v1", "c3", False),
+        result("v2", "c1", False, json_ok=False), result("v2", "c2", False, json_ok=False), result("v2", "c3", False, json_ok=False),
+    ]
+    # [failed, answers the check could read]
+    assert count_failures(results, ["v1", "v2"]) == {
+        "is_json": {"v1": [2, 3], "v2": [3, 3]},
+        "field_equals:category": {"v1": [1, 1], "v2": [0, 0]},
+    }
+
+
+def test_invalid_json_gets_its_own_row_when_the_task_has_no_is_json_check():
+    checks = [CheckResult("field_equals:a", False, NOT_JSON), CheckResult("max_words:b", False, NOT_JSON)]
+    results = [CaseResult("v1", "c1", "prose", None, checks, 0.0),
+               CaseResult("v1", "c2", "{}", None, [CheckResult("field_equals:a", True, "x"), CheckResult("max_words:b", True, "x")], 1.0)]
+    assert count_failures(results, ["v1"]) == {
+        "is_json": {"v1": [1, 2]}, "field_equals:a": {"v1": [0, 1]}, "max_words:b": {"v1": [0, 1]}}
+
+
+def test_html_shows_a_failed_judge_as_unscored():
+    run = make_run()
+    run.results[3].judge_score, run.results[3].judge_reason, run.results[3].combined = None, "judge error: boom", None
+    html = render_html(run)
+    assert "The judge gave no usable score for 1 answer" in html
+    assert ">no score<" in html and "judge error: boom" in html and "0/5" not in html and "-/5" not in html
+    assert "The judge gave no usable score" not in render_html(make_run())

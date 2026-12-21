@@ -10,7 +10,7 @@ from rich.table import Table
 
 from evalh.judge import judge_check as check_judge
 from evalh.loader import TaskError, find_tasks, load_task
-from evalh.runner import DEMO_MISS, Caller, RunAborted, RunResult, run_task
+from evalh.runner import DEMO_MISS, Caller, RunAborted, RunResult, run_task, summarize
 
 app = typer.Typer(help="Compare prompt versions on a fixed test set.", no_args_is_help=True)
 console = Console()
@@ -92,6 +92,10 @@ def run(
     if errors:
         hint = " Some answers are not in demo_cache/: re-record with scripts/record_demo.py." if any(r.error == DEMO_MISS for r in errors) else ""
         console.print(f"[yellow]{len(errors)} answers failed and are left out of the scores, so versions may be compared on different cases.{hint}[/yellow]")
+    unjudged = sum(r["unjudged"] for r in summarize(result))
+    if unjudged:
+        console.print(f"[yellow]The judge gave no usable score for {unjudged} answer{'' if unjudged == 1 else 's'}, "
+                      "left out of the judge and combined averages.[/yellow]")
     jc = result.judge_check or {}
     full = sum(r.cost_usd + r.judge_cost_usd for r in rs) + jc.get("cost_usd", 0)
     spent = sum(r.cost_usd * (not r.cached) + r.judge_cost_usd * (not r.judge_cached) for r in rs) + jc.get("spent_usd", 0)
