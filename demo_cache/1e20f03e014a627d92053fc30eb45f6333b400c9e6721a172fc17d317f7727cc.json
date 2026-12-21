@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category (feature request) and urgency (low) are both correct, but the answer is not the required JSON object and has no summary field, only prose with markdown; this fits the rubric's 'both clearly stated and right but not JSON' case.\",\"score\":3}",
+ "input_tokens": 1731,
+ "output_tokens": 85,
+ "latency_ms": 1425,
+ "stop_reason": "end_turn"
+}

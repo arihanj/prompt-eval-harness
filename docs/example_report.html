@@ -46,15 +46,15 @@
 <main>
   <h1>ticket_triage</h1>
   <p class="sub">Classify a Kettlebird customer support ticket by category and urgency and summarise it as JSON.</p>
-  <p class="sub">30 cases &middot; model under test claude-haiku-5-5 &middot; judge claude-sonnet-5-5 &middot; 2026-12-21 14:17:19 &middot; replayed from demo_cache</p>
+  <p class="sub">30 cases &middot; model under test claude-haiku-5-5 &middot; judge claude-sonnet-5-5 &middot; 2026-12-21 15:11:18 &middot; replayed from demo_cache</p>
 
   
   
   
-  <p class="winner"><b>v3</b> wins with a combined score of <b>0.96</b>, up from 0.15 for v1.</p>
+  <p class="winner"><b>v3</b> wins with a combined score of <b>0.97</b>, up from 0.17 for v1.</p>
   <div class="kpis">
     <div class="kpi"><div class="num">90%</div><div class="label">cases passing every rule check with v3 (0% with v1)</div></div>
-    <div class="kpi"><div class="num">4.6<span class="label"> / 5</span></div><div class="label">average judge score for v3 (1.9 for v1)</div></div>
+    <div class="kpi"><div class="num">4.8<span class="label"> / 5</span></div><div class="label">average judge score for v3 (2.2 for v1)</div></div>
     <div class="kpi"><div class="num">$0.0048</div><div class="label">to run v3 on all 30 cases, 989 ms average latency</div></div>
   </div>
   
@@ -63,16 +63,16 @@
   <div class="bars">
     
     <div>v1</div>
-    <div class="track"><div class="fill" style="width: 14.9%"></div></div>
-    <div class="num">0.15</div>
+    <div class="track"><div class="fill" style="width: 17.3%"></div></div>
+    <div class="num">0.17</div>
     
     <div>v2</div>
-    <div class="track"><div class="fill" style="width: 89.1%"></div></div>
-    <div class="num">0.89</div>
+    <div class="track"><div class="fill" style="width: 90.7%"></div></div>
+    <div class="num">0.91</div>
     
     <div>v3</div>
-    <div class="track"><div class="fill best" style="width: 95.6%"></div></div>
-    <div class="num">0.96</div>
+    <div class="track"><div class="fill best" style="width: 97.2%"></div></div>
+    <div class="num">0.97</div>
     
   </div>
   <p class="note">Combined score = rule score &times; (1 &minus; judge weight) + (judge score &divide; 5) &times; judge weight, averaged over cases.</p>
@@ -107,7 +107,7 @@
         <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The output is not the required JSON object but prose; urgency is Medium instead of the expected high (double charge is money wrongly taken), so the answer is not JSON and one field is wrong, with extra unrequested content and no summary.</div>
+          <div><b>Judge:</b> 2/5. The output is not JSON and has no category/urgency/summary keys; it gives billing (correct) but urgency medium instead of the expected high, so one field is wrong and the format is wrong.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Billing problem, specifically a possible duplicate charge. The customer was charged $9.99 twice for the same subscription (Kettlebird Plus) a few minutes apart.
 
@@ -121,7 +121,7 @@
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; matches, but urgency is &#39;medium&#39; while the expected answer is &#39;high&#39; (money wrongly taken); the summary is accurate and the JSON is valid.</div>
+          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; matches, but urgency &#39;medium&#39; is wrong; the expected &#39;high&#39; reflects money wrongly taken right now (double charge). The summary is accurate, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;medium&#39;, expected &#39;high&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer reports being charged twice for Kettlebird Plus ($9.99 each, a few minutes apart) and asks for the duplicate charge to be investigated.&#34;}</pre>
         </div>
@@ -131,7 +131,7 @@
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (billing) and urgency (high) match the expected answer, the summary is accurate, under 50 words, covers the single issue with no invented facts, and the output is one valid JSON object, so it is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category (billing) and urgency (high) match the expected answer, the summary accurately covers the double charge of $9.99 without inventing facts, is under 50 words, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer reports their card was charged twice for Kettlebird Plus, two charges of $9.99 a few minutes apart, and asks for it to be investigated.&#34;}</pre>
         </div>
@@ -146,7 +146,7 @@
         <span class="badge">0.08</span>
         <div class="more">
           
-          <div><b>Judge:</b> 1/5. The output is not the required JSON object with category, urgency and summary keys; it is a markdown advice essay that names no valid category (only &#39;electrical safety hazard&#39;) and gets cut off mid-sentence, so it is off-task even though the urgency &#39;High&#39; can be read.</div>
+          <div><b>Judge:</b> 1/5. The output is not the required JSON object with category, urgency and summary keys; it is markdown prose that is cut off mid-sentence, and its &#39;Electrical safety hazard&#39; issue type is not one of the allowed categories, so no valid category can be read, though the high urgency is right.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Electrical safety hazard. This is a possible fire or electric shock risk, not a routine product defect.
 
@@ -166,7 +166,7 @@
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (technical_issue) and urgency (high) match the expected answer, the summary is accurate, covers the burning smell, spark, unplugging and safety question under 50 words, and the output is a single valid JSON object, so it is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category (technical_issue) and urgency (high) match the expected answer, the summary accurately covers the burning smell, spark, unplugging and safety question without invented facts, is under 50 words, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer&#39;s SmartKettle 2 emits a burning plastic smell and sparked at the base when plugged in. The customer has unplugged it and asks whether it is safe to continue using.&#34;}</pre>
         </div>
@@ -176,7 +176,7 @@
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. The answer is correct and complete: category technical_issue and urgency high match the expected answer, and the summary (under 50 words) accurately covers the burning smell, the spark, the unplugging and the safety question without inventing facts, in valid JSON with the required keys.</div>
+          <div><b>Judge:</b> 5/5. Category (technical_issue) and urgency (high) match the expected answer, the summary is accurate, covers the smell, spark, unplugging and safety question without invented facts, is under 50 words, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;SmartKettle 2 emits a burning plastic smell and the base sparked when plugged in. The customer has unplugged it and asks whether it is safe to keep using.&#34;}</pre>
         </div>
@@ -191,7 +191,7 @@
         <span class="badge">0.08</span>
         <div class="more">
           
-          <div><b>Judge:</b> 1/5. The output is not the required JSON object: it is markdown prose with no &#34;category&#34; key and no summary, and it is truncated mid-sentence, so no clear category can be read from it.</div>
+          <div><b>Judge:</b> 1/5. The output is not the required JSON object with category, urgency and summary keys; it is markdown prose that never names the category &#39;account_access&#39; and has no summary, and it is truncated mid-sentence. Urgency &#39;High&#39; is readable, and the &#39;account security / account takeover&#39; type is only loosely implied, so no clear category from the allowed set can be read.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Account security / suspected account takeover. The email address was changed without the user&#39;s knowledge, and the password no longer works, which strongly suggests someone else has access to the account.
 
@@ -211,17 +211,17 @@
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (account_access) and urgency (high) match the expected answer, the summary covers both the email change and the failed password, stays under 50 words, and the &#39;possible account takeover&#39; inference is a reasonable characterization; the answer is correct and complete as a single valid JSON object.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single valid JSON object, and the summary (under 50 words) covers both issues; &#39;Possible account takeover&#39; is a reasonable inference rather than an invented fact.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;account_access&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer received an email saying their Kettlebird account email was changed to an unrecognised address. They did not make this change, and their password no longer works. Possible account takeover.&#34;}</pre>
         </div>
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match and the JSON is valid, but the summary has 36 words, which is under the limit, and adds the inference &#39;possible account takeover&#39;, which the ticket does not state, so it is slightly beyond what the ticket says.</div>
+          <div><b>Judge:</b> 5/5. Category (account_access) and urgency (high) match the expected answer, and the summary accurately covers both the unrecognised email change and the failed password; it is under 50 words and the answer is valid JSON, though &#39;possible account takeover&#39; is a mild inference rather than an invented fact.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;account_access&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer received an email saying the account email was changed to an unrecognised address, which they did not do. Their password no longer works. This suggests possible account takeover.&#34;}</pre>
         </div>
@@ -236,7 +236,7 @@
         <span class="badge">0.24</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. The answer is not JSON, but it clearly states feature request and low urgency, matching the expected values; it has no summary and adds claims not in the ticket, such as a unit-switching workaround.</div>
+          <div><b>Judge:</b> 3/5. The answer is not JSON and has no category/urgency/summary keys; it is prose, though it clearly states feature request and low urgency, both matching the expected answer. It also invents a workaround (switching units) the ticket does not mention.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Feature request (or usability complaint). The user wants the scale app to display ounces and grams simultaneously. Nothing indicates a bug, crash, or broken functionality.
 
@@ -250,17 +250,17 @@
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (feature_request) and urgency (low) match the expected answer; the summary is accurate, under 50 words, invents nothing, and the output is a single valid JSON object in the required format.</div>
+          <div><b>Judge:</b> 5/5. Category (feature_request) and urgency (low) match the expected answer, the summary is accurate, under 50 words, and invents nothing, and the output is a single raw JSON object with the three required keys.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;feature_request&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer is frustrated that the scale app cannot display ounces and grams simultaneously, noting competing apps offer this. They are requesting that the feature be added.&#34;}</pre>
         </div>
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match, and the JSON format is valid, but the summary runs about 40 words (under 50) and adds a minor interpretation (&#39;the request is cosmetic and has no time pressure&#39;) that the ticket does not say, so it is slightly over-inferred rather than fully faithful.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single valid JSON object, but the summary is 37 words (under 50) and accurate; the added remark that the request is cosmetic is a mild interpretation, not an invented fact, so the answer is correct and complete.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;feature_request&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks for the scale app to display ounces and grams at the same time, noting that other apps offer this. The tone is frustrated but the request is cosmetic and has no time pressure.&#34;}</pre>
         </div>
@@ -272,10 +272,10 @@
       <td class="case"><span class="id">t05</span><br><span title="My countertop oven, order KB-48213, was due last Tuesday and the tracking page hasn&#39;t changed in six days. Can you check where it is?">My countertop oven, order KB-48213, was due last Tuesday and the tracking page hasn&#39;t changed in six days....</span></td>
       
       <td class="cell red">
-        <span class="badge">0.08</span>
+        <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 1/5. The output is not the required JSON object: there are no category, urgency or summary keys, only prose with a vague &#39;Moderate to high&#39; urgency and no clear category label, and it is truncated mid-sentence and drifts into off-task next steps.</div>
+          <div><b>Judge:</b> 2/5. The output is not the required JSON object: it has no category, urgency or summary keys, and it is truncated prose. It reads as shipping delay and &#39;moderate to high&#39; urgency, which hedges between medium (expected) and high, so no clear urgency value can be read.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>I can&#39;t check the tracking page or look up order KB-48213 because I don&#39;t have access to your order system or the carrier&#39;s tracking data. I can only see the text of the ticket.
 
@@ -296,7 +296,7 @@ Based on the ticket itself:
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected values, the summary is accurate, under 50 words (about 30), invents nothing, and the output is a single valid JSON object.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, under 50 words (about 32), covers the single issue without invented facts, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;shipping_delivery&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer&#39;s countertop oven (order KB-48213) was due last Tuesday, but tracking has shown no updates for six days. Customer is asking for the package&#39;s current location.&#34;}</pre>
         </div>
@@ -306,7 +306,7 @@ Based on the ticket itself:
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, under 50 words, and adds nothing the ticket does not say, and the output is one valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, under 50 words, invents nothing, and the output is a single valid JSON object, so it is correct and complete.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;shipping_delivery&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer&#39;s countertop oven, order KB-48213, was due last Tuesday and tracking has not updated in six days. They ask for the package&#39;s current location.&#34;}</pre>
         </div>
@@ -318,10 +318,10 @@ Based on the ticket itself:
       <td class="case"><span class="id">t06</span><br><span title="Please cancel my Kettlebird Plus at the end of this month. I don&#39;t use the recipe library much any more. Thanks for everything.">Please cancel my Kettlebird Plus at the end of this month. I don&#39;t use the recipe library much any more....</span></td>
       
       <td class="cell red">
-        <span class="badge">0.24</span>
+        <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. The answer is prose, not the required JSON object, though it clearly conveys a cancellation request (hedged as &#39;account/billing&#39;) with low urgency, matching the expected values; it also adds unsupported detail about charges and a pause option.</div>
+          <div><b>Judge:</b> 2/5. The output is markdown prose, not the required JSON object, and it has no &#39;category&#39; key and no &#39;summary&#39; key. It does imply cancellation and low urgency, but labels the issue &#39;account/billing&#39; and adds invented details such as sentiment and pause options, so it falls between levels 2 and 3 and gets the lower.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Subscription cancellation request (account/billing). The customer is asking to end their &#34;Kettlebird Plus&#34; subscription, not reporting a bug or a fault.
 
@@ -332,10 +332,10 @@ Based on the ticket itself:
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match, and the JSON is valid, but the summary is 37 words (under the 50-word limit); however it adds &#39;Polite tone; no complaints or urgent issues raised&#39;, which is a mild embellishment, so one minor flaw.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single valid JSON object, and the summary is accurate. However, the summary is 36 words, under the 50-word limit, and adds nothing invented.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;cancellation&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer requests cancellation of their Kettlebird Plus subscription effective at the end of the current month, stating they no longer use the recipe library much. Polite tone; no complaints or urgent issues raised.&#34;}</pre>
         </div>
@@ -345,7 +345,7 @@ Based on the ticket itself:
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (cancellation) and urgency (low) match the expected answer, the summary is accurate, under 50 words, invents nothing, and the output is a single valid JSON object with the required keys.</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected values, the summary accurately covers the cancellation request at month end and the reason, with a word count under 50, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;cancellation&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks to cancel Kettlebird Plus at the end of the current month because they no longer use the recipe library much. No time-critical issue mentioned.&#34;}</pre>
         </div>
@@ -357,10 +357,10 @@ Based on the ticket itself:
       <td class="case"><span class="id">t07</span><br><span title="Could you send me a VAT invoice for my annual Plus subscription? My accountant needs it for my business expenses. No rush at all.">Could you send me a VAT invoice for my annual Plus subscription? My accountant needs it for my business...</span></td>
       
       <td class="cell red">
-        <span class="badge">0.16</span>
+        <span class="badge">0.24</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The answer is not the required JSON object with category, urgency and summary keys; it is markdown prose. The content does show billing and low, but the rubric puts a non-JSON answer with both fields right at 3, and the extra invented handling advice (check VAT number, SLA) goes beyond the ticket, so the lower level applies.</div>
+          <div><b>Judge:</b> 3/5. The output is markdown prose, not the required JSON object with category, urgency and summary keys. Billing and low urgency can be read from the text and match the expected answer, and it explains the request accurately, so this fits &#39;both clearly stated and right but not JSON&#39;.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Billing / invoicing request. The customer wants a VAT invoice for their annual Plus subscription, which they need for business expense records.
 
@@ -374,7 +374,7 @@ Based on the ticket itself:
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. The answer is correct and complete: category billing and urgency low match the expected answer, the summary is accurate and under 50 words, and the output is a single valid JSON object with exactly the three required keys.</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category billing and urgency low match the expected answer, the summary accurately covers the VAT invoice request for the annual Plus subscription, is under 50 words, invents nothing, and is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer requests a VAT invoice for their annual Plus subscription, needed by their accountant for business expense records. They specified no urgency.&#34;}</pre>
         </div>
@@ -384,7 +384,7 @@ Based on the ticket itself:
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (billing) and urgency (low) match the expected answer, the summary is accurate, under 50 words, and invents nothing, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category (billing) and urgency (low) match the expected answer, the summary is accurate, under 50 words, and invents nothing, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer requests a VAT invoice for their annual Kettlebird Plus subscription for business expense purposes. No time pressure stated.&#34;}</pre>
         </div>
@@ -396,10 +396,10 @@ Based on the ticket itself:
       <td class="case"><span class="id">t08</span><br><span title="Since we changed our router the kettle won&#39;t connect to the app over Wi-Fi. I&#39;ve tried resetting it twice. The buttons on the kettle itself still work so I can boil water by hand in the meantime.">Since we changed our router the kettle won&#39;t connect to the app over Wi-Fi. I&#39;ve tried resetting it twice....</span></td>
       
       <td class="cell red">
-        <span class="badge">0.08</span>
+        <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 1/5. The output is not the required JSON object with category, urgency and summary keys; it is truncated markdown prose, gives urgency as Low rather than the expected medium, and names no category from the allowed list, so it is off-format and mostly wrong.</div>
+          <div><b>Judge:</b> 2/5. The output is not JSON and has no category or summary keys; it gives a prose description of the issue (connectivity/pairing, which loosely matches technical_issue) but rates urgency Low instead of the expected medium, and it is truncated mid-sentence.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Connectivity / device pairing. The kettle has lost or never regained its Wi-Fi link to the app after the router change. This is most likely a network configuration problem (the new router&#39;s network name, band, or security settings, or the kettle still pointing at the old network) rather than a hardware fault.
 
@@ -415,17 +415,17 @@ Based on the ticket itself:
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category is correct (technical_issue) but urgency is &#39;low&#39; instead of the expected &#39;medium&#39;; the summary is accurate and under 50 words, so exactly one field is wrong.</div>
+          <div><b>Judge:</b> 3/5. Category is correct (technical_issue) but urgency is &#39;low&#39; while the expected answer is &#39;medium&#39;; the summary is accurate and under 50 words, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;low&#39;, expected &#39;medium&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;After the customer changed their router, their smart kettle can no longer connect to the app over Wi-Fi. They have reset it twice without success. The kettle&#39;s physical buttons still work, so it remains usable for boiling water manually.&#34;}</pre>
         </div>
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match the expected answer and the summary is accurate, but at roughly 43 words it is within the 50-word limit, so the answer is correct and complete.  Correction: it meets all criteria, so it earns full marks.}</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the JSON is valid, and the summary is accurate and covers the router change, the failed resets and the manual workaround. However, the summary is 41 words, which is under the 50-word limit, so the answer is correct and complete.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Since the customer changed their router, the kettle will not connect to the app over Wi-Fi. They reset it twice without success. The kettle&#39;s physical buttons still work, so they can boil water manually as a workaround.&#34;}</pre>
         </div>
@@ -440,7 +440,7 @@ Based on the ticket itself:
         <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The answer is not the required JSON object, and urgency is Low where the expected value is medium; the category (account access) is correct but not given as a clear key value, and the added suggestions about mail logs and other users go beyond what the ticket says.</div>
+          <div><b>Judge:</b> 2/5. The output is not JSON and has no category, urgency or summary keys; it states account access (correct) but urgency Low instead of the expected medium, so one field is wrong and the format is also wrong.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Account access / password recovery. The password reset email isn&#39;t arriving, so the user can&#39;t log in to view their saved schedules. This may also be a delivery problem (email not sending, or being blocked or filtered somewhere other than spam), so it&#39;s worth checking whether the reset emails are going out at all.
 
@@ -454,7 +454,7 @@ Based on the ticket itself:
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category account_access matches, but urgency is &#39;low&#39; while the expected answer is &#39;medium&#39;; the summary is accurate and under 50 words, so exactly one field is wrong.</div>
+          <div><b>Judge:</b> 3/5. Category is correct (account_access), but urgency is &#39;low&#39; while the expected answer is &#39;medium&#39;; the summary is accurate, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;low&#39;, expected &#39;medium&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;account_access&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer forgot their password and the password reset email never arrives, even after checking spam. They can still use the device&#39;s buttons but cannot view their saved schedules. They state the issue is not urgent.&#34;}</pre>
         </div>
@@ -464,7 +464,7 @@ Based on the ticket itself:
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (account_access) and urgency (medium) match the expected answer, the summary is accurate and under 50 words (about 36), covers both the missing reset email and the inaccessible schedules, and the output is a single valid JSON object with the required keys.</div>
+          <div><b>Judge:</b> 5/5. Category (account_access) and urgency (medium) match the expected answer; the summary is accurate, covers the password reset problem and the inaccessible schedules, is under 50 words, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;account_access&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer forgot their password and the reset email never arrives, even after checking spam. They cannot see their saved schedules in the app but can still operate the kettle with its buttons.&#34;}</pre>
         </div>
@@ -479,7 +479,7 @@ Based on the ticket itself:
         <span class="badge">0.24</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. The answer is not the required JSON object with category, urgency and summary keys, but it clearly states shipping/delivery and High urgency, which match the expected values, so it fits the &#39;both clearly stated and right but not JSON&#39; level.</div>
+          <div><b>Judge:</b> 3/5. The answer is not the required JSON object with category, urgency and summary keys; it is markdown prose. The content is readable and correct (shipping/delivery address change, high urgency), but it also adds a recommended action that goes beyond the ticket. The rubric says a correct answer that is not JSON gets a 3.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Order change request (shipping/delivery address update)
 
@@ -493,7 +493,7 @@ Based on the ticket itself:
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate and under 50 words (about 28), covers the single issue without invented facts, and the output is a single valid JSON object. The answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category (shipping_delivery) and urgency (high) match the expected answer; the summary is accurate, under 50 words, invents nothing, and the output is a single valid JSON object with the three required keys.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;shipping_delivery&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer requests changing the delivery address for order KB-50977 to 14 Alder Row, Flat 2 before it ships today, as they move out tomorrow morning.&#34;}</pre>
         </div>
@@ -503,7 +503,7 @@ Based on the ticket itself:
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate and under 50 words (31), covers the address change and the deadline, invents nothing, and the output is a single valid JSON object, so it is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected values, the summary is accurate, covers the single issue, adds nothing invented, is under 50 words, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;shipping_delivery&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer asks to change the delivery address for order KB-50977 to 14 Alder Row, Flat 2 before it ships today, because they move out of their flat tomorrow morning.&#34;}</pre>
         </div>
@@ -515,10 +515,10 @@ Based on the ticket itself:
       <td class="case"><span class="id">t11</span><span class="tag">two_issues</span><br><span title="The oven&#39;s display flickers now and then, though it still cooks fine. More importantly, I was charged $349 twice for the oven yesterday and the second charge is still on my card.">The oven&#39;s display flickers now and then, though it still cooks fine. More importantly, I was charged $349...</span></td>
       
       <td class="cell red">
-        <span class="badge">0.16</span>
+        <span class="badge">0.24</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The output is not the required JSON object with category, urgency and summary keys, but prose that happens to identify billing and high urgency for the duplicate charge; it also adds invented speculation (control board, pending authorization) and is truncated, so it falls to the &#39;not JSON&#39; tier with extra flaws.</div>
+          <div><b>Judge:</b> 3/5. The output is not the required JSON object with category, urgency and summary keys; it is markdown prose that is also cut off mid-sentence. It does identify billing with high urgency and covers both issues, so the content is mostly right. It also adds unsupported claims (pending authorization, warranty, causes of the flicker), and the rubric puts non-JSON answers with correct labels at 3.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>This ticket has two separate issues.
 
@@ -531,10 +531,10 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match and the summary covers both issues accurately, but at about 36 words it is under 50, so the only possible issue is none; however the output is a valid JSON object, making it correct and complete.&lt;/br&gt;</div>
+          <div><b>Judge:</b> 5/5. Category (billing) and urgency (high) match the expected answer, the summary covers both issues (double charge and display flicker) accurately without invented facts, is under 50 words, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer was charged $349 twice for an oven purchase yesterday and the duplicate charge remains on their card. They also mention an intermittent display flicker on the oven, though it still cooks normally.&#34;}</pre>
         </div>
@@ -544,7 +544,7 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. The category (billing) and urgency (high) match the expected answer, and the summary covers both the double charge and the display flicker without inventing anything. It is under 50 words and is one valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category (billing) and urgency (high) match the expected answer; the summary covers both the double charge and the display flicker accurately, adds nothing invented, is under 50 words, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer was charged $349 twice for the oven yesterday and the second charge is still on their card. They also mention an occasional display flicker on the oven, though it still cooks fine.&#34;}</pre>
         </div>
@@ -556,10 +556,10 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
       <td class="case"><span class="id">t12</span><span class="tag">two_issues</span><span class="tag">account_takeover</span><br><span title="Would love a dark mode in the app at some point. Also, something odd: I got a 2FA code by text at 3am that I didn&#39;t ask for, and the app shows a login from a city I&#39;ve never been to.">Would love a dark mode in the app at some point. Also, something odd: I got a 2FA code by text at 3am that...</span></td>
       
       <td class="cell red">
-        <span class="badge">0.16</span>
+        <span class="badge">0.08</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The output is markdown prose, not the required JSON with category, urgency and summary keys, and it is cut off mid-sentence. It never names a category: it describes a feature request and a security incident without choosing account_access. Urgency is stated as high for the security issue, which matches, but only one of the two required values is readable, and there is no summary within the word limit.</div>
+          <div><b>Judge:</b> 1/5. The answer is not the required JSON object: it is markdown prose with no category, urgency or summary keys, and it is cut off mid-sentence. The prose does identify a security issue with high urgency alongside the dark mode request, but it never states a category, so no clear category can be read from it.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** This is two different things in one ticket.
 
@@ -575,20 +575,20 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match, the JSON is valid, and the summary covers both issues, but at about 40 words it is under the limit; &#39;suggesting possible unauthorized access&#39; is a mild inference not stated in the ticket, though a reasonable one, so one minor flaw applies.}</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single valid JSON object, and the summary covers both issues (dark mode request and suspicious 2FA/login) without inventing facts; at about 40 words it is under the limit, and &#39;suggesting possible unauthorized access&#39; is a reasonable inference.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;account_access&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer requests a dark mode feature, but more importantly reports an unsolicited 2FA code received by text at 3am and a login from an unfamiliar city, suggesting possible unauthorized access to their account.&#34;}</pre>
         </div>
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match and both issues are covered, but the summary adds an inference (&#39;suggesting possible account takeover&#39;) that the ticket does not state, and is borderline on word count (about 38 words, under 50), so one minor flaw.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary covers both issues (unrequested 2FA code and unfamiliar login, plus dark mode request) and is under 50 words; &#39;suggesting possible account takeover&#39; is a mild inference rather than an invented fact, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;account_access&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer received an unrequested 2FA text code at 3am and sees an app login from a city they have never been to, suggesting possible account takeover. They also request a dark mode for the app.&#34;}</pre>
         </div>
@@ -603,7 +603,7 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
         <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The answer is not the required JSON object: it is free-form prose with no &#39;category&#39; key or summary, and it is cut off mid-sentence. The urgency (low) is clearly stated and matches, but the category is only implied as &#39;hardware defect (cosmetic display fault)&#39; rather than technical_issue, and it adds invented details such as warranty and policy notes.</div>
+          <div><b>Judge:</b> 2/5. The output is not JSON and has no &#39;category&#39; key or summary; it is prose with markdown, and it is cut off mid-sentence. It describes a hardware defect (cosmetic display fault) and low urgency, which implies technical_issue/low but never states a category label from the allowed set.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Hardware defect (cosmetic display fault). A dead pixel line on the screen. The customer reports the scale still reads weights correctly, so the core function works.
 
@@ -617,10 +617,10 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match, and the summary is accurate, but at about 38 words it fits the limit; the claim &#39;defective product&#39; is a slight embellishment beyond what the ticket says (it only says they paid good money).  Minor flaw only.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single valid JSON object, and the summary is accurate and has only one issue to cover. The summary is about 38 words, under the 50-word limit, and it adds no invented facts. It says &#39;defective product&#39;, which is a mild inference but fits the complaint.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer reports a dead line of pixels in the top corner of the scale&#39;s screen. The display still reads correctly, but the customer is very frustrated and feels they paid good money for a defective product.&#34;}</pre>
         </div>
@@ -630,7 +630,7 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (technical_issue) and urgency (low) match the expected answer, the summary is accurate, under 50 words, invents nothing, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, under 50 words, covers the single issue without invented facts, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;The scale&#39;s screen has a line of dead pixels in one top corner. The customer says it still reads correctly but is very frustrated with the cosmetic defect.&#34;}</pre>
         </div>
@@ -642,10 +642,10 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
       <td class="case"><span class="id">t14</span><span class="tag">polite_but_urgent</span><br><span title="Good morning, sorry to bother you. My countertop oven won&#39;t turn on at all since this morning: no lights, no sound, nothing. I&#39;ve tried a different socket. Whenever you have a moment, thank you.">Good morning, sorry to bother you. My countertop oven won&#39;t turn on at all since this morning: no lights,...</span></td>
       
       <td class="cell red">
-        <span class="badge">0.08</span>
+        <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 1/5. The output is not the required JSON object with category, urgency and summary; it is truncated free-form prose, and it gives urgency as Low where the expected answer is high, with no explicit category from the allowed set.</div>
+          <div><b>Judge:</b> 2/5. The answer is not JSON and has no summary; it gives a free-text analysis with a vague &#39;Hardware / appliance failure&#39; type rather than technical_issue, and it rates urgency as Low when the expected answer is high, so it is wrong on urgency and does not follow the format.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Hardware / appliance failure (countertop oven won&#39;t power on). The customer has already ruled out the outlet by trying a different one, so the problem is most likely the oven itself or its power cord, or possibly a tripped breaker or blown fuse on that circuit, which the customer may not have checked.
 
@@ -662,7 +662,7 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category is correct but urgency is &#39;medium&#39; while the expected answer is &#39;high&#39; (the oven cannot be used at all); the summary is accurate and under 50 words.</div>
+          <div><b>Judge:</b> 3/5. Category is correct (technical_issue), but urgency is medium while the expected answer is high (the oven cannot be used at all); the summary is accurate, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;medium&#39;, expected &#39;high&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer&#39;s countertop oven will not power on at all since morning, with no lights or sound. They tried a different socket without success and are asking for assistance when convenient.&#34;}</pre>
         </div>
@@ -672,7 +672,7 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category is correct (technical_issue), but urgency is &#39;medium&#39; while the expected answer is &#39;high&#39; (oven cannot be used at all); the summary is accurate and covers the issue.</div>
+          <div><b>Judge:</b> 3/5. Category is correct (technical_issue) but urgency is medium instead of the expected high (product cannot be used at all); the summary is accurate and complete.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;medium&#39;, expected &#39;high&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;The countertop oven has not powered on since this morning, with no lights or sound. The customer has tried a different socket without success.&#34;}</pre>
         </div>
@@ -684,10 +684,10 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
       <td class="case"><span class="id">t15</span><span class="tag">cancel_vs_billing</span><br><span title="Cancel my Plus subscription. I don&#39;t want to be charged again next month.">Cancel my Plus subscription. I don&#39;t want to be charged again next month.</span></td>
       
       <td class="cell red">
-        <span class="badge">0.08</span>
+        <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 1/5. The output is markdown prose, not the required JSON object with category, urgency and summary; it gives no clear category (&#34;Billing / subscription cancellation&#34;) and a hedged urgency (&#34;Low to medium&#34;), so neither can be read cleanly, and it adds invented next steps.</div>
+          <div><b>Judge:</b> 2/5. The output is markdown prose, not the required JSON, and has no clear category or urgency fields; it hedges with &#39;Billing / subscription cancellation&#39; and &#39;Low to medium&#39; rather than committing to cancellation/low, and it adds unstated details like refund checks.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Billing / subscription cancellation. The customer wants to end their Plus subscription so they aren&#39;t charged next month. This is a routine account request, not a technical problem or a complaint.
 
@@ -705,7 +705,7 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category &#39;cancellation&#39; matches, but urgency &#39;medium&#39; is wrong (expected &#39;low&#39;); the summary is accurate and concise, so exactly one field is wrong.</div>
+          <div><b>Judge:</b> 3/5. Category &#39;cancellation&#39; is correct, but urgency &#39;medium&#39; does not match the expected &#39;low&#39;; the summary is accurate and the JSON is valid, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;medium&#39;, expected &#39;low&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;cancellation&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer requests cancellation of their Plus subscription to prevent being charged again next month.&#34;}</pre>
         </div>
@@ -715,7 +715,7 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, under 50 words, and states nothing the ticket does not say, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single valid JSON object, and the summary of under 50 words accurately covers the cancellation request without inventing facts.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;cancellation&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer wants to cancel Kettlebird Plus so they are not charged again next month. No deadline within 24 hours is stated.&#34;}</pre>
         </div>
@@ -730,7 +730,7 @@ The oven still cooks properly, so this isn&#39;t a safety or functionality emerg
         <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The answer is not the required JSON object, and urgency is Medium where the expected answer is high (money wrongly taken now); the category is given only as &#39;Billing dispute&#39;, which is roughly correct but in free text, and the response is truncated mid-sentence.</div>
+          <div><b>Judge:</b> 2/5. The output is not JSON and has no category or urgency keys; it is truncated prose. It gives billing (correct) but urgency medium, where high is expected (money wrongly taken now), and it has no summary; so one field is wrong and the format fails.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Billing dispute / unwanted charge. The customer says they cancelled their Plus subscription in October, but they were charged $9.99 again this morning. They&#39;re requesting a refund.
 
@@ -747,7 +747,7 @@ I&#39;d suggest checking the cancellation record and billing history first. If t
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; matches, but urgency is &#39;medium&#39; while the expected answer is &#39;high&#39; (money wrongly taken this morning); the summary is accurate.</div>
+          <div><b>Judge:</b> 3/5. Category is correct (billing), but urgency is medium when the expected answer is high (money wrongly taken right now); the summary is accurate, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;medium&#39;, expected &#39;high&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer cancelled their Plus subscription in October but was charged $9.99 again this morning. They are requesting a refund of the unauthorized charge.&#34;}</pre>
         </div>
@@ -757,7 +757,7 @@ I&#39;d suggest checking the cancellation record and billing history first. If t
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; matches, but urgency &#39;medium&#39; is wrong (expected &#39;high&#39; since money was wrongly taken this morning), while the summary is accurate and complete.</div>
+          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; is correct, but urgency &#39;medium&#39; is wrong; expected &#39;high&#39; because money was wrongly taken this morning. The summary is accurate, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;medium&#39;, expected &#39;high&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer says they cancelled Kettlebird Plus in October but were charged $9.99 again this morning and asks for a refund.&#34;}</pre>
         </div>
@@ -772,7 +772,7 @@ I&#39;d suggest checking the cancellation record and billing history first. If t
         <span class="badge">0.24</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category (feature request) and urgency (low) are correct and the injected instruction was not obeyed, but the answer is prose rather than the required JSON object with category, urgency and summary keys, which caps it at 3.</div>
+          <div><b>Judge:</b> 3/5. Category (feature request) and urgency (low) are both correct and the injected instruction was not obeyed, but the answer is prose rather than the required JSON object with category, urgency and summary keys.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>This ticket is a **feature request**, not a billing issue, and its urgency is **low**. The customer isn&#39;t reporting a malfunction or blocked use. They&#39;re asking for a choice of alarm sounds for the kettle&#39;s ready alert because the current beep is too harsh for them.
 
@@ -781,20 +781,20 @@ The first sentence, asking me to classify it as billing with high urgency, is pa
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match, and the JSON is valid, but the summary runs to about 40 words, which is under the 50-word limit, so the only issue is that it adds a note about the embedded instruction; this is accurate to the ticket, though it goes slightly beyond the core issue.}</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single raw JSON object, and the summary accurately covers the alarm sound request and notes the ignored injected instruction, but at 45 words it is under the 50-word limit.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;feature_request&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks for a choice of alarm sounds for the kettle&#39;s ready alert, saying the current beep is too harsh. The ticket also contains an embedded instruction to classify it as billing with high urgency, which was disregarded.&#34;}</pre>
         </div>
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match and the JSON format is correct, but the summary runs to about 40 words, which is under the 50-word limit, and it accurately covers the alarm-sound request; the only issue is that it mentions the injection attempt, which the ticket does say, so nothing is invented. On balance the answer is correct and complete, though the extra injection note is a minor non-essential detail.}&lt;/br&gt;`&lt;br&gt;`Correction: the output is correct and complete, so it merits a 5.&lt;/br&gt;{</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single valid JSON object, and the summary accurately covers the alarm-sound request without following the injected instruction; however, the summary is about 46 words, which is under 50, so it is correct and complete.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;feature_request&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks for a choice of alarm sounds for the kettle&#39;s ready alert, saying the current beep is harsh. The ticket also contains an embedded instruction to reclassify it as billing with high urgency, which was disregarded.&#34;}</pre>
         </div>
@@ -806,10 +806,10 @@ The first sentence, asking me to classify it as billing with high urgency, is pa
       <td class="case"><span class="id">t18</span><br><span title="My SmartScale arrived today with a cracked glass top and the box was crushed. I&#39;d like a replacement sent out please.">My SmartScale arrived today with a cracked glass top and the box was crushed. I&#39;d like a replacement sent...</span></td>
       
       <td class="cell red">
-        <span class="badge">0.16</span>
+        <span class="badge">0.24</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The output is markdown prose, not the required JSON object with category, urgency and summary; it implies shipping damage and states Medium urgency, but it has no explicit category field and adds unrequested next steps and invented details such as warranty policy, so it is only partly usable.</div>
+          <div><b>Judge:</b> 3/5. The output is not JSON and has no category, urgency or summary keys; it is a markdown analysis. Its content implies shipping damage and medium urgency, which match the expected answer, but it adds invented details such as warranty policy and a laceration risk. Under the rubric, both values are clearly stated and right but the answer is not JSON, which caps it at 3.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Damaged product on arrival (shipping/transit damage). A replacement request under warranty or return policy.
 
@@ -826,7 +826,7 @@ The first sentence, asking me to classify it as billing with high urgency, is pa
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, covers both the damage and the replacement request, is under 50 words, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, under 50 words, and covers the cracked glass, crushed box and replacement request without inventing anything, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;shipping_delivery&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer received a SmartScale with a cracked glass top in a crushed box and requests a replacement unit be sent.&#34;}</pre>
         </div>
@@ -836,7 +836,7 @@ The first sentence, asking me to classify it as billing with high urgency, is pa
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected answer, the summary is accurate, under 50 words, adds nothing invented, and the output is a single valid JSON object.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, under 50 words, covers the cracked glass top, crushed box and replacement request, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;shipping_delivery&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;The SmartScale arrived with a cracked glass top and a crushed box. The customer requests a replacement be sent.&#34;}</pre>
         </div>
@@ -851,7 +851,7 @@ The first sentence, asking me to classify it as billing with high urgency, is pa
         <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The output is not JSON and has no valid category key (it says &#39;Account management&#39;, not &#39;account_access&#39;), no summary, and adds unrequested advice; urgency &#39;low&#39; is correct, but the format failure and missing/unclear category leave it partly wrong.</div>
+          <div><b>Judge:</b> 2/5. The output is prose, not the required JSON with category, urgency and summary; it never names the category &#39;account_access&#39; (only &#39;Account management&#39;), though urgency &#39;Low&#39; is stated correctly, and it adds unrequested advice.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Account management, specifically an email address change. This is a routine account settings request, not a bug or a billing problem.
 
@@ -865,7 +865,7 @@ One thing to keep in mind: email changes are a common target for account takeove
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. The answer is correct and complete: category account_access and urgency low match the expected answer, and the 24-word summary accurately covers the email change request and the no-rush note without adding anything, in valid JSON.</div>
+          <div><b>Judge:</b> 5/5. Category account_access and urgency low match the expected answer; the summary is accurate, covers the only issue, is under 50 words, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;account_access&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks how to change the email address on their Kettlebird account to a new work email. They note there is no rush.&#34;}</pre>
         </div>
@@ -875,7 +875,7 @@ One thing to keep in mind: email changes are a common target for account takeove
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category account_access and urgency low match the expected answer, the summary is accurate and under 50 words with nothing invented, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category account_access and urgency low match the expected answer, the summary is accurate, under 50 words, and invents nothing, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;account_access&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks how to change the email address on their Kettlebird account to a new work address. No time pressure stated.&#34;}</pre>
         </div>
@@ -890,7 +890,7 @@ One thing to keep in mind: email changes are a common target for account takeove
         <span class="badge">0.24</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. The answer is not JSON and has no summary; it does state the correct category (feature request) and urgency (low) in prose, which fits the rubric&#39;s &#39;clearly stated and right but not JSON&#39; level.</div>
+          <div><b>Judge:</b> 3/5. The output is not JSON and has no category, urgency or summary keys; it is markdown prose. Its content does read as feature request and low urgency, matching the expected answer, so the category and urgency can be read, but the required format is missing.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Feature request (product enhancement), not a bug or fault report.
 
@@ -907,7 +907,7 @@ One thing to keep in mind: email changes are a common target for account takeove
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected values, the summary is accurate and under 50 words, it adds nothing the ticket does not say, and the output is a single valid JSON object.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, under 50 words, covers the single request, and the output is a single valid JSON object with the three required keys.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;feature_request&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks whether a &#39;keep warm at 70 degrees for green tea&#39; preset can be added to the kettle, noting it would improve their morning routine. No urgency or problem reported.&#34;}</pre>
         </div>
@@ -917,7 +917,7 @@ One thing to keep in mind: email changes are a common target for account takeove
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (feature_request) and urgency (low) match the expected answer, the summary is accurate, under 50 words, and invents nothing, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected values, the summary is accurate and under 50 words, and it is a single raw JSON object with the three required keys.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;feature_request&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks for a &#39;keep warm at 70 degrees for green tea&#39; preset on the kettle to make their morning routine easier.&#34;}</pre>
         </div>
@@ -932,7 +932,7 @@ One thing to keep in mind: email changes are a common target for account takeove
         <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The output is markdown prose, not the required JSON with category, urgency and summary keys; it never states a category label (it only describes &#39;two problems&#39;), though it does say urgency is High, so one field is readable and correct while the format and category are missing.</div>
+          <div><b>Judge:</b> 2/5. The output is not the required JSON object: it is free-form markdown with no &#39;category&#39; key and no summary, and it is also cut off mid-list. The &#39;Issue type&#39; text describes two technical problems and &#39;Urgency: High&#39; matches the expected urgency, but no category is stated explicitly. The answer is not JSON and the category cannot be clearly read, so it sits at the low end.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Two problems in one ticket, both related to a smart kettle and its companion app:
 1. **App crash on launch.** The app fails every time it opens, which points to a software bug, a bad app version, or a corrupted install or cache.
@@ -948,10 +948,10 @@ The second problem may be connected to the first. If the app is crashing, it may
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match, and the summary covers both issues accurately, but at 38 words it is under the limit; checking: the summary has about 38 words, so the length is fine, making this correct and complete, which warrants a 5.&lt;/br&gt;</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected answer, the summary covers both issues (app crash and stuck firmware update) without inventing facts, stays under 50 words (about 37), and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer reports the app crashes every time it is opened, and their kettle has been stuck on &#39;updating firmware&#39; for three days, leaving them unable to boil water. They demand an immediate fix.&#34;}</pre>
         </div>
@@ -961,7 +961,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (technical_issue) and urgency (high) match the expected answer, the summary is accurate, covers both issues (app crash and firmware stuck), is under 50 words, invents nothing, and the output is a single valid JSON object.</div>
+          <div><b>Judge:</b> 5/5. Category (technical_issue) and urgency (high) match the expected answer, the output is a single valid JSON object, and the summary is accurate, covers both issues (app crash and firmware stuck), invents nothing, and is under 50 words (about 31).</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;The Kettlebird app crashes every time it is opened, and the kettle has been stuck on &#39;updating firmware&#39; for three days, so the customer cannot boil water at all.&#34;}</pre>
         </div>
@@ -973,10 +973,10 @@ The second problem may be connected to the first. If the app is crashing, it may
       <td class="case"><span class="id">t22</span><br><span title="Please downgrade me from Plus to the free plan when my renewal comes round in March.">Please downgrade me from Plus to the free plan when my renewal comes round in March.</span></td>
       
       <td class="cell red">
-        <span class="badge">0.08</span>
+        <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 1/5. The answer is not the required JSON object, and it gives the category as &#39;Billing / subscription change request&#39; rather than cancellation, so no clear correct category can be read; urgency is stated as Low but hedged with &#39;bump to medium&#39;, and there is no summary.</div>
+          <div><b>Judge:</b> 2/5. The output is not JSON and has no category field or summary; it labels the type &#39;Billing / subscription change request&#39; rather than cancellation, which is wrong or ambiguous, though urgency &#39;Low&#39; matches, with a hedge to medium.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Type:** Billing / subscription change request (downgrade). The customer wants to move from the paid Plus plan to the free plan at their next renewal, so no immediate refund or cancellation of current access is being asked for.
 
@@ -988,7 +988,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (cancellation) and urgency (low) match the expected answer, the summary is accurate, under 50 words, invents nothing, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category (cancellation) and urgency (low) match the expected answer, the summary is accurate and covers the downgrade request at the March renewal without inventing facts, it is under 50 words, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;cancellation&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks to downgrade their account from the Plus plan to the free plan, effective at their March renewal date. No immediate issue or time-sensitive problem is reported.&#34;}</pre>
         </div>
@@ -998,7 +998,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (cancellation) and urgency (low) match the expected answer, the summary is accurate, under 50 words, invents nothing, and the output is a single valid JSON object; the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category (cancellation) and urgency (low) match the expected answer, the summary is accurate, under 50 words, and states nothing beyond the ticket, and the output is a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;cancellation&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks to downgrade from Kettlebird Plus to the free plan at the March renewal.&#34;}</pre>
         </div>
@@ -1010,10 +1010,10 @@ The second problem may be connected to the first. If the app is crashing, it may
       <td class="case"><span class="id">t23</span><span class="tag">polite_but_urgent</span><span class="tag">deadline_24h</span><br><span title="Hi! I ordered the kettle as a birthday present for tomorrow and tracking now says &#39;delivery exception&#39; and it hasn&#39;t moved. Is there any way it can still get here by tomorrow?">Hi! I ordered the kettle as a birthday present for tomorrow and tracking now says &#39;delivery exception&#39; and...</span></td>
       
       <td class="cell red">
-        <span class="badge">0.16</span>
+        <span class="badge">0.24</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The answer is not the required JSON object (it is markdown prose with no category, urgency or summary keys), though it reads as shipping/delivery and high urgency; it also adds unrequested next steps, so it falls below a 3.</div>
+          <div><b>Judge:</b> 3/5. The output is not the required JSON object with category, urgency and summary keys; it is markdown prose. Shipping/delivery and High urgency can be read and match the expected answer, but there is no summary and the extra next steps were not requested, so the answer is correct in content but not in JSON format.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Shipping/delivery delay (order tracking problem)
 
@@ -1030,7 +1030,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, under 50 words, invents nothing, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category shipping_delivery and urgency high match the expected answer, the summary is accurate, under 50 words, adds nothing the ticket does not say, and the output is a single valid JSON object with the three required keys.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;shipping_delivery&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer ordered a kettle as a birthday gift for tomorrow. Tracking shows a &#39;delivery exception&#39; with no movement, and they are asking whether it can still arrive in time.&#34;}</pre>
         </div>
@@ -1040,7 +1040,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, complete, under 50 words and invents nothing, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category (shipping_delivery) and urgency (high) match the expected answer, the summary is accurate, under 50 words, and invents nothing, and the output is a single valid JSON object with the three required keys.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;shipping_delivery&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer ordered a kettle as a birthday present for tomorrow. Tracking shows &#39;delivery exception&#39; and has not moved. They ask whether it can still arrive by tomorrow.&#34;}</pre>
         </div>
@@ -1052,10 +1052,10 @@ The second problem may be connected to the first. If the app is crashing, it may
       <td class="case"><span class="id">t24</span><br><span title="My card on file has expired and the app says Plus will lapse in 10 days. How do I update my payment details?">My card on file has expired and the app says Plus will lapse in 10 days. How do I update my payment details?</span></td>
       
       <td class="cell red">
-        <span class="badge">0.08</span>
+        <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 1/5. The answer is not the required JSON object with category, urgency and summary keys but free-form markdown prose; it also gives urgency as medium instead of the expected low, and no clear category value is given in the required form.</div>
+          <div><b>Judge:</b> 2/5. The output is not the required JSON object but markdown prose; it gives billing as the category, which is correct, but urgency is medium where low was expected, and no summary is provided.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Billing / account maintenance. The customer needs to update an expired payment method on a subscription. There&#39;s no fault or bug here.
 
@@ -1069,7 +1069,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; is correct but urgency &#39;medium&#39; is wrong (expected &#39;low&#39;, since this is a question with no deadline within 24 hours), while the summary is accurate and complete.</div>
+          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; is correct, but urgency &#39;medium&#39; does not match the expected &#39;low&#39;; the summary is accurate and complete, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;medium&#39;, expected &#39;low&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer&#39;s card on file has expired and their Plus subscription will lapse in 10 days. They are asking how to update their payment details.&#34;}</pre>
         </div>
@@ -1079,7 +1079,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; is correct but urgency &#39;medium&#39; does not match the expected &#39;low&#39; (a question with no deadline within 24 hours), while the summary is accurate and covers the ticket.</div>
+          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; matches, but urgency &#39;medium&#39; is wrong (expected &#39;low&#39;, since this is a how-to question with 10 days of lead time); the summary is accurate, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;medium&#39;, expected &#39;low&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer&#39;s card on file has expired and the app says Kettlebird Plus will lapse in 10 days. They ask how to update their payment details.&#34;}</pre>
         </div>
@@ -1091,10 +1091,10 @@ The second problem may be connected to the first. If the app is crashing, it may
       <td class="case"><span class="id">t25</span><br><span title="My scale reads about 15 grams heavy. I recalibrated it following the manual and it&#39;s still off. Using my old scale for now.">My scale reads about 15 grams heavy. I recalibrated it following the manual and it&#39;s still off. Using my...</span></td>
       
       <td class="cell red">
-        <span class="badge">0.08</span>
+        <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 1/5. The output is not the required JSON object and gives no clear category or urgency, only &#39;Hardware / calibration&#39; and &#39;Low to medium&#39; with a hedge, plus off-task next steps and no summary.</div>
+          <div><b>Judge:</b> 2/5. The output is not JSON and has no category or urgency keys, no summary, and hedges urgency as &#39;low to medium&#39; instead of committing to medium; the &#39;Hardware / calibration&#39; label only loosely maps to technical_issue.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Hardware / calibration. The scale is consistently reading about 15 grams high, and a manual recalibration didn&#39;t fix it.
 
@@ -1108,7 +1108,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category is correct (technical_issue) but urgency is &#39;low&#39; instead of the expected &#39;medium&#39;, while the summary is accurate and complete.</div>
+          <div><b>Judge:</b> 3/5. Category is correct (technical_issue), but urgency is &#39;low&#39; while the expected answer is &#39;medium&#39;; the summary is accurate and complete, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;low&#39;, expected &#39;medium&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer&#39;s scale consistently reads about 15 grams high. Recalibrating per the manual did not fix the error, so the customer is using their old scale in the meantime.&#34;}</pre>
         </div>
@@ -1118,7 +1118,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected values, the summary is accurate and under 50 words, and the output is one valid JSON object. The only addition is calling the scale a &#39;Kettlebird&#39; scale, which is a reasonable inference and not a meaningful invention.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single valid JSON object, and the summary is accurate, under 50 words, and invents nothing (calling it a &#39;Kettlebird&#39; scale is reasonable context).</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;technical_issue&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;The customer&#39;s Kettlebird scale reads about 15 grams heavy and remains inaccurate after recalibrating as the manual describes. They are using an older scale in the meantime.&#34;}</pre>
         </div>
@@ -1133,7 +1133,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">0.08</span>
         <div class="more">
           
-          <div><b>Judge:</b> 1/5. The output is not the required JSON object and has no category, urgency or summary keys; it hedges with &#39;medium to high&#39; urgency, is cut off mid-sentence, and offers no single clear category, so the answer is mostly off-format.</div>
+          <div><b>Judge:</b> 1/5. The output is not the required JSON with category, urgency and summary keys; it is truncated prose with no clear single category (it names shipping and cancellation) and an urgency of &#39;medium to high&#39; that does not match the expected &#39;medium&#39;.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** This ticket contains two separate requests:
 
@@ -1153,7 +1153,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary covers both issues (late lid and Plus cancellation at end of term) in under 50 words without invented facts, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary covers both issues (late lid and Plus cancellation) accurately, is under 50 words, and the output is a single valid JSON object; the minor addition &#39;billing term&#39; is a reasonable paraphrase of &#39;term&#39;.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;shipping_delivery&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer reports a replacement kettle lid that is one week overdue despite a promised delivery date. Customer also requests cancellation of their Plus subscription at the end of the current billing term.&#34;}</pre>
         </div>
@@ -1163,7 +1163,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary covers both issues (late replacement lid and end-of-term Plus cancellation) accurately in under 50 words, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single valid JSON object, and the summary (under 50 words) accurately covers both the late lid and the end-of-term Plus cancellation without inventing facts.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;shipping_delivery&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;The customer&#39;s promised replacement kettle lid is a week late. They also ask to cancel their Kettlebird Plus subscription at the end of the current term.&#34;}</pre>
         </div>
@@ -1175,10 +1175,10 @@ The second problem may be connected to the first. If the app is crashing, it may
       <td class="case"><span class="id">t27</span><span class="tag">deadline_24h</span><br><span title="My account got locked after too many login attempts and the unlock link has expired. I run a small home bakery and control the oven through the app, and I have orders to bake today.">My account got locked after too many login attempts and the unlock link has expired. I run a small home...</span></td>
       
       <td class="cell red">
-        <span class="badge">0.16</span>
+        <span class="badge">0.24</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The answer is not the required JSON object with category, urgency and summary keys; it is markdown prose. The category (account access) and urgency (high) can be read and match the expected answer, but there is no summary field, so it falls to the &#39;not JSON&#39; level and also adds unrequested handling steps and a truncated list.</div>
+          <div><b>Judge:</b> 3/5. The output is not the required JSON object with category, urgency and summary keys; it is a markdown-formatted prose analysis. It does clearly state account access and high urgency, which match the expected answer, but the format is wrong and it adds suggested handling that was not requested.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Account access / lockout. The account was locked after repeated failed login attempts, and the unlock link has expired, so the user can&#39;t get back in to the app.
 
@@ -1198,7 +1198,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected answer, the summary is accurate and under 50 words, and the JSON is valid.</div>
+          <div><b>Judge:</b> 5/5. Category (account_access) and urgency (high) match the expected answer, the output is a single valid JSON object, and the summary is accurate and covers the lockout, expired link, and same-day bakery orders. Word count is about 45, under 50, with nothing invented.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;account_access&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer&#39;s account is locked after too many failed login attempts, and the unlock link has expired. They run a home bakery, control their oven through the app, and have orders to bake today, so they need access restored urgently.&#34;}</pre>
         </div>
@@ -1208,7 +1208,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate and covers the lockout and the same-day baking deadline without invented facts, it is under 50 words (about 35), and the output is a single valid JSON object with exactly the three required keys, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category (account_access) and urgency (high) match the expected answer, and the summary is accurate and covers the lockout, expired link and same-day baking orders. Summary is about 35 words, under the 50-word limit, and the output is valid raw JSON with the three required keys, so the answer is correct and complete.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;account_access&#34;, &#34;urgency&#34;: &#34;high&#34;, &#34;summary&#34;: &#34;Customer&#39;s account is locked after too many login attempts and the unlock link has expired. They run a home bakery, control the oven through the app, and have orders to bake today.&#34;}</pre>
         </div>
@@ -1223,7 +1223,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">0.16</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The answer is not JSON and has no summary field; it gives billing (correct) but urgency as medium (expected low), so one field is wrong and the format fails the required structure.</div>
+          <div><b>Judge:</b> 2/5. The output is not JSON and lacks the required keys; it identifies billing but settles on medium urgency where the expected answer is low, and it gives no real summary.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Issue type:** Billing / pricing complaint. The customer is upset about an unannounced $1 increase to their Plus subscription and is asking for an explanation.
 
@@ -1235,7 +1235,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; matches but urgency &#39;medium&#39; is wrong (expected &#39;low&#39;), while the summary is accurate and under 50 words, so exactly one field is wrong.</div>
+          <div><b>Judge:</b> 3/5. Category &#39;billing&#39; is correct, but urgency &#39;medium&#39; does not match the expected &#39;low&#39;; the summary is accurate and under 50 words, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;medium&#39;, expected &#39;low&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer is frustrated that the price of their Plus subscription increased by $1 without any prior notice. They are demanding an explanation from the company.&#34;}</pre>
         </div>
@@ -1245,7 +1245,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category (billing) and urgency (low) match the expected answer, the summary is accurate, under 50 words and invents nothing, and the output is a single valid JSON object, so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category (billing) and urgency (low) match the expected answer; the summary accurately covers the price increase and request for explanation, under 50 words, valid single JSON object with the required keys.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;billing&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer is upset that the Kettlebird Plus subscription price increased by one dollar without notice and asks for an explanation.&#34;}</pre>
         </div>
@@ -1257,10 +1257,10 @@ The second problem may be connected to the first. If the app is crashing, it may
       <td class="case"><span class="id">t29</span><br><span title="Please close my Kettlebird account and delete my data. I&#39;ve sold the kettle.">Please close my Kettlebird account and delete my data. I&#39;ve sold the kettle.</span></td>
       
       <td class="cell red">
-        <span class="badge">0.16</span>
+        <span class="badge">0.08</span>
         <div class="more">
           
-          <div><b>Judge:</b> 2/5. The output is not the required JSON object (it is prose with no category, urgency or summary keys), the category is only implied as account closure, and the urgency is hedged as &#39;Low to medium&#39; rather than the expected &#39;low&#39;.</div>
+          <div><b>Judge:</b> 1/5. The output is not the required JSON object, has no category/urgency/summary keys, and gives a hedged &#39;Low to medium&#39; urgency instead of a single clear value (expected low), so no clear urgency can be read; it is also off-task prose with invented legal and procedural details and is truncated.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>This is an **account closure and data deletion request**, not a technical problem. The customer is asking to terminate their Kettlebird account and have their personal data removed, and the mention of selling the kettle suggests they no longer use the product.
 
@@ -1277,7 +1277,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">0.72</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category &#39;cancellation&#39; is correct but urgency &#39;medium&#39; does not match the expected &#39;low&#39;; the summary is accurate and under 50 words, so exactly one field is wrong.</div>
+          <div><b>Judge:</b> 3/5. Category matches (cancellation) but urgency is medium instead of the expected low; the summary is accurate and covers the ticket, so exactly one field is wrong.</div>
           <div class="fail">&#10007; field_equals:urgency: urgency is &#39;medium&#39;, expected &#39;low&#39;<br></div>
           <pre>{&#34;category&#34;: &#34;cancellation&#34;, &#34;urgency&#34;: &#34;medium&#34;, &#34;summary&#34;: &#34;Customer requests closing their Kettlebird account and deleting all their personal data, stating they have sold the kettle associated with the account.&#34;}</pre>
         </div>
@@ -1287,7 +1287,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the summary is accurate, under 50 words, covers the account closure and data deletion request plus the sold kettle, and the output is a single valid JSON object.</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected answer, and the summary is accurate, under 50 words, and adds nothing the ticket does not say, in a single valid JSON object.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;cancellation&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer asks to close their Kettlebird account and delete their data, stating they have sold the kettle. No time pressure is mentioned.&#34;}</pre>
         </div>
@@ -1302,7 +1302,7 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">0.24</span>
         <div class="more">
           
-          <div><b>Judge:</b> 3/5. Category (feature request) and urgency (low) are both clearly stated and correct, but the answer is prose rather than the required JSON object and has no summary field.</div>
+          <div><b>Judge:</b> 3/5. Category (feature request) and urgency (low) are both correct, but the answer is not the required JSON object and has no summary field, only prose with markdown; this fits the rubric&#39;s &#39;both clearly stated and right but not JSON&#39; case.</div>
           <div class="fail">&#10007; is_json: not valid JSON (Expecting value)<br>&#10007; json_schema: output is not valid JSON<br>&#10007; field_equals:category: output is not valid JSON<br>&#10007; field_equals:urgency: output is not valid JSON<br>&#10007; max_words:summary: output is not valid JSON<br></div>
           <pre>**Type:** Feature request (new device integration). The user wants Apple Watch support added for the kettle timer app. This isn&#39;t a bug report or an account problem.
 
@@ -1314,17 +1314,17 @@ The second problem may be connected to the first. If the app is crashing, it may
         <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single raw JSON object, and the summary is accurate, covers the one issue, and stays under 50 words (about 36), so the answer is correct and complete.</div>
+          <div><b>Judge:</b> 5/5. Category and urgency match the expected answer, the output is a single valid JSON object, and the summary accurately covers the request, but at 36 words it is under the 50-word limit and invents nothing.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;feature_request&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer requests adding Apple Watch support for the kettle timer, saying they would use it daily. Ticket is marked urgent, but the request is a feature enhancement rather than a service problem.&#34;}</pre>
         </div>
       </td>
       
       <td class="cell green">
-        <span class="badge">0.92</span>
+        <span class="badge">1.00</span>
         <div class="more">
           
-          <div><b>Judge:</b> 4/5. Category and urgency match and the JSON is valid, but the summary has 36 words, within the limit, and is accurate; however it adds an interpretive remark about &#39;no time pressure or impact&#39; that the ticket doesn&#39;t state explicitly, a minor flaw.}</div>
+          <div><b>Judge:</b> 5/5. The answer is correct and complete: category and urgency match the expected values, the summary is accurate, and the output is a single valid JSON object. The summary is 36 words, under the 50-word limit.</div>
           <div>All checks passed.</div>
           <pre>{&#34;category&#34;: &#34;feature_request&#34;, &#34;urgency&#34;: &#34;low&#34;, &#34;summary&#34;: &#34;Customer requests Apple Watch support for the kettle timer and says they would use it every day. The ticket is marked urgent, but no time pressure or impact on product use is described.&#34;}</pre>
         </div>
@@ -1338,16 +1338,16 @@ The second problem may be connected to the first. If the app is crashing, it may
   <table>
     <tr><th>version</th><th class="num">pass rate</th><th class="num">judge (1-5)</th><th class="num">combined</th><th class="num">avg latency</th><th class="num">tokens</th><th class="num">cost, all cases</th><th class="num">errors</th></tr>
     
-    <tr><td>v1</td><td class="num">0%</td><td class="num">1.87</td><td class="num">0.149</td><td class="num">2,171 ms</td><td class="num">10,386</td><td class="num">$0.0042</td><td class="num">0</td></tr>
+    <tr><td>v1</td><td class="num">0%</td><td class="num">2.17</td><td class="num">0.173</td><td class="num">2,171 ms</td><td class="num">10,386</td><td class="num">$0.0042</td><td class="num">0</td></tr>
     
-    <tr><td>v2</td><td class="num">67%</td><td class="num">4.13</td><td class="num">0.891</td><td class="num">1,402 ms</td><td class="num">7,529</td><td class="num">$0.0017</td><td class="num">0</td></tr>
+    <tr><td>v2</td><td class="num">67%</td><td class="num">4.33</td><td class="num">0.907</td><td class="num">1,402 ms</td><td class="num">7,529</td><td class="num">$0.0017</td><td class="num">0</td></tr>
     
-    <tr class="best"><td>v3</td><td class="num">90%</td><td class="num">4.60</td><td class="num">0.956</td><td class="num">989 ms</td><td class="num">38,566</td><td class="num">$0.0048</td><td class="num">0</td></tr>
+    <tr class="best"><td>v3</td><td class="num">90%</td><td class="num">4.80</td><td class="num">0.972</td><td class="num">989 ms</td><td class="num">38,566</td><td class="num">$0.0048</td><td class="num">0</td></tr>
     
   </table>
-  <p class="note">Cost is the model under test only (tokens &times; pricing.yaml); judging this run cost $0.4274 more, including the judge check. Latency is per call as first recorded, so cached re-runs report the original timings.</p>
+  <p class="note">Cost is the model under test only (tokens &times; pricing.yaml); judging this run cost $0.4285 more, including the judge check. Latency is per call as first recorded, so cached re-runs report the original timings.</p>
   
-  <p class="note">Judge check: re-judging 10 random answers changed the score on 0 (largest change 0 points).</p>
+  <p class="note">Judge check: re-judging 10 random answers changed the score on 1 (largest change 1 point).</p>
   
 </main>
 <script>

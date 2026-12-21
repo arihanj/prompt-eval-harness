@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":4,\"reason\":\"The four expected fields match and red_flags is correctly empty, but the deliverables omit the 60-day reshare usage on Brightline's Instagram and TikTok, and the deadline blends in the reply-by date, so both are slightly incomplete.\"}",
- "input_tokens": 2041,
- "output_tokens": 93,
- "latency_ms": 1384,
- "stop_reason": "end_turn"
-}

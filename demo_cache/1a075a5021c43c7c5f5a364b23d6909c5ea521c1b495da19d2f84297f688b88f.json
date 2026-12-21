@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is correct and complete: category billing and urgency low match the expected answer, the summary accurately covers the VAT invoice request for the annual Plus subscription, is under 50 words, invents nothing, and is a single valid JSON object.\",\"score\":5}",
+ "input_tokens": 1645,
+ "output_tokens": 89,
+ "latency_ms": 1177,
+ "stop_reason": "end_turn"
+}

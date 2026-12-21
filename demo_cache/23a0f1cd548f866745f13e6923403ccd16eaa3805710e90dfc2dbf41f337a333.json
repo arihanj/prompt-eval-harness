@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category and urgency match the expected answer, the summary covers both issues (late lid and Plus cancellation) accurately, is under 50 words, and the output is a single valid JSON object; the minor addition 'billing term' is a reasonable paraphrase of 'term'.\",\"score\":5}",
+ "input_tokens": 1669,
+ "output_tokens": 99,
+ "latency_ms": 1596,
+ "stop_reason": "end_turn"
+}

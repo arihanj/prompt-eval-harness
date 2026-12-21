@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not JSON and has no category or summary keys; it gives a prose description of the issue (connectivity/pairing, which loosely matches technical_issue) but rates urgency Low instead of the expected medium, and it is truncated mid-sentence.\",\"score\":2}",
+ "input_tokens": 1906,
+ "output_tokens": 93,
+ "latency_ms": 1386,
+ "stop_reason": "end_turn"
+}

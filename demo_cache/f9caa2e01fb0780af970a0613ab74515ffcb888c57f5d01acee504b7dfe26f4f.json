@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category (cancellation) and urgency (low) match the expected answer, the summary is accurate, under 50 words, and states nothing beyond the ticket, and the output is a single valid JSON object.\",\"score\":5}",
+ "input_tokens": 1621,
+ "output_tokens": 75,
+ "latency_ms": 1246,
+ "stop_reason": "end_turn"
+}

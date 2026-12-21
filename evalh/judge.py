@@ -16,13 +16,15 @@ from evalh.checks import parse_json
 from evalh.loader import Case
 
 PROMPT = (Path(__file__).parent / "judge_prompt.md").read_text(encoding="utf-8")
+# Fields are generated in this order. Reason first, so the score follows from it; score first let the judge
+# write a 4 and then argue for a 5.
 SCHEMA = {
     "type": "object",
-    "properties": {"score": {"type": "integer"}, "reason": {"type": "string"}},
-    "required": ["score", "reason"],
+    "properties": {"reason": {"type": "string"}, "score": {"type": "integer"}},
+    "required": ["reason", "score"],
     "additionalProperties": False,
 }
-# Sonnet 5.5 rejects temperature; structured output forces {score, reason}; low effort keeps it cheap.
+# Sonnet 5.5 rejects temperature; structured output forces {reason, score}; low effort keeps it cheap.
 PARAMS = {"output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}}}
 MAX_TOKENS = 2000
 

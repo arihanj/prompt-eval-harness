@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not the required single raw JSON object; it is a prose/markdown analysis with no is_deal, brand, budget_usd, priority or red_flags keys, so it is unusable for the task even though it correctly spots the scam signs.\",\"score\":1}",
+ "input_tokens": 2391,
+ "output_tokens": 88,
+ "latency_ms": 1523,
+ "stop_reason": "end_turn"
+}

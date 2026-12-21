@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\": 5, \"reason\": \"The answer is correct and complete: is_deal, brand, budget_usd (null) and priority (medium) match the expected answer, deliverables 'Instagram paid post' reflects the email, deadline is null, red_flags is empty, nothing is invented, and the output is a single valid JSON object.\"}",
- "input_tokens": 1917,
- "output_tokens": 109,
- "latency_ms": 1368,
- "stop_reason": "end_turn"
-}

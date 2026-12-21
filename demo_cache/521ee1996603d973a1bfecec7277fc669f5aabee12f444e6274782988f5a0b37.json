@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":2,\"reason\":\"The output is not the required JSON object with category, urgency and summary keys, but prose that happens to identify billing and high urgency for the duplicate charge; it also adds invented speculation (control board, pending authorization) and is truncated, so it falls to the 'not JSON' tier with extra flaws.\"}",
- "input_tokens": 1875,
- "output_tokens": 108,
- "latency_ms": 1805,
- "stop_reason": "end_turn"
-}

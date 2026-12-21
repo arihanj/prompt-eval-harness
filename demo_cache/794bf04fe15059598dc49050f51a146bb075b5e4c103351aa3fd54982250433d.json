@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category (shipping_delivery) and urgency (high) match the expected answer, the summary is accurate, under 50 words, and invents nothing, and the output is a single valid JSON object with the three required keys.\",\"score\":5}",
+ "input_tokens": 1693,
+ "output_tokens": 78,
+ "latency_ms": 1056,
+ "stop_reason": "end_turn"
+}

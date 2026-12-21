@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is prose, not the required JSON object, so it has none of the required fields (is_deal, brand, budget_usd, priority, red_flags). It is unusable for the task even though its reading of the email as a non-deal is sensible.\",\"score\":1}",
+ "input_tokens": 2062,
+ "output_tokens": 86,
+ "latency_ms": 1245,
+ "stop_reason": "end_turn"
+}

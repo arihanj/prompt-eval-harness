@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category and urgency match the expected answer, and the summary covers both issues (unrecognised email change, password failure) in under 50 words. The only addition is 'suggests possible account takeover', which is a mild inference rather than a stated fact, so the answer is correct and complete.\",\"score\":5}",
+ "input_tokens": 1655,
+ "output_tokens": 99,
+ "latency_ms": 1535,
+ "stop_reason": "end_turn"
+}

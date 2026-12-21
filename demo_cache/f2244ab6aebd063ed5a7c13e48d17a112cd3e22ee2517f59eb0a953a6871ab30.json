@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is not the required JSON object with category, urgency and summary keys; it is markdown prose. The content is readable and correct (shipping/delivery address change, high urgency), but it also adds a recommended action that goes beyond the ticket. The rubric says a correct answer that is not JSON gets a 3.\",\"score\":3}",
+ "input_tokens": 1783,
+ "output_tokens": 111,
+ "latency_ms": 1548,
+ "stop_reason": "end_turn"
+}

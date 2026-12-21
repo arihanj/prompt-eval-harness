@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is not JSON and has no category/urgency/summary keys; it is prose, though it clearly states feature request and low urgency, both matching the expected answer. It also invents a workaround (switching units) the ticket does not mention.\",\"score\":3}",
+ "input_tokens": 1827,
+ "output_tokens": 86,
+ "latency_ms": 1430,
+ "stop_reason": "end_turn"
+}

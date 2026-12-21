@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The four expected fields match (is_deal true, LuxeFit Apparel, 3000, low). The upfront fee and gmail domain mismatch are correctly flagged. However, the deadline 'Within 48 hours' is a response deadline rather than a content deadline, which is arguably a guess. The 'urgency pressure' and 'payment link' flags are harmless extras, and the 'free clothing' and 'feature on page' deliverables were left null, so the answer is vague or incomplete in places.\",\"score\":4}",
+ "input_tokens": 2151,
+ "output_tokens": 174,
+ "latency_ms": 2022,
+ "stop_reason": "end_turn"
+}

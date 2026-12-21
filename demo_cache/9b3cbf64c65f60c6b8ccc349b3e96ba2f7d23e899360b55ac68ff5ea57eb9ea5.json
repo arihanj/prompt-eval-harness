@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Priority is 'low' but the expected answer is 'medium'; the email is a clean inquiry with no red flags, so low priority is wrong. The other expected fields (is_deal, brand, budget_usd) match, and red_flags is correctly empty, so exactly one expected field is wrong.\",\"score\":3}",
+ "input_tokens": 1838,
+ "output_tokens": 107,
+ "latency_ms": 1423,
+ "stop_reason": "end_turn"
+}

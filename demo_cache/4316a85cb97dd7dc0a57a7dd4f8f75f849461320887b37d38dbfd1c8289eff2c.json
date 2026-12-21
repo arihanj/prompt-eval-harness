@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":3,\"reason\":\"Category is correct but urgency is 'medium' while the expected answer is 'high' (the oven cannot be used at all); the summary is accurate and under 50 words.\"}",
- "input_tokens": 1664,
- "output_tokens": 66,
- "latency_ms": 1318,
- "stop_reason": "end_turn"
-}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not the required single raw JSON object: it is markdown prose, truncated mid-sentence, and has no is_deal, brand, budget_usd, deliverables, deadline, priority or red_flags keys. It does reach low priority and flags the perpetual rights and low fee, but that is only in prose, so it is unusable for the task format.\",\"score\":1}",
+ "input_tokens": 2265,
+ "output_tokens": 122,
+ "latency_ms": 1569,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is correct and complete: is_deal, brand, budget_usd (2000) and priority (medium) match the expected answer, deliverables and deadline match the email, red_flags is correctly empty, nothing is invented, and the output is a single valid JSON object.\",\"score\":5}",
+ "input_tokens": 2006,
+ "output_tokens": 97,
+ "latency_ms": 1280,
+ "stop_reason": "end_turn"
+}

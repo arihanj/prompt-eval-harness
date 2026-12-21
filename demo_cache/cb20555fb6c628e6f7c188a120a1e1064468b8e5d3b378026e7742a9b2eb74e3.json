@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is prose, not the required JSON object, so it is unusable: it has none of the keys is_deal, brand, budget_usd, priority or red_flags. It correctly sees there is no deal, but never states is_deal false or priority low.\",\"score\":1}",
+ "input_tokens": 2062,
+ "output_tokens": 88,
+ "latency_ms": 1386,
+ "stop_reason": "end_turn"
+}

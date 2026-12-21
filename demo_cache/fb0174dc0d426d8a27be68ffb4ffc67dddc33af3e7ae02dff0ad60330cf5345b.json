@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output matches is_deal, brand, budget_usd, deliverables, deadline and red_flags, but priority is 'medium' where the expected answer is 'high' (a clean offer with budget of $6,000, which is 5000 or more), so exactly one expected field is wrong.\",\"score\":3}",
+ "input_tokens": 2562,
+ "output_tokens": 102,
+ "latency_ms": 1394,
+ "stop_reason": "end_turn"
+}

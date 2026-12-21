@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":3,\"reason\":\"Category is correct (technical_issue) but urgency is 'low' instead of the expected 'medium'; the summary is accurate and under 50 words, so exactly one field is wrong.\"}",
- "input_tokens": 1685,
- "output_tokens": 72,
- "latency_ms": 1046,
- "stop_reason": "end_turn"
-}

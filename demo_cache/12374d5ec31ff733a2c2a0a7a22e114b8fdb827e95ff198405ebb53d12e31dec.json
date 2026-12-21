@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not the required single raw JSON object with the keys is_deal, brand, budget_usd, deliverables, deadline, priority and red_flags. It is markdown prose that cuts off mid-sentence, so it is unusable for the task format, even though the content correctly identifies the brand, the $1,000 budget and the red flags, and recommends deprioritising.\",\"score\":1}",
+ "input_tokens": 2323,
+ "output_tokens": 129,
+ "latency_ms": 1589,
+ "stop_reason": "end_turn"
+}

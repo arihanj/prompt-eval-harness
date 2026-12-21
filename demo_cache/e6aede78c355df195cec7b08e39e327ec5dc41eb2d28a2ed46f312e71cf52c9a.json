@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not the required JSON object: it is free-form markdown with no 'category' key and no summary, and it is also cut off mid-list. The 'Issue type' text describes two technical problems and 'Urgency: High' matches the expected urgency, but no category is stated explicitly. The answer is not JSON and the category cannot be clearly read, so it sits at the low end.\",\"score\":2}",
+ "input_tokens": 1895,
+ "output_tokens": 131,
+ "latency_ms": 1810,
+ "stop_reason": "end_turn"
+}

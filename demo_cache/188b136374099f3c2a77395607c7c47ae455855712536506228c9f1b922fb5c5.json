@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is markdown prose, not the required single raw JSON object with the keys is_deal, brand, budget_usd, deliverables, deadline, priority and red_flags, and it is also truncated mid-sentence; although its content is roughly right (Petal & Pine, no budget, moderate priority), the format makes it unusable for the task.\",\"score\":1}",
+ "input_tokens": 2228,
+ "output_tokens": 120,
+ "latency_ms": 1570,
+ "stop_reason": "end_turn"
+}

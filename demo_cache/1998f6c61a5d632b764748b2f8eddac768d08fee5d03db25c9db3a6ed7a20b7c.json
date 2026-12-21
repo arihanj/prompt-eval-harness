@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is markdown prose, not the required JSON object, and it has no 'category' key and no 'summary' key. It does imply cancellation and low urgency, but labels the issue 'account/billing' and adds invented details such as sentiment and pause options, so it falls between levels 2 and 3 and gets the lower.\",\"score\":2}",
+ "input_tokens": 1854,
+ "output_tokens": 113,
+ "latency_ms": 1679,
+ "stop_reason": "end_turn"
+}

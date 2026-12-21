@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not JSON and has no category or urgency keys, no summary, and hedges urgency as 'low to medium' instead of committing to medium; the 'Hardware / calibration' label only loosely maps to technical_issue.\",\"score\":2}",
+ "input_tokens": 1863,
+ "output_tokens": 85,
+ "latency_ms": 1386,
+ "stop_reason": "end_turn"
+}

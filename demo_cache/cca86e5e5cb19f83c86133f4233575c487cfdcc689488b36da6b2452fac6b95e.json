@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":5,\"reason\":\"Category and urgency match the expected answer, the summary is accurate, under 50 words, and adds nothing the ticket does not say, and the output is one valid JSON object, so the answer is correct and complete.\"}",
- "input_tokens": 1647,
- "output_tokens": 78,
- "latency_ms": 1130,
- "stop_reason": "end_turn"
-}

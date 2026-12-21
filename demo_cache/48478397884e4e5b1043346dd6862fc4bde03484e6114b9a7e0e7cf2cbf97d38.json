@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category and urgency match the expected answer, the output is a single valid JSON object, and the summary (under 50 words) covers both issues; 'Possible account takeover' is a reasonable inference rather than an invented fact.\",\"score\":5}",
+ "input_tokens": 1659,
+ "output_tokens": 82,
+ "latency_ms": 1201,
+ "stop_reason": "end_turn"
+}

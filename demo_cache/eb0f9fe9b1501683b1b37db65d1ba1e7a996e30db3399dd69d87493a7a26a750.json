@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":5,\"reason\":\"Category account_access and urgency low match the expected answer, the summary is accurate and under 50 words with nothing invented, and the output is a single valid JSON object, so the answer is correct and complete.\"}",
- "input_tokens": 1603,
- "output_tokens": 75,
- "latency_ms": 1174,
- "stop_reason": "end_turn"
-}

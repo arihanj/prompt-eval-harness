@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category 'billing' is correct, but urgency 'medium' does not match the expected 'high' (money wrongly taken this morning); the summary is accurate, so exactly one field is wrong.\",\"score\":3}",
+ "input_tokens": 1639,
+ "output_tokens": 74,
+ "latency_ms": 1140,
+ "stop_reason": "end_turn"
+}

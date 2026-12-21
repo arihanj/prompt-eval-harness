@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category and urgency match the expected answer, the output is a single valid JSON object, and the summary (under 50 words) accurately covers both the late lid and the end-of-term Plus cancellation without inventing facts.\",\"score\":5}",
+ "input_tokens": 1658,
+ "output_tokens": 80,
+ "latency_ms": 1276,
+ "stop_reason": "end_turn"
+}

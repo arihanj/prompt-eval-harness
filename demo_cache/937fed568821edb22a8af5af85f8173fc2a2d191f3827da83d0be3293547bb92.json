@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not JSON and has no 'category' key or summary; it is prose with markdown, and it is cut off mid-sentence. It describes a hardware defect (cosmetic display fault) and low urgency, which implies technical_issue/low but never states a category label from the allowed set.\",\"score\":2}",
+ "input_tokens": 1889,
+ "output_tokens": 102,
+ "latency_ms": 1379,
+ "stop_reason": "end_turn"
+}

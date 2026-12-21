@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category and urgency match the expected answer, the output is a single valid JSON object, and the summary covers both issues (dark mode request and suspicious 2FA/login) without inventing facts; at about 40 words it is under the limit, and 'suggesting possible unauthorized access' is a reasonable inference.\",\"score\":5}",
+ "input_tokens": 1688,
+ "output_tokens": 110,
+ "latency_ms": 1336,
+ "stop_reason": "end_turn"
+}

@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\": 5, \"reason\": \"The answer is correct and complete: it matches is_deal false, brand null, budget_usd null and priority low, with deliverables and deadline null and red_flags empty, as expected for a personal non-deal email, and it is a single valid JSON object.\"}",
- "input_tokens": 1799,
- "output_tokens": 92,
- "latency_ms": 1326,
- "stop_reason": "end_turn"
-}

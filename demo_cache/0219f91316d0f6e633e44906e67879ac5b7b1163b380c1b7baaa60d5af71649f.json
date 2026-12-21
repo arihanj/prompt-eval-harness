@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":5,\"reason\":\"Category and urgency match the expected answer, the summary is accurate and under 50 words (31), covers the address change and the deadline, invents nothing, and the output is a single valid JSON object, so it is correct and complete.\"}",
- "input_tokens": 1675,
- "output_tokens": 82,
- "latency_ms": 1286,
- "stop_reason": "end_turn"
-}

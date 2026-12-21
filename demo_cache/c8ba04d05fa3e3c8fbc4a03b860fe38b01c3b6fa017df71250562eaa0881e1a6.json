@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":2,\"reason\":\"The output is markdown prose, not the required JSON with category, urgency and summary keys; it never states a category label (it only describes 'two problems'), though it does say urgency is High, so one field is readable and correct while the format and category are missing.\"}",
- "input_tokens": 1879,
- "output_tokens": 87,
- "latency_ms": 1541,
- "stop_reason": "end_turn"
-}

@@ -29,22 +29,22 @@ Live status: [PROGRESS.md](PROGRESS.md).
 
 - [x] 0. Machine setup
 - [x] 1. Scope and plan
-- [ ] 2. GitHub repo setup
+- [x] 2. GitHub repo setup
 - [x] 3. Environment and skeleton
 - [x] 4. Task format and example data
 - [x] 5. Rule checks
 - [x] 6. Runner, cache and cost
 - [x] 7. AI judge
 - [x] 8. Report
-- [ ] 9. Tests, CI and findings
-- [ ] 10. README and publishing
+- [x] 9. Tests, CI and findings
+- [x] 10. README and publishing
 
 ## Success criteria
 
 - Both example tasks (`ticket_triage`, `brand_deal_extraction`) run end to end.
 - The report ranks the prompt versions and shows where each one fails.
 - A cached re-run makes zero API calls and finishes in under 5 seconds.
-- A full live run costs under $0.40. (Result: met for `ticket_triage` on its own, not for both tasks together.)
+- A full live run costs under $0.40. (Result: met for `ticket_triage` on its own, not for both tasks together. See [FINDINGS.md](FINDINGS.md).)
 
 ## Decisions
 
@@ -54,7 +54,7 @@ Live status: [PROGRESS.md](PROGRESS.md).
 | No sampling parameters | Both models reject `temperature` and `top_p` with a 400. Repeatability comes from the on-disk cache instead, and `--judge-check` re-judges 10 random cases and reports how often the score changes. |
 | The judge is blind to the prompt version | It cannot favour the version it expects to win. |
 | The judge scores one output at a time | No position or contrast effects from side-by-side comparison; each score is cacheable on its own. |
-| The judge returns structured JSON (`score` 1 to 5, `reason`) | No parsing of free text, and the reason goes straight into the report. |
+| The judge returns structured JSON (`reason`, then `score` 1 to 5) | No parsing of free text, and the reason goes straight into the report. The reason comes first so the score follows from it. |
 | Rule checks and the judge are combined, not either alone | Rules are exact but shallow; the judge sees quality but can drift. The weight is set per task. |
 
 ## Out of scope

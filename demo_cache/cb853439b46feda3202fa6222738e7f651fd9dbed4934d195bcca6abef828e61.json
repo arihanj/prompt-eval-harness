@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":5,\"reason\":\"The answer is correct and complete: it marks the shipping receipt as a non-deal with null brand and budget, low priority and empty red_flags, and it is a single raw JSON object with null deliverables and deadline that invent nothing.\"}",
- "input_tokens": 1899,
- "output_tokens": 87,
- "latency_ms": 1349,
- "stop_reason": "end_turn"
-}

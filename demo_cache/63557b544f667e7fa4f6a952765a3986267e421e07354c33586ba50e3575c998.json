@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category (technical_issue) and urgency (high) match the expected answer, the summary is accurate, covers the smell, spark, unplugging and safety question without invented facts, is under 50 words, and the output is a single valid JSON object.\",\"score\":5}",
+ "input_tokens": 1675,
+ "output_tokens": 87,
+ "latency_ms": 1284,
+ "stop_reason": "end_turn"
+}

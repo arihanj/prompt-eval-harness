@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is not the required JSON object: it is markdown prose with no category, urgency or summary keys, and it is cut off mid-sentence. The prose does identify a security issue with high urgency alongside the dark mode request, but it never states a category, so no clear category can be read from it.\",\"score\":1}",
+ "input_tokens": 1898,
+ "output_tokens": 101,
+ "latency_ms": 1503,
+ "stop_reason": "end_turn"
+}

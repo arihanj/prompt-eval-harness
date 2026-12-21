@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not JSON and has no category, urgency or summary keys; it states account access (correct) but urgency Low instead of the expected medium, so one field is wrong and the format is also wrong.\",\"score\":2}",
+ "input_tokens": 1855,
+ "output_tokens": 73,
+ "latency_ms": 1389,
+ "stop_reason": "end_turn"
+}

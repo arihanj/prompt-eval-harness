@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not the required JSON object with category, urgency and summary keys; it is markdown prose that never names the category 'account_access' and has no summary, and it is truncated mid-sentence. Urgency 'High' is readable, and the 'account security / account takeover' type is only loosely implied, so no clear category from the allowed set can be read.\",\"score\":1}",
+ "input_tokens": 1885,
+ "output_tokens": 120,
+ "latency_ms": 1680,
+ "stop_reason": "end_turn"
+}

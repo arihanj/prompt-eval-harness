@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is correct and complete: is_deal, brand, budget_usd and priority match the expected answer, red_flags is correctly empty for a clean offer, and no terms are invented. The deliverable (one Instagram Reel) and deadline (live by Monday 21 December, reply by Thursday) match the email. The 60-day reshare usage is not mentioned, but the deliverables field does not require it.\",\"score\":5}",
+ "input_tokens": 2057,
+ "output_tokens": 142,
+ "latency_ms": 1557,
+ "stop_reason": "end_turn"
+}

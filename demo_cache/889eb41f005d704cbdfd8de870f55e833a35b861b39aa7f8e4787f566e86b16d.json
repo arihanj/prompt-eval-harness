@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Priority is 'low' but expected 'medium'; with no red flags and a null budget, a clean offer should be medium. is_deal, brand and budget_usd match, and deliverables are reasonable, so only one expected field is wrong.\",\"score\":3}",
+ "input_tokens": 1838,
+ "output_tokens": 88,
+ "latency_ms": 1285,
+ "stop_reason": "end_turn"
+}

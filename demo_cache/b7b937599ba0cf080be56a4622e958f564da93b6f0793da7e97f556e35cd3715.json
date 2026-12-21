@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category (billing) and urgency (low) match the expected answer; the summary accurately covers the price increase and request for explanation, under 50 words, valid single JSON object with the required keys.\",\"score\":5}",
+ "input_tokens": 1635,
+ "output_tokens": 71,
+ "latency_ms": 1215,
+ "stop_reason": "end_turn"
+}

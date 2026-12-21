@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is correct and complete: it matches the expected is_deal false, brand null, budget_usd null and priority low, with null deliverables and deadline, empty red_flags, and no invented terms, as one valid raw JSON object.\",\"score\":5}",
+ "input_tokens": 1915,
+ "output_tokens": 86,
+ "latency_ms": 1292,
+ "stop_reason": "end_turn"
+}

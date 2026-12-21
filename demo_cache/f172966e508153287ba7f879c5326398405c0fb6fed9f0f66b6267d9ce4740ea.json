@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":2,\"reason\":\"The output is not the required JSON object but prose; urgency is Medium instead of the expected high (double charge is money wrongly taken), so the answer is not JSON and one field is wrong, with extra unrequested content and no summary.\"}",
- "input_tokens": 1883,
- "output_tokens": 85,
- "latency_ms": 1287,
- "stop_reason": "end_turn"
-}

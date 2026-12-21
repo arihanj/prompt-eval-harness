@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category (billing) and urgency (high) match the expected answer, the summary covers both issues (double charge and display flicker) accurately without invented facts, is under 50 words, and the output is a single valid JSON object.\",\"score\":5}",
+ "input_tokens": 1675,
+ "output_tokens": 80,
+ "latency_ms": 1220,
+ "stop_reason": "end_turn"
+}

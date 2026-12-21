@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is markdown prose, not the required JSON object with keys is_deal, brand, budget_usd, deliverables, deadline, priority and red_flags, and it is cut off mid-sentence. It gives no priority value and no red_flags list, and it does not flag the commission-only, free-product offer as a red flag. It is unusable as the required format.\",\"score\":1}",
+ "input_tokens": 2275,
+ "output_tokens": 124,
+ "latency_ms": 1737,
+ "stop_reason": "end_turn"
+}

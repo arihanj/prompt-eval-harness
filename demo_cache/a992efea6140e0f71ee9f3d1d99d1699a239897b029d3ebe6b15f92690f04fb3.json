@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":4,\"reason\":\"Category and urgency match and the JSON is valid, but the summary has 36 words, within the limit, and is accurate; however it adds an interpretive remark about 'no time pressure or impact' that the ticket doesn't state explicitly, a minor flaw.}\"}",
- "input_tokens": 1633,
- "output_tokens": 98,
- "latency_ms": 1643,
- "stop_reason": "end_turn"
-}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not JSON and has no category, urgency or summary keys; it is a markdown analysis. Its content implies shipping damage and medium urgency, which match the expected answer, but it adds invented details such as warranty policy and a laceration risk. Under the rubric, both values are clearly stated and right but the answer is not JSON, which caps it at 3.\",\"score\":3}",
+ "input_tokens": 1875,
+ "output_tokens": 126,
+ "latency_ms": 1705,
+ "stop_reason": "end_turn"
+}

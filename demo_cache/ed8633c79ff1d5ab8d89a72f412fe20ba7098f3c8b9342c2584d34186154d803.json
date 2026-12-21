@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":1,\"reason\":\"The output is prose, not the required JSON object, so it is unusable and has none of the required keys (is_deal, brand, budget_usd, priority), even though it correctly says this is not a deal.\"}",
- "input_tokens": 2178,
- "output_tokens": 74,
- "latency_ms": 1578,
- "stop_reason": "end_turn"
-}

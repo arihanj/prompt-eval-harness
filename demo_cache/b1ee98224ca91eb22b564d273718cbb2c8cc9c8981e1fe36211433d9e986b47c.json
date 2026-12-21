@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category (technical_issue) and urgency (high) match the expected answer, the output is a single valid JSON object, and the summary is accurate, covers both issues (app crash and firmware stuck), invents nothing, and is under 50 words (about 31).\",\"score\":5}",
+ "input_tokens": 1674,
+ "output_tokens": 92,
+ "latency_ms": 1342,
+ "stop_reason": "end_turn"
+}

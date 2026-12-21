@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is correct and complete: category (billing) and urgency (high) match the expected answer, the summary accurately covers the double charge of $9.99 without inventing facts, is under 50 words, and the output is a single valid JSON object.\",\"score\":5}",
+ "input_tokens": 1686,
+ "output_tokens": 87,
+ "latency_ms": 1332,
+ "stop_reason": "end_turn"
+}

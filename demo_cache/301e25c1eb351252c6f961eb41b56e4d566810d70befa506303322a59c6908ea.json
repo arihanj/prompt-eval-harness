@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category 'billing' matches, but urgency 'medium' is wrong (expected 'low', since this is a how-to question with 10 days of lead time); the summary is accurate.\",\"score\":3}",
+ "input_tokens": 1632,
+ "output_tokens": 69,
+ "latency_ms": 1219,
+ "stop_reason": "end_turn"
+}

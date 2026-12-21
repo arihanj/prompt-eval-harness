@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is correct and complete: is_deal, brand, budget_usd and priority all match the expected answer, deliverables (Instagram paid post) reflect the email without invention, deadline is correctly null, and red_flags is correctly empty for a clean offer.\",\"score\":5}",
+ "input_tokens": 1933,
+ "output_tokens": 96,
+ "latency_ms": 1236,
+ "stop_reason": "end_turn"
+}

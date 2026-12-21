@@ -6,8 +6,6 @@ Run several versions of a prompt over a fixed test set, score every answer with 
 
 ![HTML report for the ticket_triage task: v3 wins, with key numbers, a score bar per version and a table of failed checks](docs/report.png)
 
-<!-- DEMO GIF: docs/demo.gif goes here once it is recorded. -->
-
 ## Why evals matter
 
 Changing a prompt by trying two or three inputs and going with a feeling misses regressions: the edit that fixes one case often breaks another. A fixed test set with repeatable scoring turns "v3 feels better" into "v3 passes more of the 30 cases than v1, here is what it costs, and here are the cases it still gets wrong". This tool makes that comparison one command, with the cost and latency of each version next to its quality.
@@ -28,7 +26,7 @@ report: terminal table + single-file HTML (scores, failures, cost, latency per v
 ```
 
 - **Combined score** per answer = rule score × (1 − judge weight) + (judge score ÷ 5) × judge weight. The rule score is the share of checks passed; the weight is set per task. If the judge fails on an answer, that answer is left out of the average and the report says so.
-- **Judge bias controls:** the judge never sees which version wrote the answer, scores one answer at a time, and returns structured `{score, reason}` JSON. `--judge-check` re-judges 10 random answers and reports how often the score changes.
+- **Judge bias controls:** the judge never sees which version wrote the answer, scores one answer at a time, and returns structured JSON with its reason before its score, so the score has to follow from the reason. `--judge-check` re-judges 10 random answers and reports how often the score changes.
 - **Repeatable and cheap:** every response is cached in `.cache/` under `sha256(model + prompt + input)`, so a re-run makes zero API calls and changing one prompt only re-runs that prompt. Both models reject `temperature`, so the cache is what makes reports reproducible.
 - **Demo mode** (`DEMO_MODE=true`, the default) replays responses recorded from a real run in `demo_cache/`, so the quick start needs no API key and costs nothing.
 
@@ -53,27 +51,27 @@ evalh report tasks/ticket_triage --open
 
 ## Results
 
-From one live run recorded on 2026-12-21 with Claude Haiku 5.5 answering and Claude Sonnet 5.5 judging. `evalh run <task>` replays the same numbers without a key.
+Recorded live on 2026-12-21 with Claude Haiku 5.5 answering and Claude Sonnet 5.5 judging. `evalh run <task>` replays the same numbers without a key.
 
 | Task | Version | Passes every check | Judge (1-5) | Combined score | Avg latency | Cost of answers |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ticket_triage` | v1 | 0 of 30 | 1.87 | 0.149 | 2,171 ms | $0.0042 |
-| `ticket_triage` | v2 | 20 of 30 | 4.13 | 0.891 | 1,402 ms | $0.0017 |
-| `ticket_triage` | **v3** | **27 of 30** | **4.60** | **0.956** | **989 ms** | **$0.0048** |
+| `ticket_triage` | v1 | 0 of 30 | 2.17 | 0.173 | 2,171 ms | $0.0042 |
+| `ticket_triage` | v2 | 20 of 30 | 4.33 | 0.907 | 1,402 ms | $0.0017 |
+| `ticket_triage` | **v3** | **27 of 30** | **4.80** | **0.972** | **989 ms** | **$0.0048** |
 | `brand_deal_extraction` | v1 | 0 of 21 | 1.00 | 0.100 | 2,302 ms | $0.0048 |
 | `brand_deal_extraction` | **v2** | **18 of 21** | **4.67** | **0.955** | **847 ms** | **$0.0038** |
 
 - **v1 is a low bar.** Its prompt never asks for JSON, so all its answers fail every check and the judge marks them down for the same reason. 13 of its 30 ticket answers and 19 of its 21 brand-deal answers also hit the token limit and were cut off. The fairer comparison on tickets is v2 against v3.
-- **What v3 fixed:** all 10 of v2's failed tickets had the wrong urgency. v3 fixed 7 of them and broke none that v2 passed (3 of those lost one judge point). The 3 left are also urgency mistakes.
+- **What v3 fixed:** all 10 of v2's failed tickets had the wrong urgency. v3 fixed 7 of them and broke none that v2 passed. The 3 left are also urgency mistakes.
 - **Why v3 does better:** it is told the urgency definitions the test set is marked against, plus rules and examples; v2 is not. So this shows the value of writing your definitions into the prompt, not how v3 would do on tickets unlike these.
 - **Speed:** v2 and v3 are about equally fast. Six slow calls raise v2's average; the medians are 914 ms for v2 and 981 ms for v3.
 - **Cost:** the table covers the answers only. Judging costs far more: about $0.39 against $0.01 for the ticket task.
-- **The judge is stable but not always right.** Re-judging 10 random answers per task (`--judge-check`) changed 0 of 10 ticket scores and 1 of 10 brand-deal scores, by 1 point. But in 4 of the 60 v2 and v3 ticket verdicts it gave a 4 while its own reason argued for full marks. The ranking is the same either way.
+- **The judge:** it writes its reason before its score. In an earlier recording the score came first, and in 4 of the 60 v2 and v3 ticket verdicts it gave a 4 while its own reason argued for a 5. Now 0 of 60 do. It also became more lenient: it gives those tickets a 5 exactly when every rule check passes. Re-judging 10 random answers per task (`--judge-check`) changed 1 of 10 ticket scores, by 1 point, and 0 of 10 brand-deal scores.
 - **Small sample:** 30 and 21 cases, one answer per case. Treat small gaps between versions with care.
 
 Full report for the ticket task: [docs/example_report.html](docs/example_report.html) (download it and open it in a browser).
 
-What the numbers mean, and where each version went wrong: [FINDINGS.md](FINDINGS.md).
+What the numbers mean, where each version went wrong and what the limits are: [FINDINGS.md](FINDINGS.md). Raw results: [docs/runs/](docs/runs/).
 
 ## Write your own task
 

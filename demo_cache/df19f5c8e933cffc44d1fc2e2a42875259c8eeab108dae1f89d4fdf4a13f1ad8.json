@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":4,\"reason\":\"Category and urgency match, the JSON is valid, and the summary covers both issues, but at about 40 words it is under the limit; 'suggesting possible unauthorized access' is a mild inference not stated in the ticket, though a reasonable one, so one minor flaw applies.}\"}",
- "input_tokens": 1672,
- "output_tokens": 104,
- "latency_ms": 1982,
- "stop_reason": "end_turn"
-}

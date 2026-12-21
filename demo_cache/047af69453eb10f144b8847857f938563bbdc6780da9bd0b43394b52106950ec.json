@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not JSON and lacks the required keys; it identifies billing but settles on medium urgency where the expected answer is low, and it gives no real summary.\",\"score\":2}",
+ "input_tokens": 1776,
+ "output_tokens": 62,
+ "latency_ms": 1239,
+ "stop_reason": "end_turn"
+}

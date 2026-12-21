@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category and urgency match the expected answer, the summary is accurate, under 50 words, covers the cracked glass top, crushed box and replacement request, and the output is a single valid JSON object.\",\"score\":5}",
+ "input_tokens": 1646,
+ "output_tokens": 73,
+ "latency_ms": 1098,
+ "stop_reason": "end_turn"
+}

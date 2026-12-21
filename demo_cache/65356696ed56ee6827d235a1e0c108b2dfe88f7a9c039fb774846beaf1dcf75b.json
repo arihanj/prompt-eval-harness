@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":1,\"reason\":\"The answer is not the required JSON object with category, urgency and summary keys but free-form markdown prose; it also gives urgency as medium instead of the expected low, and no clear category value is given in the required form.\"}",
- "input_tokens": 1746,
- "output_tokens": 77,
- "latency_ms": 1281,
- "stop_reason": "end_turn"
-}

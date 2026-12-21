@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not JSON and has no category or urgency keys; it is truncated prose. It gives billing (correct) but urgency medium, where high is expected (money wrongly taken now), and it has no summary; so one field is wrong and the format fails.\",\"score\":2}",
+ "input_tokens": 1868,
+ "output_tokens": 90,
+ "latency_ms": 1333,
+ "stop_reason": "end_turn"
+}

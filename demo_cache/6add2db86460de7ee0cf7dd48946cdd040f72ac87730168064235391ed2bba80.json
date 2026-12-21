@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not the required JSON object, has no category/urgency/summary keys, and gives a hedged 'Low to medium' urgency instead of a single clear value (expected low), so no clear urgency can be read; it is also off-task prose with invented legal and procedural details and is truncated.\",\"score\":1}",
+ "input_tokens": 1864,
+ "output_tokens": 103,
+ "latency_ms": 1500,
+ "stop_reason": "end_turn"
+}

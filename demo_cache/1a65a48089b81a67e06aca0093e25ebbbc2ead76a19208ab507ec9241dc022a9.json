@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is prose, not the required JSON object with is_deal, brand, budget_usd, deliverables, deadline, priority and red_flags, and it is truncated mid-sentence. It correctly says the email is a newsletter and not a deal, but it gives no structured fields, so it is effectively unusable for the task.\",\"score\":1}",
+ "input_tokens": 2386,
+ "output_tokens": 113,
+ "latency_ms": 1444,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category and urgency match the expected answer, the output is a single valid JSON object, and the summary is accurate and has only one issue to cover. The summary is about 38 words, under the 50-word limit, and it adds no invented facts. It says 'defective product', which is a mild inference but fits the complaint.\",\"score\":5}",
+ "input_tokens": 1673,
+ "output_tokens": 108,
+ "latency_ms": 1588,
+ "stop_reason": "end_turn"
+}

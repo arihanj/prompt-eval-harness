@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category (account_access) and urgency (high) match the expected answer, and the summary accurately covers both the unrecognised email change and the failed password; it is under 50 words and the answer is valid JSON, though 'possible account takeover' is a mild inference rather than an invented fact.\",\"score\":5}",
+ "input_tokens": 1655,
+ "output_tokens": 101,
+ "latency_ms": 1400,
+ "stop_reason": "end_turn"
+}

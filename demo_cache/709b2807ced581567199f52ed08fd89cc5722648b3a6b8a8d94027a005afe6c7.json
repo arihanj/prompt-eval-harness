@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\": 5, \"reason\": \"Category and urgency match the expected answer, the summary covers both issues (late lid and Plus cancellation at end of term) in under 50 words without invented facts, and the output is a single valid JSON object, so the answer is correct and complete.\"}",
- "input_tokens": 1653,
- "output_tokens": 89,
- "latency_ms": 1244,
- "stop_reason": "end_turn"
-}

@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":3,\"reason\":\"The priority is wrong: it says medium, but a clean offer at $6,000 (at least $5,000) should be high. is_deal, brand, budget_usd, deliverables, deadline and the empty red_flags are all correct, so only one expected field is wrong.\"}",
- "input_tokens": 2546,
- "output_tokens": 97,
- "latency_ms": 1349,
- "stop_reason": "end_turn"
-}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category and urgency match the expected answer, the summary covers both issues (unrequested 2FA code and unfamiliar login, plus dark mode request) and is under 50 words; 'suggesting possible account takeover' is a mild inference rather than an invented fact, and the output is a single valid JSON object.\",\"score\":5}",
+ "input_tokens": 1678,
+ "output_tokens": 110,
+ "latency_ms": 1325,
+ "stop_reason": "end_turn"
+}

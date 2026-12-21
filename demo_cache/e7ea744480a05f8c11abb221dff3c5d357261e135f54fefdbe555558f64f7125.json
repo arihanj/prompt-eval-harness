@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"budget_usd is 500 but the expected total is 1500 (3 TikToks at $500 each), so one expected field is wrong; is_deal, brand, priority, deliverables, deadline and red_flags are otherwise correct.\",\"score\":3}",
+ "input_tokens": 2042,
+ "output_tokens": 87,
+ "latency_ms": 1317,
+ "stop_reason": "end_turn"
+}

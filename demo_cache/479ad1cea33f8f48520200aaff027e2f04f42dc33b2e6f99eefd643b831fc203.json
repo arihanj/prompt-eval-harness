@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":3,\"reason\":\"budget_usd is 500 instead of the expected total of 1500, one wrong expected field; is_deal, brand, priority, deliverables, deadline and empty red_flags are otherwise correct.\"}",
- "input_tokens": 2026,
- "output_tokens": 77,
- "latency_ms": 1133,
- "stop_reason": "end_turn"
-}

@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from evalh.judge import PARAMS, build_prompt, combined_score, judge_check, judge_one, parse_verdict
+from evalh.judge import PARAMS, PROMPT, SCHEMA, build_prompt, combined_score, judge_check, judge_one, parse_verdict
 from evalh.loader import Case, load_task
 from evalh.runner import Caller, summarize, run_task
 from tests.test_loader import make_task
@@ -24,7 +24,7 @@ judge:
 class FakeClient:
     """Subject answers JSON for every version; the judge answers whatever `verdict` returns."""
 
-    def __init__(self, verdict=lambda n: json.dumps({"score": 4, "reason": "Mostly right."})):
+    def __init__(self, verdict=lambda n: json.dumps({"reason": "Mostly right.", "score": 4})):
         self.calls, self.judge_calls, self.verdict = [], [], verdict
         self.messages = self
 
@@ -67,6 +67,13 @@ def test_build_prompt_fills_each_placeholder_once():
 def test_parse_verdict(text, score, reason):
     got_score, got_reason = parse_verdict(text)
     assert got_score == score and reason in got_reason
+
+
+def test_judge_writes_its_reason_before_its_score():
+    # Structured output generates required fields in schema order, so this order decides what the judge writes first.
+    assert list(SCHEMA["properties"]) == SCHEMA["required"] == ["reason", "score"]
+    assert PARAMS["output_config"]["format"]["schema"] is SCHEMA
+    assert PROMPT.index("Return the reason first") < PROMPT.index("Then return the score")
 
 
 def test_combined_score():

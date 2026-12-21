@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not the required JSON object: it has no category, urgency or summary keys, and it is truncated prose. It reads as shipping delay and 'moderate to high' urgency, which hedges between medium (expected) and high, so no clear urgency value can be read.\",\"score\":2}",
+ "input_tokens": 1888,
+ "output_tokens": 95,
+ "latency_ms": 1301,
+ "stop_reason": "end_turn"
+}

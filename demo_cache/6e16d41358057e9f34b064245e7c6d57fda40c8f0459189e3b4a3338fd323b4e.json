@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category and urgency match the expected answer, the output is a single valid JSON object, and the summary of under 50 words accurately covers the cancellation request without inventing facts.\",\"score\":5}",
+ "input_tokens": 1628,
+ "output_tokens": 66,
+ "latency_ms": 1071,
+ "stop_reason": "end_turn"
+}

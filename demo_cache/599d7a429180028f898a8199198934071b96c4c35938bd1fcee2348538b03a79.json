@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":3,\"reason\":\"Priority is 'low' but expected 'medium' (clean offer with null budget, no red flags listed), so one expected field is wrong; the deliverables text is a slight over-specification ('sponsored mention') but otherwise fine.\"}",
- "input_tokens": 1822,
- "output_tokens": 88,
- "latency_ms": 1435,
- "stop_reason": "end_turn"
-}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is not JSON and has no summary; it gives a free-text analysis with a vague 'Hardware / appliance failure' type rather than technical_issue, and it rates urgency as Low when the expected answer is high, so it is wrong on urgency and does not follow the format.\",\"score\":2}",
+ "input_tokens": 1906,
+ "output_tokens": 101,
+ "latency_ms": 1397,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is prose, not the required JSON object, so it has none of the required keys (is_deal, brand, budget_usd, deliverables, deadline, priority, red_flags). It does correctly identify the email as a non-deal, but the answer is unusable in the required format.\",\"score\":1}",
+ "input_tokens": 2194,
+ "output_tokens": 97,
+ "latency_ms": 1363,
+ "stop_reason": "end_turn"
+}

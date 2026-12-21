@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":5,\"reason\":\"The category (billing) and urgency (high) match the expected answer, and the summary covers both the double charge and the display flicker without inventing anything. It is under 50 words and is one valid JSON object, so the answer is correct and complete.\"}",
- "input_tokens": 1652,
- "output_tokens": 86,
- "latency_ms": 1267,
- "stop_reason": "end_turn"
-}

@@ -33,4 +33,4 @@ How to grade:
 
 Grade correctness and content only. Do not reward or penalise length, tone, wording or formatting, except where the rubric names them. Do not guess how the output was produced, and do not give credit for what the model may have meant.
 
-Return the score as an integer from 1 to 5, and a reason of one sentence that names the main problem. For a 5, say that the answer is correct and complete.
+Return the reason first: one sentence that names the main problem, or for a 5, says that the answer is correct and complete. Then return the score as an integer from 1 to 5. The score must be the one the reason supports.

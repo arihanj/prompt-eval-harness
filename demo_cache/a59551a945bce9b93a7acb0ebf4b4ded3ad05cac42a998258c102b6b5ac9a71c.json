@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":5,\"reason\":\"The answer is correct and complete: is_deal, brand, budget_usd (null for EUR) and priority (medium) match the expected answer, deliverables and deadline match the email, and red_flags is correctly empty with nothing invented.\"}",
- "input_tokens": 2078,
- "output_tokens": 88,
- "latency_ms": 1264,
- "stop_reason": "end_turn"
-}

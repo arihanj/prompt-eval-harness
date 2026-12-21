@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The output is not the required raw JSON object; it is a markdown prose summary that is also cut off mid-sentence, with no is_deal, budget_usd, priority or red_flags fields. The content hints at the right facts (Dewdrop Labs, no paid fee, not high priority) but the required format is missing, so it is unusable for the task.\",\"score\":1}",
+ "input_tokens": 2306,
+ "output_tokens": 121,
+ "latency_ms": 1617,
+ "stop_reason": "end_turn"
+}

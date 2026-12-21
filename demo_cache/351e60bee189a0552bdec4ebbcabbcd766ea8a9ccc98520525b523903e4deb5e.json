@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":5,\"reason\":\"The answer is correct and complete: a newsletter is correctly marked is_deal false with null brand and budget, priority low, empty red_flags, null deliverables and deadline, in a single valid JSON object.\"}",
- "input_tokens": 2024,
- "output_tokens": 79,
- "latency_ms": 1137,
- "stop_reason": "end_turn"
-}

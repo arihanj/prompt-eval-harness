@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":1,\"reason\":\"The output is not the required JSON object with category, urgency and summary keys; it is a markdown advice essay that names no valid category (only 'electrical safety hazard') and gets cut off mid-sentence, so it is off-task even though the urgency 'High' can be read.\"}",
- "input_tokens": 1880,
- "output_tokens": 98,
- "latency_ms": 1437,
- "stop_reason": "end_turn"
-}

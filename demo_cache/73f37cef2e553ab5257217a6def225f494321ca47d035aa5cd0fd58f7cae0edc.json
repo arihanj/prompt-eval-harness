@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"The answer is correct and complete: is_deal, brand, budget_usd (null for INR) and priority (medium) match the expected answer, the deliverables and deadline match the email, red_flags is correctly empty, and nothing is invented. The 3-month website usage rights are not mentioned, but the rubric does not require them.\",\"score\":5}",
+ "input_tokens": 2078,
+ "output_tokens": 115,
+ "latency_ms": 1458,
+ "stop_reason": "end_turn"
+}

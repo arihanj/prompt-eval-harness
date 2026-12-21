@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"reason\":\"Category (cancellation) and urgency (low) match the expected answer, the summary accurately covers the downgrade request at the March renewal without inventing facts, it is under 50 words, and the output is a single valid JSON object with the required keys.\",\"score\":5}",
+ "input_tokens": 1643,
+ "output_tokens": 88,
+ "latency_ms": 1347,
+ "stop_reason": "end_turn"
+}

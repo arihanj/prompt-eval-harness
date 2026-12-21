@@ -1,8 +1,0 @@
-{
- "model": "claude-sonnet-5-5",
- "output": "{\"score\":4,\"reason\":\"Category and urgency match and the JSON is valid, but the summary has 36 words, which is under the limit, and adds the inference 'possible account takeover', which the ticket does not state, so it is slightly beyond what the ticket says.\"}",
- "input_tokens": 1639,
- "output_tokens": 87,
- "latency_ms": 1572,
- "stop_reason": "end_turn"
-}
