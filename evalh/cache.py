@@ -1,4 +1,4 @@
-"""On-disk response cache: one JSON file per call, named by sha256(model + prompt + input).
+"""On-disk response cache: one JSON file per call, named by sha256(model + filled-in prompt + call settings).
 
 Live runs read and write `.cache/`. Demo mode reads `demo_cache/` (recorded once from a live
 run by scripts/record_demo.py) and never calls the API.

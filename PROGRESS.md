@@ -14,4 +14,4 @@ How the build went, one line per phase.
 | 7. AI judge | Done | 2026-12-21 | Sonnet 5.5, blind to the prompt version, reason before score, `--judge-check`. A failed verdict is left out of the average and reported. |
 | 8. Report | Done | 2026-12-21 | Terminal table and a single-file HTML report. [Example](docs/example_report.html) from the recorded live run. |
 | 9. Tests, CI and findings | Done | 2026-12-21 | 112 tests; CI on Python 3.11 and 3.14 with no API key, including a replay of the whole recording. [FINDINGS.md](FINDINGS.md). |
-| 10. README and publishing | Done | 2026-12-21 | README with real results, quick start checked from a fresh clone, history scanned for secrets. A demo clip is still to be added. |
+| 10. README and publishing | Done | 2026-12-21 | README with real results, quick start checked from a fresh clone, history scanned for secrets. |
