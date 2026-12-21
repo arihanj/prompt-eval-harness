@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "This ticket has two separate issues.\n\n**1. Duplicate charge (billing): high urgency**\nYou were charged $349 twice for the same oven, and the second charge is still pending on your card. This is the more time-sensitive problem. It's a clear error, and you'll want it reversed quickly, both to avoid having the money tied up and to make sure it's refunded even if the ticket gets delayed. It's also worth checking whether the duplicate might be a pending authorization that drops off on its own, but since you said it's still on the card, it should be treated as a real charge until refunded.\n\n**2. Display flickering (product issue): low to moderate urgency**\nThe oven still cooks properly, so this isn't a safety or functionality emergency right now. Intermittent display flicker can point to a loose connection, a failing control board, or a power supply problem, and those can worsen over time, so it's worth getting it looked at under warranty, but it can wait behind the bill",
+ "input_tokens": 90,
+ "output_tokens": 300,
+ "latency_ms": 2203,
+ "stop_reason": "max_tokens"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"shipping_delivery\", \"urgency\": \"medium\", \"summary\": \"Customer's countertop oven, order KB-48213, was due last Tuesday and tracking has not updated in six days. They ask for the package's current location.\"}",
+ "input_tokens": 1208,
+ "output_tokens": 77,
+ "latency_ms": 955,
+ "stop_reason": "end_turn"
+}

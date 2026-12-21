@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":5,\"reason\":\"Category and urgency match the expected answer, the summary is accurate, under 50 words, covers the account closure and data deletion request plus the sold kettle, and the output is a single valid JSON object.\"}",
+ "input_tokens": 1615,
+ "output_tokens": 75,
+ "latency_ms": 1397,
+ "stop_reason": "end_turn"
+}

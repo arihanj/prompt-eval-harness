@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"shipping_delivery\", \"urgency\": \"high\", \"summary\": \"Customer requests changing the delivery address for order KB-50977 to 14 Alder Row, Flat 2 before it ships today, as they move out tomorrow morning.\"}",
+ "input_tokens": 188,
+ "output_tokens": 83,
+ "latency_ms": 739,
+ "stop_reason": "end_turn"
+}

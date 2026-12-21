@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Petal & Pine\", \"budget_usd\": null, \"deliverables\": null, \"deadline\": null, \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1195,
+ "output_tokens": 64,
+ "latency_ms": 654,
+ "stop_reason": "end_turn"
+}

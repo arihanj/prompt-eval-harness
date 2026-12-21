@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":3,\"reason\":\"Priority is 'low' but expected 'medium' (clean offer with null budget, no red flags), so one expected field is wrong; the empty red_flags is inconsistent with low priority, and deliverables 'Sponsored mention' is slightly invented from 'something on his twitch streams'.\"}",
+ "input_tokens": 1822,
+ "output_tokens": 107,
+ "latency_ms": 1517,
+ "stop_reason": "end_turn"
+}

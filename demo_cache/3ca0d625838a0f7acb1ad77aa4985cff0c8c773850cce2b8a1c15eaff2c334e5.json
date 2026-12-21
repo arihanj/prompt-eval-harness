@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Billing / account maintenance. The customer needs to update an expired payment method on a subscription. There's no fault or bug here.\n\n**Urgency:** Medium. The subscription doesn't lapse for 10 days, so nothing is broken right now, but the deadline is close enough that it should be handled within the next few days. If it isn't, the customer loses access to Plus features.\n\n**Suggested response:** Point them to the payment settings in the app (typically Account or Billing → Payment Method) to add a new card. Mention that updating before the lapse date will keep their subscription uninterrupted.",
+ "input_tokens": 69,
+ "output_tokens": 195,
+ "latency_ms": 1917,
+ "stop_reason": "end_turn"
+}

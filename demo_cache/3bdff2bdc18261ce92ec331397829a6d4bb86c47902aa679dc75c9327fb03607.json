@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":2,\"reason\":\"The answer is not JSON and has no summary field; it gives billing (correct) but urgency as medium (expected low), so one field is wrong and the format fails the required structure.\"}",
+ "input_tokens": 1760,
+ "output_tokens": 67,
+ "latency_ms": 1354,
+ "stop_reason": "end_turn"
+}

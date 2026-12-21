@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"technical_issue\", \"urgency\": \"medium\", \"summary\": \"Since the customer changed their router, the kettle will not connect to the app over Wi-Fi. They reset it twice without success. The kettle's physical buttons still work, so they can boil water manually as a workaround.\"}",
+ "input_tokens": 1228,
+ "output_tokens": 94,
+ "latency_ms": 1044,
+ "stop_reason": "end_turn"
+}

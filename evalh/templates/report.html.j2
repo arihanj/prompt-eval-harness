@@ -48,10 +48,10 @@
   <p class="sub">{{ run.description }}</p>
   <p class="sub">{{ run.cases|length }} cases &middot; model under test {{ run.subject_model }}{% if run.judge_model %} &middot; judge {{ run.judge_model }}{% endif %} &middot; {{ run.timestamp }}{% if run.demo %} &middot; replayed from demo_cache{% endif %}</p>
 
-  {% if best %}
-  <p class="winner"><b>{{ best.version }}</b> wins with a combined score of <b>{{ "%.2f"|format(best.combined) }}</b>{% if first and first.version != best.version and first.combined is not none %}, up from {{ "%.2f"|format(first.combined) }} for {{ first.version }}{% endif %}.</p>
   {% if total_errors %}<p class="note fail">{{ total_errors }} answers errored and are left out of the scores, so versions may be compared on different cases.</p>{% endif %}
   {% if unjudged %}<p class="note fail">The judge gave no usable score for {{ unjudged }} answer{{ "" if unjudged == 1 else "s" }}. The judge and combined averages leave {{ "it" if unjudged == 1 else "them" }} out, so versions may be compared on different cases.</p>{% endif %}
+  {% if best %}
+  <p class="winner"><b>{{ best.version }}</b> wins with a combined score of <b>{{ "%.2f"|format(best.combined) }}</b>{% if first and first.version != best.version and first.combined is not none %}, up from {{ "%.2f"|format(first.combined) }} for {{ first.version }}{% endif %}.</p>
   <div class="kpis">
     <div class="kpi"><div class="num">{{ pct(best.pass_rate) }}</div><div class="label">cases passing every rule check with {{ best.version }}{% if first and first.version != best.version %} ({{ pct(first.pass_rate) }} with {{ first.version }}){% endif %}</div></div>
     <div class="kpi"><div class="num">{{ "-" if best.judge is none else "%.1f"|format(best.judge) }}<span class="label"> / 5</span></div><div class="label">average judge score for {{ best.version }}{% if first and first.version != best.version and first.judge is not none %} ({{ "%.1f"|format(first.judge) }} for {{ first.version }}){% endif %}</div></div>
@@ -108,7 +108,7 @@
     <tr{% if best and r.version == best.version %} class="best"{% endif %}><td>{{ r.version }}</td><td class="num">{{ pct(r.pass_rate) }}</td><td class="num">{{ "-" if r.judge is none else "%.2f"|format(r.judge) }}</td><td class="num">{{ "-" if r.combined is none else "%.3f"|format(r.combined) }}</td><td class="num">{{ ms(r.latency_ms) }}</td><td class="num">{{ "{:,}".format(r.tokens) }}</td><td class="num">${{ "%.4f"|format(r.cost_usd) }}</td><td class="num">{{ r.errors }}</td></tr>
     {% endfor %}
   </table>
-  <p class="note">Cost is the model under test only (tokens &times; pricing.yaml); judging this run cost ${{ "%.4f"|format(judge_cost) }} more. Latency is per call as first recorded, so cached re-runs report the original timings.</p>
+  <p class="note">Cost is the model under test only (tokens &times; pricing.yaml); judging this run cost ${{ "%.4f"|format(judge_cost) }} more{% if run.judge_check %}, including the judge check{% endif %}. Latency is per call as first recorded, so cached re-runs report the original timings.</p>
   {% if run.judge_check %}
   <p class="note">Judge check: re-judging {{ run.judge_check.compared }} random answers changed the score on {{ run.judge_check.changed }} (largest change {{ run.judge_check.max_change }} point{{ "" if run.judge_check.max_change == 1 else "s" }}).</p>
   {% endif %}

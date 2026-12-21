@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Zentrix Audio\", \"budget_usd\": null, \"deliverables\": \"60-90 second YouTube video integration and 1 Instagram story on launch day\", \"deadline\": \"Video live on or before 25 January 2027; confirmation requested at the earliest\", \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1331,
+ "output_tokens": 115,
+ "latency_ms": 914,
+ "stop_reason": "end_turn"
+}

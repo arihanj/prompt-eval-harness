@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The output is not the required JSON object: it is markdown prose with no \\\"category\\\" key and no summary, and it is truncated mid-sentence, so no clear category can be read from it.\"}",
+ "input_tokens": 1869,
+ "output_tokens": 69,
+ "latency_ms": 1163,
+ "stop_reason": "end_turn"
+}

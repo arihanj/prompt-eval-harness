@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** This is two different things in one ticket.\n\n1. **Feature request:** Dark mode. Low priority, nice to have.\n2. **Possible security incident:** An unsolicited 2FA code sent at 3am, plus a login from a city the user has never visited. This suggests someone may have the user's password and is trying to log in, and the 2FA prompt means they're at least partly through the login flow.\n\n**Urgency:** The security issue is high urgency and should be handled first, ideally the same day. The fact that a 2FA code was triggered means the attacker likely has the password, and they're actively attempting access. If the attacker got past 2FA (through a phishing site, SIM swap, or a code they tricked the user into sharing), the account may already be compromised.\n\n**Recommended actions for the support team:**\n- Flag the ticket as a security incident and route it to the security or account-protection queue.\n- Confirm whether the login from the unf",
+ "input_tokens": 97,
+ "output_tokens": 300,
+ "latency_ms": 2164,
+ "stop_reason": "max_tokens"
+}

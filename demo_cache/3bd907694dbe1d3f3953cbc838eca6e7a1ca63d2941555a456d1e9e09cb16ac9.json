@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": false, \"brand\": null, \"budget_usd\": null, \"deliverables\": null, \"deadline\": null, \"priority\": \"low\", \"red_flags\": []}",
+ "input_tokens": 1136,
+ "output_tokens": 56,
+ "latency_ms": 735,
+ "stop_reason": "end_turn"
+}

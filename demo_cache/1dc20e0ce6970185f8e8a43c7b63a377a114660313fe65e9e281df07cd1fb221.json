@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"technical_issue\", \"urgency\": \"medium\", \"summary\": \"The countertop oven has not powered on since this morning, with no lights or sound. The customer has tried a different socket without success.\"}",
+ "input_tokens": 1228,
+ "output_tokens": 65,
+ "latency_ms": 1022,
+ "stop_reason": "end_turn"
+}

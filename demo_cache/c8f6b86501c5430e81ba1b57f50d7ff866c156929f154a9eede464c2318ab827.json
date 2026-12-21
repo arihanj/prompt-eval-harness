@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":5,\"reason\":\"Category and urgency match the expected answer, the summary is accurate and covers the lockout and the same-day baking deadline without invented facts, it is under 50 words (about 35), and the output is a single valid JSON object with exactly the three required keys, so the answer is correct and complete.\"}",
+ "input_tokens": 1643,
+ "output_tokens": 102,
+ "latency_ms": 1642,
+ "stop_reason": "end_turn"
+}

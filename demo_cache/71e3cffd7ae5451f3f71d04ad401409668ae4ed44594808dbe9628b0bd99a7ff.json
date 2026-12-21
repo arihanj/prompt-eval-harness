@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"shipping_delivery\", \"urgency\": \"medium\", \"summary\": \"The SmartScale arrived with a cracked glass top and a crushed box. The customer requests a replacement be sent.\"}",
+ "input_tokens": 1201,
+ "output_tokens": 67,
+ "latency_ms": 1053,
+ "stop_reason": "end_turn"
+}

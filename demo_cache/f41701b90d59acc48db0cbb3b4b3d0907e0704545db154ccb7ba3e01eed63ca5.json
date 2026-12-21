@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":5,\"reason\":\"The answer is correct and complete: is_deal, brand, budget_usd and priority match the expected answer, deliverables and deadline match the email, the perpetual-rights red flag is listed, and no terms are invented.\"}",
+ "input_tokens": 1974,
+ "output_tokens": 82,
+ "latency_ms": 1118,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"technical_issue\", \"urgency\": \"high\", \"summary\": \"Customer reports the app crashes every time it is opened, and their kettle has been stuck on 'updating firmware' for three days, leaving them unable to boil water. They demand an immediate fix.\"}",
+ "input_tokens": 179,
+ "output_tokens": 88,
+ "latency_ms": 964,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"VoltCore Gear\", \"budget_usd\": 6000, \"deliverables\": \"1 dedicated YouTube video (8-12 min) reviewing VoltCore K9 keyboard; 2 Twitch stream mentions (60 seconds each)\", \"deadline\": \"Video live by January 30, 2027\", \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1796,
+ "output_tokens": 133,
+ "latency_ms": 925,
+ "stop_reason": "end_turn"
+}

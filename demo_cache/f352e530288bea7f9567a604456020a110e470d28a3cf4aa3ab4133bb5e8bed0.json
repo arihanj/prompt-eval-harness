@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"account_access\", \"urgency\": \"high\", \"summary\": \"Customer received an unrequested 2FA text code at 3am and sees an app login from a city they have never been to, suggesting possible account takeover. They also request a dark mode for the app.\"}",
+ "input_tokens": 1223,
+ "output_tokens": 82,
+ "latency_ms": 965,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Kettle & Crumb (makers of brown butter cookie bites)\n- **Contact:** Jake Dunn, jake@kettleandcrumb.co\n- **Talent:** Nadia\n- **Deliverable:** 1 sponsored TikTok video, a recipe created by Nadia using Kettle & Crumb cookie bites, with creative freedom on the recipe\n- **Payment:** $1,200\n- **Deadline:** Live by January 20, 2027, tied to the launch of their new salted caramel flavor\n- **Next step:** Jake is asking Sam to confirm whether the terms work\n\n**Is it worth prioritising?**\n\nProbably yes, with a few caveats:\n\n- **Pros:** Clear scope (one video), creative freedom, a brand that clearly knows and likes Nadia's content, and a reasonable timeline. The concept fits her recipe style well.\n- **Cons:** The timeline is tight. It's mid-December, and the holidays will slow down turnaround for recipe development, filming, and approvals. Jan 20 is about five weeks out, which is doable but leaves little room for revisions.\n- **Things to check:** Whether $1",
+ "input_tokens": 284,
+ "output_tokens": 400,
+ "latency_ms": 2325,
+ "stop_reason": "max_tokens"
+}

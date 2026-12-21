@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The output is not the required JSON object but prose commentary that is also truncated, so it is unusable under the rubric even though it correctly identifies the email as a non-deal.\"}",
+ "input_tokens": 2370,
+ "output_tokens": 66,
+ "latency_ms": 1074,
+ "stop_reason": "end_turn"
+}

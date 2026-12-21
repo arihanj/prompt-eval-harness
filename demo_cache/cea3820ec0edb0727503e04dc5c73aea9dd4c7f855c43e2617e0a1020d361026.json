@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** This ticket contains two separate requests:\n\n1. **Delayed shipment:** A replacement kettle lid that was promised and is now about a week overdue. This falls under order fulfillment or shipping.\n2. **Subscription cancellation:** A request to cancel the \"Plus\" subscription at the end of the current term. This falls under billing or account management.\n\n**Urgency:** Medium to high.\n\n- The delayed lid is a concrete service failure, and the customer has already waited past the promised date, so it is likely to generate frustration or a chargeback request if not handled soon.\n- The cancellation has a deadline tied to the end of the term, so it should be processed before the next billing cycle to avoid an unwanted renewal charge. It is not an emergency, but it is time-sensitive.\n\n**Suggested handling:** Route the shipment issue to fulfillment for an immediate status check and an updated delivery date, and route the canc",
+ "input_tokens": 76,
+ "output_tokens": 300,
+ "latency_ms": 3174,
+ "stop_reason": "max_tokens"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"cancellation\", \"urgency\": \"low\", \"summary\": \"Customer asks to cancel Kettlebird Plus at the end of the current month because they no longer use the recipe library much. No time-critical issue mentioned.\"}",
+ "input_tokens": 1205,
+ "output_tokens": 76,
+ "latency_ms": 1010,
+ "stop_reason": "end_turn"
+}

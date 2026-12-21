@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Hardware defect (cosmetic display fault). A dead pixel line on the screen. The customer reports the scale still reads weights correctly, so the core function works.\n\n**Urgency:** Low. The device is functional, and no safety, accuracy, or data issue is described. It should still go on the queue as a valid warranty or defect claim, though, since the customer paid full price and a display defect may be covered. It's a reasonable candidate for a standard-priority response.\n\n**Notes for the agent:**\n- Confirm the purchase date and whether the unit is under warranty. Many manufacturers have dead-pixel policies that set a threshold, so a single line may or may not qualify for replacement. Check the policy before promising anything.\n- The customer is very frustrated (the tone is emotional, with the all-caps and multiple exclamation points). A prompt, empathetic reply will matter more here than the technical severity.\n- Ask",
+ "input_tokens": 86,
+ "output_tokens": 300,
+ "latency_ms": 2178,
+ "stop_reason": "max_tokens"
+}

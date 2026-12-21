@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"account_access\", \"urgency\": \"high\", \"summary\": \"Customer requests a dark mode feature, but more importantly reports an unsolicited 2FA code received by text at 3am and a login from an unfamiliar city, suggesting possible unauthorized access to their account.\"}",
+ "input_tokens": 184,
+ "output_tokens": 92,
+ "latency_ms": 898,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The output is not the required JSON object and gives no clear category or urgency, only 'Hardware / calibration' and 'Low to medium' with a hedge, plus off-task next steps and no summary.\"}",
+ "input_tokens": 1847,
+ "output_tokens": 76,
+ "latency_ms": 1259,
+ "stop_reason": "end_turn"
+}

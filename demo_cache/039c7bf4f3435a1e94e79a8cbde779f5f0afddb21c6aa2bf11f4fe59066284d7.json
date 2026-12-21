@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"account_access\", \"urgency\": \"high\", \"summary\": \"Customer received an email saying their Kettlebird account email was changed to an unrecognised address. They did not make this change, and their password no longer works. Possible account takeover.\"}",
+ "input_tokens": 170,
+ "output_tokens": 77,
+ "latency_ms": 781,
+ "stop_reason": "end_turn"
+}

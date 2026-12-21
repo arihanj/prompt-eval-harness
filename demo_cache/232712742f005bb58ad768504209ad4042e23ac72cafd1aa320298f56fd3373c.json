@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Electrical safety hazard. This is a possible fire or electric shock risk, not a routine product defect.\n\n**Urgency:** High. Treat it as urgent and handle it before anything else in this queue.\n\n**Is it safe to keep using?** No. Don't use it again, and don't plug it back in to test it. A burning plastic smell and a spark at the base suggest a short circuit, a failing heating element, or damaged internal wiring. Any of these can start a fire, even if the kettle seems to work afterward.\n\n**Recommended next steps for the customer:**\n- Keep it unplugged and stop using it entirely.\n- Let it cool, then store it away from curtains, cabinets, and anything flammable. Don't leave it running or charging unattended.\n- Check the outlet and power cord for scorch marks or heat damage. If you see any, stop using that outlet too and have an electrician check it.\n- If there was visible",
+ "input_tokens": 93,
+ "output_tokens": 300,
+ "latency_ms": 3215,
+ "stop_reason": "max_tokens"
+}

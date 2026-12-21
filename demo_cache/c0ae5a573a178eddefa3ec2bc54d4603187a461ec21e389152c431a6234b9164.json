@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** VoltCore Gear (mechanical keyboards and mice)\n- **Contact:** Marcus Hale, Creator Marketing Manager\n- **Talent:** Leo Brooks (represented by Sam Rivera, Lanternfish Talent)\n- **Product:** VoltCore K9 mechanical keyboard\n- **Deliverables:**\n  - 1 dedicated YouTube video, 8 to 12 minutes, reviewing the K9\n  - 2 sponsored mentions on Leo's Twitch streams, 60 seconds each\n- **Fee:** $6,000 total (negotiated up from the initial $4,500; Leo's rate was $6,500, so this is about $500 under his ask)\n- **Deadline:** Video live by January 30, 2027\n- **Usage rights:** VoltCore can repost clips on its social channels for 6 months. Paid ads require a separate agreement.\n- **Status:** Finance has approved the revised number. Marcus is waiting for contract details from Sam to start the paperwork.\n\n**Is it worth prioritising?**\n\nYes, fairly high priority, for these reasons:\n\n- **Financially solid:** $",
+ "input_tokens": 840,
+ "output_tokens": 400,
+ "latency_ms": 2193,
+ "stop_reason": "max_tokens"
+}

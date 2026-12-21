@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Connectivity / device pairing. The kettle has lost or never regained its Wi-Fi link to the app after the router change. This is most likely a network configuration problem (the new router's network name, band, or security settings, or the kettle still pointing at the old network) rather than a hardware fault.\n\n**Urgency:** Low. The kettle works manually, so the customer isn't without a basic function. The problem only affects app features such as remote control or scheduling. It's still worth resolving, since the customer has already tried two resets without success, which suggests a setup step is being missed.\n\n**Useful details for the support agent:**\n- Cause is likely tied to the router change, so ask about the new router's model and whether it runs 2.4 GHz and 5 GHz on the same network name. Many smart kettles only support 2.4 GHz.\n- Ask whether the kettle's pairing mode was entered before each attempt, and whether the app was re-",
+ "input_tokens": 102,
+ "output_tokens": 300,
+ "latency_ms": 2210,
+ "stop_reason": "max_tokens"
+}

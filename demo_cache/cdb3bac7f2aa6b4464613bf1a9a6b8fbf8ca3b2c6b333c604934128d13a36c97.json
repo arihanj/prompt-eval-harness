@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"low\", \"summary\": \"Customer requests a VAT invoice for their annual Plus subscription, needed by their accountant for business expense records. They specified no urgency.\"}",
+ "input_tokens": 166,
+ "output_tokens": 68,
+ "latency_ms": 715,
+ "stop_reason": "end_turn"
+}

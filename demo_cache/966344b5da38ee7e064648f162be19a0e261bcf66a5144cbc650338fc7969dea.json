@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The required output is a single raw JSON object, but the answer is unusable prose with markdown and no JSON fields (is_deal, brand, budget_usd, priority, red_flags), so it fails the format entirely.\"}",
+ "input_tokens": 2375,
+ "output_tokens": 81,
+ "latency_ms": 1648,
+ "stop_reason": "end_turn"
+}

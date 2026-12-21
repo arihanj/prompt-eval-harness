@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The output is not the required JSON object and has no category, urgency or summary keys; it hedges with 'medium to high' urgency, is cut off mid-sentence, and offers no single clear category, so the answer is mostly off-format.\"}",
+ "input_tokens": 1866,
+ "output_tokens": 86,
+ "latency_ms": 1261,
+ "stop_reason": "end_turn"
+}

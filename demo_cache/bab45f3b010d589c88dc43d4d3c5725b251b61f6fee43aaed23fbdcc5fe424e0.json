@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"high\", \"summary\": \"Customer reports their card was charged twice for Kettlebird Plus, two charges of $9.99 a few minutes apart, and asks for it to be investigated.\"}",
+ "input_tokens": 1239,
+ "output_tokens": 75,
+ "latency_ms": 972,
+ "stop_reason": "end_turn"
+}

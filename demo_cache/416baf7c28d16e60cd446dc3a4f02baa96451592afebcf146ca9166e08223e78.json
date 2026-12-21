@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"technical_issue\", \"urgency\": \"low\", \"summary\": \"Customer's scale consistently reads about 15 grams high. Recalibrating per the manual did not fix the error, so the customer is using their old scale in the meantime.\"}",
+ "input_tokens": 164,
+ "output_tokens": 79,
+ "latency_ms": 3500,
+ "stop_reason": "end_turn"
+}

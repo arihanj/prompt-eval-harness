@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Snapwell Cases\", \"budget_usd\": 50, \"deliverables\": \"One Instagram post featuring the marble phone case\", \"deadline\": \"At your earliest convenience\", \"priority\": \"low\", \"red_flags\": [\"asks for perpetual, worldwide, irrevocable rights to name, image, likeness and content for a very small fee\"]}",
+ "input_tokens": 1231,
+ "output_tokens": 127,
+ "latency_ms": 932,
+ "stop_reason": "end_turn"
+}

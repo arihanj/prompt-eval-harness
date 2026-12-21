@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The output is plain prose instead of the required JSON object, so it is unusable and off-task even though it correctly sees that the email is not a brand deal.\"}",
+ "input_tokens": 2046,
+ "output_tokens": 60,
+ "latency_ms": 1161,
+ "stop_reason": "end_turn"
+}

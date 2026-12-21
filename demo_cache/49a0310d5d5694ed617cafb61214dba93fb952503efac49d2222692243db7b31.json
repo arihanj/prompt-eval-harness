@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"technical_issue\", \"urgency\": \"low\", \"summary\": \"Customer reports a dead line of pixels in the top corner of the scale's screen. The display still reads correctly, but the customer is very frustrated and feels they paid good money for a defective product.\"}",
+ "input_tokens": 173,
+ "output_tokens": 86,
+ "latency_ms": 3378,
+ "stop_reason": "end_turn"
+}

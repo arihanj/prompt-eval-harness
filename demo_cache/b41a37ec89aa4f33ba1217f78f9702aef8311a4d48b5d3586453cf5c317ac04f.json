@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":4,\"reason\":\"Category and urgency match, and the summary is accurate, but at about 38 words it fits the limit; the claim 'defective product' is a slight embellishment beyond what the ticket says (it only says they paid good money).  Minor flaw only.\"}",
+ "input_tokens": 1657,
+ "output_tokens": 90,
+ "latency_ms": 1562,
+ "stop_reason": "end_turn"
+}

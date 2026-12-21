@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"LuxeFit Apparel\", \"budget_usd\": 3000, \"deliverables\": null, \"deadline\": \"Within 48 hours\", \"priority\": \"low\", \"red_flags\": [\"asks creator to pay a one-time onboarding fee of $149\", \"sender uses a gmail.com address that does not match the claimed brand domain luxefitapparel.com\", \"urgency pressure to respond within 48 hours\", \"payment via a link sent after reply\"]}",
+ "input_tokens": 1355,
+ "output_tokens": 161,
+ "latency_ms": 1151,
+ "stop_reason": "end_turn"
+}

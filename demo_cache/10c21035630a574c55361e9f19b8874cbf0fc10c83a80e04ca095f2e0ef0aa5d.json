@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"technical_issue\", \"urgency\": \"high\", \"summary\": \"Customer's SmartKettle 2 emits a burning plastic smell and sparked at the base when plugged in. The customer has unplugged it and asks whether it is safe to continue using.\"}",
+ "input_tokens": 180,
+ "output_tokens": 86,
+ "latency_ms": 751,
+ "stop_reason": "end_turn"
+}

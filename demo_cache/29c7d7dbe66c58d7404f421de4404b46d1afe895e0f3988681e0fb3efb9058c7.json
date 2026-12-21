@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":4,\"reason\":\"Category and urgency match and both issues are covered, but the summary adds an inference ('suggesting possible account takeover') that the ticket does not state, and is borderline on word count (about 38 words, under 50), so one minor flaw.\"}",
+ "input_tokens": 1662,
+ "output_tokens": 87,
+ "latency_ms": 1479,
+ "stop_reason": "end_turn"
+}

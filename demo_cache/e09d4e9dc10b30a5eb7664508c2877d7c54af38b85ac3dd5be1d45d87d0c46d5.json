@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"medium\", \"summary\": \"Customer cancelled their Plus subscription in October but was charged $9.99 again this morning. They are requesting a refund of the unauthorized charge.\"}",
+ "input_tokens": 155,
+ "output_tokens": 73,
+ "latency_ms": 3215,
+ "stop_reason": "end_turn"
+}

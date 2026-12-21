@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Throne Gaming Chairs\", \"budget_usd\": null, \"deliverables\": \"YouTube video and Twitch stream featuring the Apex chair\", \"deadline\": null, \"priority\": \"low\", \"red_flags\": [\"offers free product and affiliate commission only, with no guaranteed cash fee\"]}",
+ "input_tokens": 1239,
+ "output_tokens": 115,
+ "latency_ms": 906,
+ "stop_reason": "end_turn"
+}

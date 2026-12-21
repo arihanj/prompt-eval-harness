@@ -71,3 +71,12 @@ def test_versions_limit_and_errors(project):
 def test_report_needs_a_run(project):
     result = evalh("report", "demo")
     assert result.exit_code == 1 and "Run `evalh run demo` first" in result.output
+
+
+def test_limit_must_be_positive(project):
+    assert evalh("run", "demo", "--limit", "0", demo=False).exit_code == 2 and project[0].calls == []  # 0 must not mean "all"
+
+
+def test_error_text_keeps_square_brackets(project, tmp_path):
+    (tmp_path / "tasks" / "demo" / "task.yaml").write_text("name: demo\nschema: {required: [label]\n", encoding="utf-8")
+    assert "[label]" in evalh("run", "demo").output

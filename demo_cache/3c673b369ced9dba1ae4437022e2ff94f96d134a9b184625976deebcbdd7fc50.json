@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Account security / suspected account takeover. The email address was changed without the user's knowledge, and the password no longer works, which strongly suggests someone else has access to the account.\n\n**Urgency:** High. Treat this as urgent, not routine.\n\n- **Why:** An attacker who controls the email address can reset the password, lock the real owner out, and access any saved payment methods, personal data, or linked services. Their changing the email is the step that cuts off recovery, so it's usually done early.\n- **Time sensitivity:** Every minute the attacker has control increases the damage, so the ticket should be routed to a security or account-recovery team immediately, not the general queue.\n\n**Suggested priority actions for the support team:**\n1. Freeze the account to stop further changes, and block the unfamiliar email address from receiving resets.\n2. Notify the user's original email address (if it's still reachable) that the account is under review.\n3. Check recent activ",
+ "input_tokens": 83,
+ "output_tokens": 300,
+ "latency_ms": 2608,
+ "stop_reason": "max_tokens"
+}

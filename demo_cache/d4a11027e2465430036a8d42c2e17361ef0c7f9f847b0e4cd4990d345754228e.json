@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":5,\"reason\":\"Category (billing) and urgency (low) match the expected answer, the summary is accurate, under 50 words and invents nothing, and the output is a single valid JSON object, so the answer is correct and complete.\"}",
+ "input_tokens": 1619,
+ "output_tokens": 78,
+ "latency_ms": 1199,
+ "stop_reason": "end_turn"
+}

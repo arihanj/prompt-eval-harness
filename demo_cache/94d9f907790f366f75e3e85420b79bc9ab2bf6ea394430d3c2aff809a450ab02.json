@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"shipping_delivery\", \"urgency\": \"medium\", \"summary\": \"The customer's promised replacement kettle lid is a week late. They also ask to cancel their Kettlebird Plus subscription at the end of the current term.\"}",
+ "input_tokens": 1202,
+ "output_tokens": 78,
+ "latency_ms": 984,
+ "stop_reason": "end_turn"
+}

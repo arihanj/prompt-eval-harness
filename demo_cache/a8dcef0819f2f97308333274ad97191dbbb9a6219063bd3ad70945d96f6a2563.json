@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"medium\", \"summary\": \"Customer says they cancelled Kettlebird Plus in October but were charged $9.99 again this morning and asks for a refund.\"}",
+ "input_tokens": 1194,
+ "output_tokens": 66,
+ "latency_ms": 1320,
+ "stop_reason": "end_turn"
+}

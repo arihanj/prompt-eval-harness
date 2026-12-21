@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Stride Lab\", \"budget_usd\": null, \"deliverables\": null, \"deadline\": null, \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1230,
+ "output_tokens": 63,
+ "latency_ms": 686,
+ "stop_reason": "end_turn"
+}

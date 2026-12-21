@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"medium\", \"summary\": \"Customer reports being charged twice for Kettlebird Plus ($9.99 each, a few minutes apart) and asks for the duplicate charge to be investigated.\"}",
+ "input_tokens": 200,
+ "output_tokens": 78,
+ "latency_ms": 905,
+ "stop_reason": "end_turn"
+}

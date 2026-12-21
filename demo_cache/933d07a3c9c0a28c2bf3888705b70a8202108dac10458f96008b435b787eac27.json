@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"cancellation\", \"urgency\": \"low\", \"summary\": \"Customer asks to downgrade from Kettlebird Plus to the free plan at the March renewal.\"}",
+ "input_tokens": 1189,
+ "output_tokens": 58,
+ "latency_ms": 1008,
+ "stop_reason": "end_turn"
+}

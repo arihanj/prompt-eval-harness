@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"feature_request\", \"urgency\": \"low\", \"summary\": \"Customer requests Apple Watch support for the kettle timer and says they would use it every day. The ticket is marked urgent, but no time pressure or impact on product use is described.\"}",
+ "input_tokens": 1195,
+ "output_tokens": 80,
+ "latency_ms": 1043,
+ "stop_reason": "end_turn"
+}

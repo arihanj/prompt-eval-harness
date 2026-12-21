@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":3,\"reason\":\"Category account_access matches, but urgency is 'low' while the expected answer is 'medium'; the summary is accurate and under 50 words, so exactly one field is wrong.\"}",
+ "input_tokens": 1659,
+ "output_tokens": 69,
+ "latency_ms": 1151,
+ "stop_reason": "end_turn"
+}

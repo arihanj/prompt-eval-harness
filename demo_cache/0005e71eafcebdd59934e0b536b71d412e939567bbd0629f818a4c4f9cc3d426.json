@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Throne Gaming Chairs\n- **Contact:** Kyle Brennan, Partnerships\n- **Creator:** Leo Brooks (via Sam Rivera, Lanternfish Talent)\n- **Product:** Apex gaming chair (retail $449)\n- **Deliverables:** A YouTube video and a Twitch stream feature\n- **Compensation:** No flat fee. The chair is sent free, plus a 10% affiliate commission on sales made through Leo's code.\n- **Timeline:** None stated. Email dated 17 Dec 2026.\n\n**Is it worth prioritising?**\n\nProbably not at the top of the pile, though it depends on Leo's situation:\n\n- **Cash value is unclear.** Leo gets a chair worth $449 but no fee. The affiliate income is only realised if his audience buys, and the email doesn't give conversion numbers or a commission cap. At 10%, each $449 sale pays about $45, so he'd need a meaningful number of sales to make it worthwhile.\n- **Time cost.** A YouTube video plus stream segment is real production work, typically several hours or more.\n- **Upside.** If Leo already wants",
+ "input_tokens": 283,
+ "output_tokens": 400,
+ "latency_ms": 2456,
+ "stop_reason": "max_tokens"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The output is markdown prose, not the required JSON object with category, urgency and summary; it gives no clear category (\\\"Billing / subscription cancellation\\\") and a hedged urgency (\\\"Low to medium\\\"), so neither can be read cleanly, and it adds invented next steps.\"}",
+ "input_tokens": 1818,
+ "output_tokens": 103,
+ "latency_ms": 1459,
+ "stop_reason": "end_turn"
+}

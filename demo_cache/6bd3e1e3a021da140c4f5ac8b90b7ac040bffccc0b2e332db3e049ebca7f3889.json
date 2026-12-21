@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Lumora Skincare\", \"budget_usd\": 3500, \"deliverables\": \"1 Instagram Reel (30-60 seconds) and 3 Instagram Stories with link sticker\", \"deadline\": \"all content live by 15 January 2027\", \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1417,
+ "output_tokens": 112,
+ "latency_ms": 837,
+ "stop_reason": "end_turn"
+}

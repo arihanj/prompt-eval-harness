@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "Here are the details from the email:\n\n- **Sender:** Danny, from Rift Fuel (danny@riftfuel.gg)\n- **Recipient:** Sam Rivera, at Lanternfish Talent (sam@lanternfishtalent.com), who appears to be Leo's manager or agent\n- **Date:** Tuesday, 15 December 2026, 11:58 PM (CST)\n- **Brand:** Rift Fuel, a new energy drink aimed at gamers\n- **Proposed deal:** A collaboration with Leo, possibly a sponsored segment on his Twitch streams\n- **Budget/terms:** None stated. Danny asks what Leo charges.\n- **Requested action:** Sam should check whether Leo is open to collaborations and send Danny his rates.\n\n**Is it worth prioritising?**\n\nIt's a low-information inquiry, so it's hard to judge fully, but there are some reasons to take it seriously and some to be cautious:\n\n*In its favour:*\n- Twitch sponsorships fit Leo's platform naturally, and energy drinks are a common category for gaming creators.\n- Danny is asking about rates directly, which suggests real interest and a willingness to pay.\n\n*Reas",
+ "input_tokens": 174,
+ "output_tokens": 400,
+ "latency_ms": 2196,
+ "stop_reason": "max_tokens"
+}

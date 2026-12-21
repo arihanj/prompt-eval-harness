@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Shipping/delivery delay (order tracking problem)\n\n**Urgency:** High, though not critical. The customer has a hard deadline (tomorrow, a birthday), and the tracking status has stalled on a \"delivery exception,\" which usually means the carrier couldn't complete a delivery attempt or the package is held up somewhere. The item itself is not a safety or billing problem, so it doesn't need immediate escalation, but it should be handled today because the window to fix it is closing.\n\n**Suggested next steps:**\n- Check the carrier's record for the specific exception reason (address issue, failed attempt, weather, customs, etc.).\n- Ask the carrier about a same-day or expedited option, or whether the package can be held for pickup.\n- If it can't arrive in time, offer the customer a realistic answer quickly, such as a refund or a gift card to buy locally, so they can plan around it.",
+ "input_tokens": 100,
+ "output_tokens": 296,
+ "latency_ms": 2315,
+ "stop_reason": "end_turn"
+}

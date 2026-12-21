@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Brightline Fitness\", \"budget_usd\": 800, \"deliverables\": \"one Instagram Reel announcing the New Year challenge\", \"deadline\": \"live by Monday 21 December; reply by Thursday\", \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1323,
+ "output_tokens": 101,
+ "latency_ms": 819,
+ "stop_reason": "end_turn"
+}

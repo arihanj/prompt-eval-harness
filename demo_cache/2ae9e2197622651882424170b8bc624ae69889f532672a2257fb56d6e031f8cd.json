@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"high\", \"summary\": \"Customer was charged $349 twice for an oven purchase yesterday and the duplicate charge remains on their card. They also mention an intermittent display flicker on the oven, though it still cooks normally.\"}",
+ "input_tokens": 177,
+ "output_tokens": 87,
+ "latency_ms": 1369,
+ "stop_reason": "end_turn"
+}

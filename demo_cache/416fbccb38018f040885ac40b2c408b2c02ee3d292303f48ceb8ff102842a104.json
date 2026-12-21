@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":2,\"reason\":\"The output is markdown prose, not the required JSON with category, urgency and summary keys, and it is cut off mid-sentence. It never names a category: it describes a feature request and a security incident without choosing account_access. Urgency is stated as high for the security issue, which matches, but only one of the two required values is readable, and there is no summary within the word limit.\"}",
+ "input_tokens": 1882,
+ "output_tokens": 123,
+ "latency_ms": 1595,
+ "stop_reason": "end_turn"
+}

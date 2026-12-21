@@ -6,11 +6,12 @@ from pathlib import Path
 import typer
 from dotenv import find_dotenv, load_dotenv
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from evalh.judge import judge_check as check_judge
 from evalh.loader import TaskError, find_tasks, load_task
-from evalh.runner import DEMO_MISS, Caller, RunAborted, RunResult, run_task, summarize
+from evalh.runner import DEMO_MISS, Caller, RunAborted, RunResult, run_task
 
 app = typer.Typer(help="Compare prompt versions on a fixed test set.", no_args_is_help=True)
 console = Console()
@@ -28,7 +29,7 @@ def _load(task: str):
     try:
         return load_task(task)
     except TaskError as e:
-        console.print(f"[red]{e}[/red]")
+        console.print(f"[red]{escape(str(e))}[/red]")
         raise typer.Exit(1) from None
 
 
@@ -47,7 +48,7 @@ def list_tasks() -> None:
         try:
             t = load_task(path)
         except TaskError as e:
-            table.add_row(path.name, "-", "-", "-", "-", f"[red]{e}[/red]")
+            table.add_row(path.name, "-", "-", "-", "-", f"[red]{escape(str(e))}[/red]")
             continue
         weight = f"{t.config.judge.weight:g}" if t.config.judge else "-"
         table.add_row(t.name, ", ".join(t.prompts), str(len(t.cases)), str(len(t.config.checks)), weight, t.config.description)
@@ -58,7 +59,7 @@ def list_tasks() -> None:
 def run(
     task: str = typer.Argument(..., help="Task folder or name, e.g. tasks/ticket_triage"),
     versions: str = typer.Option(None, help="Comma-separated versions to run, e.g. v1,v3"),
-    limit: int = typer.Option(None, help="Only run the first N cases"),
+    limit: int = typer.Option(None, min=1, help="Only run the first N cases"),
     no_cache: bool = typer.Option(False, "--no-cache", help="Ignore cached responses (live mode only)"),
     judge_check: bool = typer.Option(False, "--judge-check", help="Re-judge 10 random answers and report how often the score changes"),
 ) -> None:
@@ -92,10 +93,6 @@ def run(
     if errors:
         hint = " Some answers are not in demo_cache/: re-record with scripts/record_demo.py." if any(r.error == DEMO_MISS for r in errors) else ""
         console.print(f"[yellow]{len(errors)} answers failed and are left out of the scores, so versions may be compared on different cases.{hint}[/yellow]")
-    unjudged = sum(r["unjudged"] for r in summarize(result))
-    if unjudged:
-        console.print(f"[yellow]The judge gave no usable score for {unjudged} answer{'' if unjudged == 1 else 's'}, "
-                      "left out of the judge and combined averages.[/yellow]")
     jc = result.judge_check or {}
     full = sum(r.cost_usd + r.judge_cost_usd for r in rs) + jc.get("cost_usd", 0)
     spent = sum(r.cost_usd * (not r.cached) + r.judge_cost_usd * (not r.judge_cached) for r in rs) + jc.get("spent_usd", 0)

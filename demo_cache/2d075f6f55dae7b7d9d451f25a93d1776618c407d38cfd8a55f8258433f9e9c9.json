@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "This email isn't a brand deal. It's a shipping confirmation from Framewise Supplies for an online order (#FW-20931), placed by Sam Rivera. Nothing in it mentions a partnership, sponsorship, payment for content, or deliverables.\n\n**Order details:**\n- 1 x 18-inch LED ring light: $89.99\n- 1 x Phone tripod with remote: $24.99\n- Shipping: $7.49\n- **Total: $122.47**\n- Estimated delivery: Monday, 21 December 2026\n\n**Is it worth prioritising?**\nAs a brand deal, there's nothing to prioritise. It's a purchase Sam made, most likely equipment for filming or content creation. It's worth noting only if you're tracking business expenses or checking that the delivery arrives on time.\n\nIf you were expecting a brand deal email, it may have been mislabelled or forwarded by mistake. If you paste the actual brand partnership email, I can pull out the terms, fee, deliverables, and deadlines.",
+ "input_tokens": 280,
+ "output_tokens": 335,
+ "latency_ms": 1903,
+ "stop_reason": "end_turn"
+}

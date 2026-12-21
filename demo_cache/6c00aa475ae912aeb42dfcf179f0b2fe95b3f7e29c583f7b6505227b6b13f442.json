@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Pagecraft\", \"budget_usd\": 2000, \"deliverables\": \"dedicated YouTube video walkthrough of Pagecraft 3.0 and AI study planner\", \"deadline\": \"February 10, 2027\", \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1270,
+ "output_tokens": 104,
+ "latency_ms": 773,
+ "stop_reason": "end_turn"
+}

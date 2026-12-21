@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Two problems in one ticket, both related to a smart kettle and its companion app:\n1. **App crash on launch.** The app fails every time it opens, which points to a software bug, a bad app version, or a corrupted install or cache.\n2. **Stuck firmware update.** The kettle has been on \"updating firmware\" for three days. This usually means the update was interrupted or failed to complete, and the kettle may be in a half-updated state.\n\nThe second problem may be connected to the first. If the app is crashing, it may be unable to finish or retry the firmware update.\n\n**Urgency:** High. The customer has no working hot water, which is a complete loss of the device's core function, and the problem has lasted three days. I'd classify it as a priority ticket, though not a safety emergency unless the kettle is behaving abnormally (overheating, smoking, or running without water).\n\n**Suggested first steps:**\n- Ask the customer for the app version",
+ "input_tokens": 92,
+ "output_tokens": 300,
+ "latency_ms": 1887,
+ "stop_reason": "max_tokens"
+}

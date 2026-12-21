@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"feature_request\", \"urgency\": \"low\", \"summary\": \"Customer requests adding Apple Watch support for the kettle timer, saying they would use it daily. Ticket is marked urgent, but the request is a feature enhancement rather than a service problem.\"}",
+ "input_tokens": 156,
+ "output_tokens": 87,
+ "latency_ms": 3921,
+ "stop_reason": "end_turn"
+}

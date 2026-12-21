@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"feature_request\", \"urgency\": \"low\", \"summary\": \"Customer is frustrated that the scale app cannot display ounces and grams simultaneously, noting competing apps offer this. They are requesting that the feature be added.\"}",
+ "input_tokens": 178,
+ "output_tokens": 77,
+ "latency_ms": 821,
+ "stop_reason": "end_turn"
+}

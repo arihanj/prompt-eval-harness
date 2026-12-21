@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"medium\", \"summary\": \"Customer's card on file has expired and their Plus subscription will lapse in 10 days. They are asking how to update their payment details.\"}",
+ "input_tokens": 156,
+ "output_tokens": 65,
+ "latency_ms": 728,
+ "stop_reason": "end_turn"
+}

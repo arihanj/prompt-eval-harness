@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Hardware / appliance failure (countertop oven won't power on). The customer has already ruled out the outlet by trying a different one, so the problem is most likely the oven itself or its power cord, or possibly a tripped breaker or blown fuse on that circuit, which the customer may not have checked.\n\n**Urgency:** Low. It's a single appliance with no safety symptoms reported (no burning smell, sparks, smoke, or heat damage), and the customer is calm and polite. It's an inconvenience rather than a hazard or a business-wide outage, so it can go in the normal queue. A reasonable response time would be within one business day.\n\n**Suggested next steps:**\n- Ask the customer to check the model and whether the unit is under warranty.\n- Have them confirm whether a breaker or GFCI outlet reset might help, and inspect the power cord for damage.\n- If it's still dead, arrange a repair or repl",
+ "input_tokens": 102,
+ "output_tokens": 300,
+ "latency_ms": 1972,
+ "stop_reason": "max_tokens"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Dewdrop Labs\", \"budget_usd\": null, \"deliverables\": \"1 Instagram Reel and 2 Stories tagging the brand, in exchange for a free Hydra Glow set\", \"deadline\": \"Within 3 weeks of Maya receiving the products\", \"priority\": \"low\", \"red_flags\": [\"offers only free product in exchange for content, with no cash fee\"]}",
+ "input_tokens": 1272,
+ "output_tokens": 141,
+ "latency_ms": 965,
+ "stop_reason": "end_turn"
+}

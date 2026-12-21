@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":5,\"reason\":\"The answer is correct and complete: category and urgency match the expected answer, the summary is accurate, under 50 words, adds nothing invented, and the output is a single valid JSON object.\"}",
+ "input_tokens": 1630,
+ "output_tokens": 71,
+ "latency_ms": 1143,
+ "stop_reason": "end_turn"
+}

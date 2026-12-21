@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":3,\"reason\":\"Category (feature request) and urgency (low) are both clearly stated and correct, but the answer is prose rather than the required JSON object and has no summary field.\"}",
+ "input_tokens": 1715,
+ "output_tokens": 62,
+ "latency_ms": 1284,
+ "stop_reason": "end_turn"
+}

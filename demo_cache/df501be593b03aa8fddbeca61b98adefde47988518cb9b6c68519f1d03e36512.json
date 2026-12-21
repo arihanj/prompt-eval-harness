@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"low\", \"summary\": \"Customer requests a VAT invoice for their annual Kettlebird Plus subscription for business expense purposes. No time pressure stated.\"}",
+ "input_tokens": 1205,
+ "output_tokens": 68,
+ "latency_ms": 880,
+ "stop_reason": "end_turn"
+}

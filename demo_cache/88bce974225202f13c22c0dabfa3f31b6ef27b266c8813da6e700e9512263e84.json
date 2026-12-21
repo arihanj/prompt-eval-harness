@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":4,\"reason\":\"Category and urgency match and the summary covers both issues accurately, but at about 36 words it is under 50, so the only possible issue is none; however the output is a valid JSON object, making it correct and complete.</br>\"}",
+ "input_tokens": 1659,
+ "output_tokens": 81,
+ "latency_ms": 1496,
+ "stop_reason": "end_turn"
+}

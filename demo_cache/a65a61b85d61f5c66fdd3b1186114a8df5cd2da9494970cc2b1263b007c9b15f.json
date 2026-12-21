@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"low\", \"summary\": \"Customer is upset that the Kettlebird Plus subscription price increased by one dollar without notice and asks for an explanation.\"}",
+ "input_tokens": 1199,
+ "output_tokens": 64,
+ "latency_ms": 1058,
+ "stop_reason": "end_turn"
+}

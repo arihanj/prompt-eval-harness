@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Nordvik Outdoor\", \"budget_usd\": null, \"deliverables\": \"2 Instagram feed posts and 1 TikTok featuring the Frost trail jacket\", \"deadline\": \"Posting window 1 to 14 February 2027\", \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1348,
+ "output_tokens": 112,
+ "latency_ms": 816,
+ "stop_reason": "end_turn"
+}

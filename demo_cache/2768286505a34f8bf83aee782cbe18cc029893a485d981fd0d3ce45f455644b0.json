@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"account_access\", \"urgency\": \"low\", \"summary\": \"Customer asks how to change the email address on their Kettlebird account to a new work email. They note there is no rush.\"}",
+ "input_tokens": 148,
+ "output_tokens": 59,
+ "latency_ms": 777,
+ "stop_reason": "end_turn"
+}

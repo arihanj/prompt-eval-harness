@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Petal & Pine, a small-batch candle company based in Vermont\n- **Contact:** Olivia Marsh (olivia@petalandpine.com)\n- **Talent/creator:** Maya (represented by Sam Rivera at Lanternfish Talent)\n- **Type of deal:** Exploratory collaboration, not yet defined\n- **Timing:** Sometime in the new year (2027)\n- **Request:** Maya's media kit and rates\n- **Budget, deliverables, and compensation:** Not mentioned\n\n**Is it worth prioritising?**\n\nProbably a moderate priority, pending more information. Reasons:\n\n- **In its favour:** The fit seems natural. Cozy evening content pairs well with candles, and the brand specifically reached out about Maya's content, which suggests genuine interest rather than a mass pitch. Lifestyle and home-goods partnerships are also a common, sustainable category for creators.\n- **Concerns:** The email is vague. There's no budget, no scope, and no timeline beyond \"the new year.\" Small-batch brands sometimes have limited budgets, so it's worth asking whether this is a paid deal or a product-for-expos",
+ "input_tokens": 239,
+ "output_tokens": 400,
+ "latency_ms": 2289,
+ "stop_reason": "max_tokens"
+}

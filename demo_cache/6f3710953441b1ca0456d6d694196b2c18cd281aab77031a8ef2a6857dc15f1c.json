@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Type:** Billing / subscription change request (downgrade). The customer wants to move from the paid Plus plan to the free plan at their next renewal, so no immediate refund or cancellation of current access is being asked for.\n\n**Urgency:** Low. The request is scheduled for the March renewal, so there's no current service outage, charge dispute, or access problem. It still needs to be handled before the renewal date so the customer isn't billed for Plus again, and it's worth confirming the change is applied and the customer is notified. If the renewal is close to today, bump it up to medium so it's processed in time.",
+ "input_tokens": 63,
+ "output_tokens": 191,
+ "latency_ms": 3101,
+ "stop_reason": "end_turn"
+}

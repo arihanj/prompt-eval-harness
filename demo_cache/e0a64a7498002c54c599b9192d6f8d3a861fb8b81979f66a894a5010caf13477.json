@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Billing / subscription cancellation. The customer wants to end their Plus subscription so they aren't charged next month. This is a routine account request, not a technical problem or a complaint.\n\n**Urgency:** Low to medium. There's no outage, data loss, or security concern, but the request has a deadline: the customer wants to avoid the next billing cycle. Process it before that renewal date. If the renewal is days away, raise the priority to medium or high.\n\n**Suggested next steps:**\n- Confirm the account and that the Plus plan is the active subscription.\n- Cancel it, and check whether the cancellation takes effect immediately or at the end of the current period.\n- Tell the customer when access ends and confirm they won't be billed again.\n- Check whether a refund or prorated credit applies, since the customer didn't say whether they expect one.",
+ "input_tokens": 60,
+ "output_tokens": 274,
+ "latency_ms": 1806,
+ "stop_reason": "end_turn"
+}

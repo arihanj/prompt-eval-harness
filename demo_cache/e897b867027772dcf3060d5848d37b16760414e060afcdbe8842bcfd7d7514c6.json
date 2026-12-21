@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":5,\"reason\":\"Category (account_access) and urgency (medium) match the expected answer, the summary is accurate and under 50 words (about 36), covers both the missing reset email and the inaccessible schedules, and the output is a single valid JSON object with the required keys.\"}",
+ "input_tokens": 1655,
+ "output_tokens": 92,
+ "latency_ms": 1491,
+ "stop_reason": "end_turn"
+}

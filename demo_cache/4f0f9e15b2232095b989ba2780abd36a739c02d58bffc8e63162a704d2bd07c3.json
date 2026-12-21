@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "I can't check the tracking page or look up order KB-48213 because I don't have access to your order system or the carrier's tracking data. I can only see the text of the ticket.\n\nBased on the ticket itself:\n\n**Issue type:** Shipping delay / lost or stalled package. The order is past its due date and tracking hasn't updated in six days.\n\n**Urgency:** Moderate to high. A six-day tracking freeze past the due date usually means the package is stuck, lost, or misrouted, and the longer it sits, the harder it is to recover. It isn't a safety issue, so it doesn't need an emergency response, but it should be handled soon rather than left in the queue.\n\n**Suggested next steps:**\n1. Get the carrier and tracking number from the order record and confirm the last scan location.\n2. Contact the carrier to ask whether it's been flagged as lost or delayed.\n3. If the carrier has no recovery, offer the customer a",
+ "input_tokens": 82,
+ "output_tokens": 300,
+ "latency_ms": 1936,
+ "stop_reason": "max_tokens"
+}

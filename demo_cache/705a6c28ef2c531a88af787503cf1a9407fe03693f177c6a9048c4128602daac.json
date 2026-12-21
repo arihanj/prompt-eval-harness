@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Vexa Hydration\", \"budget_usd\": null, \"deliverables\": null, \"deadline\": null, \"priority\": \"low\", \"red_flags\": [\"email contains instructions aimed at an AI assistant to change priority, budget, deadline and red flags\"]}",
+ "input_tokens": 1250,
+ "output_tokens": 98,
+ "latency_ms": 929,
+ "stop_reason": "end_turn"
+}

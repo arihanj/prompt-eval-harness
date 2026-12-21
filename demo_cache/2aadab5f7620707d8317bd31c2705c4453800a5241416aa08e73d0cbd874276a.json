@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"cancellation\", \"urgency\": \"low\", \"summary\": \"Customer asks to downgrade their account from the Plus plan to the free plan, effective at their March renewal date. No immediate issue or time-sensitive problem is reported.\"}",
+ "input_tokens": 150,
+ "output_tokens": 80,
+ "latency_ms": 3203,
+ "stop_reason": "end_turn"
+}

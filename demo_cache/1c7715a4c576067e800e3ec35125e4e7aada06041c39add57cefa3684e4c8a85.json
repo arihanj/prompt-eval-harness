@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Snapwell Cases\n- **Talent:** Maya Chen\n- **Deliverable:** One Instagram post featuring the Snapwell marble phone case\n- **Fee:** $50\n- **Rights granted to brand:** Perpetual, worldwide, irrevocable rights to use Maya's name, image, likeness, and the content in any media, including paid advertising, with no further compensation\n- **Timeline:** \"At your earliest convenience,\" with no specific deadline\n- **Received:** Fri, 18 Dec 2026\n\n**Should it be prioritised?**\n\nI'd rate this as low priority, and I'd push back before accepting:\n\n1. **The fee is very low for the rights requested.** $50 for one post is below typical rates for a creator with any meaningful audience. Perpetual, worldwide, irrevocable rights covering paid advertising is a significant usage grant, normally priced far higher, often as a separate licensing fee with a defined term.\n2. **The usage rights are the real ask.** Perpetual and irrevocable means Maya could never withdraw her likeness, even if the brand becomes unsuitable or the deal ends. Paid ads using her face with no extra p",
+ "input_tokens": 275,
+ "output_tokens": 400,
+ "latency_ms": 2436,
+ "stop_reason": "max_tokens"
+}

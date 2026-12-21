@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Account access / lockout. The account was locked after repeated failed login attempts, and the unlock link has expired, so the user can't get back in to the app.\n\n**Urgency:** High, though it's a single-user account problem rather than a system-wide outage. Two things push it up:\n\n- **Business impact:** The user runs a home bakery and controls the oven through this app, with orders due today. Being locked out directly blocks their work and could mean missed or late orders.\n- **Time sensitivity:** It's a same-day deadline, so a standard queue wait could cause real harm.\n\n**Suggested handling:**\n1. Issue a new unlock link or perform a manual unlock right away, after verifying the user's identity through the usual channels.\n2. Check whether the oven can be operated another way (a physical control, or a local or alternate access method), since the user may be stuck even after the account is restored.\n3. Confirm the user can log in and control the oven",
+ "input_tokens": 85,
+ "output_tokens": 300,
+ "latency_ms": 2325,
+ "stop_reason": "max_tokens"
+}

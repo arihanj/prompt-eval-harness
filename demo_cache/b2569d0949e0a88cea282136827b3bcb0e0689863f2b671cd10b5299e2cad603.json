@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"account_access\", \"urgency\": \"high\", \"summary\": \"Customer received an email saying the account email was changed to an unrecognised address, which they did not do. Their password no longer works. This suggests possible account takeover.\"}",
+ "input_tokens": 1209,
+ "output_tokens": 73,
+ "latency_ms": 1077,
+ "stop_reason": "end_turn"
+}

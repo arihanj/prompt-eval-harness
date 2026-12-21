@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details (from the email):**\n\n- **Brand:** Stride Lab (running shoe company)\n- **Contact:** Megan Liu, Brand Marketing (megan.liu@stridelab.com)\n- **Talent requested:** Sofia Alvarez\n- **Campaign:** Spring campaign, still in early planning\n- **Budget:** Not specified (TBD)\n- **Timing:** Spring campaign, exact dates not given\n- **Deliverables:** Not specified (TBD)\n- **Status:** Exploratory. They want to know if Sofia would be open to it \"in principle.\" Nothing is confirmed.\n- **Next step requested:** A call in January\n\n**Is it worth prioritising?**\n\nProbably yes, but with caveats. Reasons it looks promising:\n- A specific brand is asking for Sofia by name, which signals genuine interest rather than a generic outreach.\n- A running shoe brand is likely a strong fit if Sofia has a fitness or active lifestyle audience.\n- Early contact is a good sign that the brand is serious about planning.\n\nReasons to hold back on heavy prioritisation for now:\n- Nothing is locked, and budget and deliverables are unknown, so you",
+ "input_tokens": 274,
+ "output_tokens": 400,
+ "latency_ms": 2330,
+ "stop_reason": "max_tokens"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"cancellation\", \"urgency\": \"low\", \"summary\": \"Customer asks to close their Kettlebird account and delete their data, stating they have sold the kettle. No time pressure is mentioned.\"}",
+ "input_tokens": 1188,
+ "output_tokens": 69,
+ "latency_ms": 884,
+ "stop_reason": "end_turn"
+}

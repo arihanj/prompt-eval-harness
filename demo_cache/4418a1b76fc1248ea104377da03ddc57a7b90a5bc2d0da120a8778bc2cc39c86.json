@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The output is plain prose rather than the required JSON object, so it is unusable and off-task, and it gives none of the fields (is_deal false, brand null, budget_usd null, priority low, red_flags empty).\"}",
+ "input_tokens": 2046,
+ "output_tokens": 81,
+ "latency_ms": 1281,
+ "stop_reason": "end_turn"
+}

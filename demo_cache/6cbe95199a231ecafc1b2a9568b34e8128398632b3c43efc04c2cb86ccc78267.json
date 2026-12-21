@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":3,\"reason\":\"Category 'billing' is correct but urgency 'medium' does not match the expected 'low' (a question with no deadline within 24 hours), while the summary is accurate and covers the ticket.\"}",
+ "input_tokens": 1620,
+ "output_tokens": 74,
+ "latency_ms": 1430,
+ "stop_reason": "end_turn"
+}

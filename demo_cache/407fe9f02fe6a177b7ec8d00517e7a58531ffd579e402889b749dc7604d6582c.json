@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"cancellation\", \"urgency\": \"low\", \"summary\": \"Customer wants to cancel Kettlebird Plus so they are not charged again next month. No deadline within 24 hours is stated.\"}",
+ "input_tokens": 1186,
+ "output_tokens": 68,
+ "latency_ms": 935,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The output is not the required raw JSON object but a markdown summary that cuts off mid-sentence, with no is_deal, budget_usd, priority or red_flags keys, so it is unusable for the task.\"}",
+ "input_tokens": 2815,
+ "output_tokens": 78,
+ "latency_ms": 1198,
+ "stop_reason": "end_turn"
+}

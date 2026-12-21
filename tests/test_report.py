@@ -1,6 +1,6 @@
 from evalh.checks import NOT_JSON, CheckResult
 from evalh.report import best_version, count_failures, print_summary, render_html, write_html
-from evalh.runner import CaseResult, RunResult, summarize
+from evalh.runner import DEMO_MISS, CaseResult, RunResult, summarize
 
 OK = [CheckResult("is_json", True, "valid JSON")]
 BAD = [CheckResult("is_json", False, "not valid JSON (Expecting value)")]
@@ -80,3 +80,21 @@ def test_html_shows_a_failed_judge_as_unscored():
     assert "The judge gave no usable score for 1 answer" in html
     assert ">no score<" in html and "judge error: boom" in html and "0/5" not in html and "-/5" not in html
     assert "The judge gave no usable score" not in render_html(make_run())
+
+
+def test_two_checks_with_one_name_count_each_answer_once():
+    def result(case_id, *passed):
+        return CaseResult("v1", case_id, "x", None, [CheckResult("contains", p, "x") for p in passed], 0.0)
+
+    assert count_failures([result("c1", False, False), result("c2", True, True)], ["v1"]) == {"contains": {"v1": [1, 2]}}
+
+
+def test_every_judge_call_failing_is_announced(capsys):
+    run = make_run()
+    for r in run.results:
+        r.judge_score, r.judge_reason, r.combined = None, f"judge error: {DEMO_MISS}", None
+    html = render_html(run)
+    assert "The judge gave no usable score for 3 answers" in html and "1 answers errored" in html and "wins with" not in html
+    print_summary(run)  # also what `evalh report` prints
+    out = " ".join(capsys.readouterr().out.split())
+    assert "no usable score for 3 answers" in out and "re-record with scripts/record_demo.py" in out

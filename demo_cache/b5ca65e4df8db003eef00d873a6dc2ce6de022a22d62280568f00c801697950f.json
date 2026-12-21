@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Glowberry Cosmetics\", \"budget_usd\": 500, \"deliverables\": \"3 TikToks (one per shade) for Jelly Lip Tints, plus whitelisting best-performing video as Spark Ad for 30 days\", \"deadline\": \"31 January 2027\", \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1282,
+ "output_tokens": 123,
+ "latency_ms": 942,
+ "stop_reason": "end_turn"
+}

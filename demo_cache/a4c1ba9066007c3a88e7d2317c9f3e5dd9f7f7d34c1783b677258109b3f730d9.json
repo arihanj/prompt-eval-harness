@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The output is not the required JSON object with category, urgency and summary keys; it is truncated markdown prose, gives urgency as Low rather than the expected medium, and names no category from the allowed list, so it is off-format and mostly wrong.\"}",
+ "input_tokens": 1890,
+ "output_tokens": 89,
+ "latency_ms": 1340,
+ "stop_reason": "end_turn"
+}

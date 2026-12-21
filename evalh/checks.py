@@ -111,13 +111,13 @@ def _same(a: Any, b: Any, ignore_case: bool) -> bool:
 @check
 def field_equals(output: str, answer: dict, field: str, expected: str = _UNSET, value: Any = _UNSET, ignore_case: bool = False) -> tuple[bool, str]:
     """Compare one output field with a literal `value`, or with the case's expected[`expected`]."""
+    got, error = _target(output, field)
+    if error:
+        return False, error
     if value is _UNSET:
         if expected not in answer:
             return False, f"case has no expected '{expected}'"
         value = answer[expected]
-    got, error = _target(output, field)
-    if error:
-        return False, error
     if _same(got, value, ignore_case):
         return True, f"{field} = {got!r}"
     return False, f"{field} is {got!r}, expected {value!r}"

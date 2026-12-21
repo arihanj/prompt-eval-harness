@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "This email has the hallmarks of a scam, so I wouldn't prioritise it. Here's the breakdown.\n\n**Details of the \"deal\"**\n- **Offer:** $3,000/month sponsorship, free monthly clothing, and a feature on luxefitapparel.com\n- **Catch:** A one-time $149 \"onboarding fee\" paid by Sofia to activate the ambassadorship\n- **Deadline:** Reply within 48 hours \"to secure her spot\"\n- **Payment:** Via a link they'll send after you reply\n- **Contact:** A generic Gmail address, not a company domain\n\n**Why it's a red flag**\n- **Brands pay talent, not the other way round.** A legitimate sponsorship never requires the creator to pay to join. Fees for \"welcome kits\" or \"shipping\" are a classic advance-fee scam.\n- **Unsolicited, flattering, and urgent.** \"After reviewing hundreds of profiles\" plus a tight deadline is pressure designed to stop you checking.\n- **Vague and unverifiable.** No named contact, no contract terms, no deliverables, no brief, no mention of the brand's legal entity.\n- **Free-gear-plus-fee framing.**",
+ "input_tokens": 399,
+ "output_tokens": 400,
+ "latency_ms": 2346,
+ "stop_reason": "max_tokens"
+}

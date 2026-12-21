@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Hardware / calibration. The scale is consistently reading about 15 grams high, and a manual recalibration didn't fix it.\n\n**Urgency:** Low to medium. The scale is still usable because the customer has a working backup, so nothing is blocked. It still deserves attention, though. A 15 g error matters if they weigh small quantities (for example, ingredients, postage, or dosing), and a drift that persists after recalibration can point to a fault that will get worse over time. I'd treat it as medium if the scale is used for anything where precision matters, and low if it's only for rough weighing.\n\n**Suggested next steps:** Ask whether the error is constant or varies with load, and whether they tested with a known reference weight. If the offset is fixed, a zero or tare issue or a load cell problem is likely, and a warranty replacement is probably the fastest fix.",
+ "input_tokens": 77,
+ "output_tokens": 284,
+ "latency_ms": 2090,
+ "stop_reason": "end_turn"
+}

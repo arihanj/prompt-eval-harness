@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"medium\", \"summary\": \"Customer is frustrated that the price of their Plus subscription increased by $1 without any prior notice. They are demanding an explanation from the company.\"}",
+ "input_tokens": 160,
+ "output_tokens": 70,
+ "latency_ms": 986,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Glowberry Cosmetics\n- **Contact:** Aisha Grant, Social Media Manager\n- **Talent requested:** Maya Chen\n- **Product:** Glowberry Jelly Lip Tints (new launch)\n- **Deliverables:** 3 TikTok videos, one per shade\n- **Payment:** $500 per video, $1,500 total\n- **Deadline:** All three posted by 31 January 2027\n- **Usage rights:** Whitelisting (Spark Ad) of the best-performing video for 30 days\n- **Next step:** Aisha is open to a call\n\n**Is it worth prioritising?**\n\nOn the face of it, it's a reasonable deal, though it's not a standout. Some points to weigh:\n\n*In its favour:*\n- $1,500 for three videos is a clear, fixed fee, and $500 per video is a decent rate for a mid-tier creator.\n- Maya is specifically requested, which suggests the brand values her audience or style.\n- Three videos over about six weeks is a manageable workload.\n- Spark Ad whitelisting is useful for Maya, since it extends the reach of her content, and it's often a sign of a brand that values",
+ "input_tokens": 326,
+ "output_tokens": 400,
+ "latency_ms": 2396,
+ "stop_reason": "max_tokens"
+}

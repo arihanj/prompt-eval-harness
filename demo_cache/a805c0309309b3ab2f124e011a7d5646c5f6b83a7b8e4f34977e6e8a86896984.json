@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Billing dispute / unwanted charge. The customer says they cancelled their Plus subscription in October, but they were charged $9.99 again this morning. They're requesting a refund.\n\n**Urgency:** Medium. No service is down and the amount is small, but the customer is asking for a refund and is likely frustrated. A few things raise the priority somewhat:\n- The charge happened today, so it's recent and the customer may still be looking at their bank statement.\n- Their claim that they cancelled in October implies either a failed cancellation or a billing system error, which could affect other customers if it's systemic.\n- A repeated charge after cancellation can cause trust problems and chargebacks if it isn't resolved quickly.\n\nI'd suggest checking the cancellation record and billing history first. If the cancellation really did go through, refund the charge and look into why the subscription renewed. If it didn't, explain that clearly and decide whether a",
+ "input_tokens": 68,
+ "output_tokens": 300,
+ "latency_ms": 2090,
+ "stop_reason": "max_tokens"
+}

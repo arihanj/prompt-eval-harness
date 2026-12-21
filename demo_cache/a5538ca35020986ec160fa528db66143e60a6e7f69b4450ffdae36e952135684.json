@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Nebula Games\", \"budget_usd\": 1000, \"deliverables\": \"2 hours of Starfall Legends gameplay on Twitch channel\", \"deadline\": \"before 31 December 2026\", \"priority\": \"low\", \"red_flags\": [\"offers payment in Amazon gift cards or USDT (crypto)\", \"asks for full legal name, date of birth and PayPal email before any agreement\", \"email domain nebulagames-collab.net does not match brand domain nebulagames.com\"]}",
+ "input_tokens": 1289,
+ "output_tokens": 174,
+ "latency_ms": 1116,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"shipping_delivery\", \"urgency\": \"high\", \"summary\": \"Customer ordered a kettle as a birthday gift for tomorrow. Tracking shows a 'delivery exception' with no movement, and they are asking whether it can still arrive in time.\"}",
+ "input_tokens": 187,
+ "output_tokens": 89,
+ "latency_ms": 1042,
+ "stop_reason": "end_turn"
+}

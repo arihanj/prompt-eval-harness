@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Rift Fuel\", \"budget_usd\": null, \"deliverables\": \"Sponsored mention on Twitch streams\", \"deadline\": null, \"priority\": \"low\", \"red_flags\": []}",
+ "input_tokens": 1130,
+ "output_tokens": 77,
+ "latency_ms": 696,
+ "stop_reason": "end_turn"
+}

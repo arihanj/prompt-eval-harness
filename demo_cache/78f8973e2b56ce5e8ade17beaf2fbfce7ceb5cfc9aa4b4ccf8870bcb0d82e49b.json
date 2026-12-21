@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Order change request (shipping/delivery address update)\n\n**Urgency:** High. The order ships today, and the customer moves tomorrow morning, so the address needs to be changed before dispatch. Once the order leaves the warehouse, the change will likely be much harder or impossible to make.\n\n**Recommended action:** Check whether order KB-50977 has been picked or dispatched. If not, update the address today and confirm the change with the customer. If it has already shipped, contact the carrier about redirecting the parcel, and let the customer know right away.",
+ "input_tokens": 101,
+ "output_tokens": 179,
+ "latency_ms": 2401,
+ "stop_reason": "end_turn"
+}

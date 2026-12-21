@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "This email doesn't contain a brand deal. It's a newsletter (Creator Economy Weekly, Issue #142) sent to Sam Rivera at Lanternfish Talent, and it covers general industry news:\n\n1. **Brand deal rates are climbing.** An agency survey shows higher average fees for sponsored YouTube integrations than a year ago, with mid-tier creators seeing the biggest increase.\n2. **TikTok Shop affiliate payout changes.** Commission tiers change on 1 January, so creators selling through Shop should check their dashboards.\n3. **A beauty brand's 40-creator campaign.** A behind-the-scenes piece on briefing, contracts, and approvals run at speed.\n4. **Tool of the week.** A free rate-card template for talent managers.\n\n**Is it worth prioritising?** Not as an action item. There's no offer, deadline, or client to respond to. It's worth a quick read for market context, especially the rate increases if you're negotiating fees for mid-tier clients, and the TikTok Shop change if any of your creators sell through it, since the 1 January deadline is close. The rate-card template may be useful too.\n\nIf you were expecting a specific brand deal email, you may have pas",
+ "input_tokens": 405,
+ "output_tokens": 400,
+ "latency_ms": 2236,
+ "stop_reason": "max_tokens"
+}

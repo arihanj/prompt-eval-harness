@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Dewdrop Labs (clean skincare)\n- **Contact:** Chloe Park, Community Manager (chloe@dewdroplabs.com)\n- **Talent:** Maya (via Sam Rivera, Lanternfish Talent)\n- **Compensation:** Gifted product only, the Hydra Glow set valued at $180. No paid fee.\n- **Deliverables:** 1 Instagram Reel and 2 Instagram Stories, both tagging the brand\n- **Timeline:** Content posted within 3 weeks of Maya receiving the products\n- **Date received:** 15 Dec 2026\n\n**Is it worth prioritising?**\n\nProbably not a high priority, though it depends on Maya's situation:\n\n- **Against it:** It's unpaid, and the deliverables are real work (a Reel plus Stories) with a firm deadline. The $180 value is product, which isn't cash Maya can spend on bills. The email also pitches exposure (\"get in early with a brand that's growing fast\") rather than a concrete fee, which is a common sign of a low-value offer.\n- **For it:** If Maya genuinely uses and likes the skincare, a gifted",
+ "input_tokens": 316,
+ "output_tokens": 400,
+ "latency_ms": 2311,
+ "stop_reason": "max_tokens"
+}

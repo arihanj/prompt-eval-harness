@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Nordvik Outdoor (Norwegian technical outdoor clothing)\n- **Contact:** Elin Johansen, Partnerships Manager (elin.johansen@nordvikoutdoor.no)\n- **Product:** New winter running line, featuring the Frost trail jacket\n- **Deliverables:** 2 Instagram feed posts + 1 TikTok, all showing the jacket on real runs\n- **Fee:** EUR 2,500 for the package\n- **Posting window:** 1–14 February 2027\n- **Usage rights:** Nordvik can run the content as paid social ads across Europe for 90 days\n- **Product:** Jacket shipped in Sofia's size by early January\n- **Offer date:** 17 December 2026\n\n**Is it worth prioritising?**\n\nMostly yes, with some caveats:\n\n*In its favour:*\n- The fit is strong. Sofia's training content is what they're asking for, and the product is in her world.\n- The deliverables are modest: three pieces of content over two weeks.\n- The timing works if she's able to shoot in February.\n\n*Concerns:*\n- **Paid usage rights are the main issue.** Ninety days",
+ "input_tokens": 392,
+ "output_tokens": 400,
+ "latency_ms": 2190,
+ "stop_reason": "max_tokens"
+}

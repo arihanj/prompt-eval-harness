@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":3,\"reason\":\"Category 'billing' matches, but urgency is 'medium' while the expected answer is 'high' (money wrongly taken this morning); the summary is accurate and complete.\"}",
+ "input_tokens": 1623,
+ "output_tokens": 68,
+ "latency_ms": 1097,
+ "stop_reason": "end_turn"
+}

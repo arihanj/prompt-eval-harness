@@ -30,12 +30,12 @@ Live status: [PROGRESS.md](PROGRESS.md).
 - [x] 0. Machine setup
 - [x] 1. Scope and plan
 - [ ] 2. GitHub repo setup
-- [ ] 3. Environment and skeleton
-- [ ] 4. Task format and example data
-- [ ] 5. Rule checks
-- [ ] 6. Runner, cache and cost
-- [ ] 7. AI judge
-- [ ] 8. Report
+- [x] 3. Environment and skeleton
+- [x] 4. Task format and example data
+- [x] 5. Rule checks
+- [x] 6. Runner, cache and cost
+- [x] 7. AI judge
+- [x] 8. Report
 - [ ] 9. Tests, CI and findings
 - [ ] 10. README and publishing
 
@@ -44,7 +44,7 @@ Live status: [PROGRESS.md](PROGRESS.md).
 - Both example tasks (`ticket_triage`, `brand_deal_extraction`) run end to end.
 - The report ranks the prompt versions and shows where each one fails.
 - A cached re-run makes zero API calls and finishes in under 5 seconds.
-- A full live run costs under $0.40.
+- A full live run costs under $0.40. (Result: met for `ticket_triage` on its own, not for both tasks together.)
 
 ## Decisions
 

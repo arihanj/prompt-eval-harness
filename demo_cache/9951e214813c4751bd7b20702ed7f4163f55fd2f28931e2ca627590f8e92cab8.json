@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"technical_issue\", \"urgency\": \"high\", \"summary\": \"The Kettlebird app crashes every time it is opened, and the kettle has been stuck on 'updating firmware' for three days, so the customer cannot boil water at all.\"}",
+ "input_tokens": 1218,
+ "output_tokens": 81,
+ "latency_ms": 939,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"account_access\", \"urgency\": \"medium\", \"summary\": \"Customer forgot their password and the reset email never arrives, even after checking spam. They cannot see their saved schedules in the app but can still operate the kettle with its buttons.\"}",
+ "input_tokens": 1217,
+ "output_tokens": 80,
+ "latency_ms": 1000,
+ "stop_reason": "end_turn"
+}

@@ -7,7 +7,7 @@ from rich.console import Console
 from rich.table import Table
 
 from evalh.checks import NOT_JSON
-from evalh.runner import CaseResult, RunResult, summarize
+from evalh.runner import DEMO_MISS, CaseResult, RunResult, summarize
 
 console = Console()
 TEMPLATES = Environment(loader=FileSystemLoader(Path(__file__).parent / "templates"), autoescape=select_autoescape(["html", "j2"]))
@@ -36,6 +36,11 @@ def print_summary(run: RunResult) -> None:
             style="bold" if r["version"] == best else None,
         )
     console.print(table)
+    unjudged = sum(r["unjudged"] for r in rows)
+    if unjudged:
+        hint = " Some verdicts are not in demo_cache/: re-record with scripts/record_demo.py." if any(DEMO_MISS in (r.judge_reason or "") for r in run.results) else ""
+        console.print(f"[yellow]The judge gave no usable score for {unjudged} answer{'' if unjudged == 1 else 's'}, "
+                      f"left out of the judge and combined averages.{hint}[/yellow]")
 
 
 def _cell(r: CaseResult | None) -> dict:
@@ -69,9 +74,9 @@ def count_failures(results: list[CaseResult], versions: list[str]) -> dict[str, 
     for r in results:
         if add_json_row and r.checks:
             count("is_json", r.version, any(c.reason == NOT_JSON for c in r.checks))
-        for c in r.checks:
-            blocked = c.reason == NOT_JSON
-            count(c.name, r.version, not c.passed and not blocked, not blocked)
+        for name in dict.fromkeys(c.name for c in r.checks):  # two checks can share a name; count the answer once
+            read = [c for c in r.checks if c.name == name and c.reason != NOT_JSON]
+            count(name, r.version, any(not c.passed for c in read), bool(read))
     return table
 
 

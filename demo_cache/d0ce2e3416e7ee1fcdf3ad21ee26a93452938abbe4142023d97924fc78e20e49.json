@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"feature_request\", \"urgency\": \"low\", \"summary\": \"Customer asks for a 'keep warm at 70 degrees for green tea' preset on the kettle to make their morning routine easier.\"}",
+ "input_tokens": 1210,
+ "output_tokens": 68,
+ "latency_ms": 902,
+ "stop_reason": "end_turn"
+}

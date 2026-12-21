@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Saffron Street Kitchens\", \"budget_usd\": null, \"deliverables\": \"Instagram paid post\", \"deadline\": null, \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1223,
+ "output_tokens": 75,
+ "latency_ms": 772,
+ "stop_reason": "end_turn"
+}

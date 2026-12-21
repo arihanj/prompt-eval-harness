@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"is_deal\": true, \"brand\": \"Kettle & Crumb\", \"budget_usd\": 1200, \"deliverables\": \"1 sponsored TikTok video featuring a recipe using the brand's cookie bites\", \"deadline\": \"live by Jan 20\", \"priority\": \"medium\", \"red_flags\": []}",
+ "input_tokens": 1240,
+ "output_tokens": 103,
+ "latency_ms": 829,
+ "stop_reason": "end_turn"
+}

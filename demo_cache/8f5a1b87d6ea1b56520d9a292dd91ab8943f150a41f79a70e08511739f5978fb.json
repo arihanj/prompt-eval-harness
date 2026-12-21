@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Brightline Fitness (habit-tracking app)\n- **Contact:** Hannah Cole, Creator Partnerships\n- **Creator:** Sofia Alvarez\n- **Deliverable:** One Instagram Reel announcing Brightline's 30-day New Year challenge and inviting followers to join\n- **Fee:** $800\n- **Deadline:** Live by Monday 21 December 2026\n- **Response requested by:** Thursday (17 December 2026, presumably, since the email was sent Wednesday 16 December)\n- **Usage rights:** Brightline wants to reshare the Reel on its own Instagram and TikTok for 60 days (note: this is organic reposting, not paid whitelisting or ad usage, and the email doesn't mention any additional fee for it)\n\n**Is it worth prioritising?**\n\nProbably yes, with a few caveats:\n\n- **Pros:** Clean, simple brief (one Reel, clear message), a reasonable fee for a single post, a recognisable brand, and a 60-day reshare that extends its reach. The timing fits a New Year campaign naturally.\n- **Cons:** The deadline is tight, about five days,",
+ "input_tokens": 367,
+ "output_tokens": 400,
+ "latency_ms": 2444,
+ "stop_reason": "max_tokens"
+}

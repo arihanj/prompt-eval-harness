@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":1,\"reason\":\"The task requires a single raw JSON object with is_deal, brand, budget_usd, deliverables, deadline, priority and red_flags, but the output is a markdown prose summary that is cut off mid-sentence, so it is unusable as the required format and has no red_flags list.\"}",
+ "input_tokens": 2249,
+ "output_tokens": 101,
+ "latency_ms": 1631,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"billing\", \"urgency\": \"medium\", \"summary\": \"Customer's card on file has expired and the app says Kettlebird Plus will lapse in 10 days. They ask how to update their payment details.\"}",
+ "input_tokens": 1195,
+ "output_tokens": 69,
+ "latency_ms": 889,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":4,\"reason\":\"Category and urgency match the expected answer and the summary is accurate, but at roughly 43 words it is within the 50-word limit, so the answer is correct and complete.  Correction: it meets all criteria, so it earns full marks.}\"}",
+ "input_tokens": 1682,
+ "output_tokens": 89,
+ "latency_ms": 1696,
+ "stop_reason": "end_turn"
+}

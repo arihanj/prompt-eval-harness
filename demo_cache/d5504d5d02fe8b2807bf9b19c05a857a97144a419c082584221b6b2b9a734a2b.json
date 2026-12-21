@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Saffron Street Kitchens, a London-based delivery service for South Asian meal kits\n- **Contact:** Imran Siddiqui, Marketing Lead\n- **Talent requested:** Nadia Okafor\n- **Deliverable:** Paid Instagram post (open to other ideas)\n- **Ask:** Nadia's rates for a paid post\n- **Budget:** Not stated; to be discussed after they see the rates\n- **Timing:** Email sent 17 Dec 2026, no deadline mentioned\n- **Status:** Initial inquiry only. No brief, timeline, usage rights, or exclusivity terms yet.\n\n**Is it worth prioritising?**\n\nIt's a reasonable lead but not urgent, for a few reasons:\n\n- **Positives:** It's a specific request for a named creator, which suggests genuine interest. The brand is local and clearly defined, and the category (South Asian food) may suit Nadia's audience, though I can't tell that from the email alone.\n- **Unknowns:** There's no budget, so it could be a low-paying opportunity. They haven't said what they actually want to create, and they're \"open to ideas,\" which can mean scope cre",
+ "input_tokens": 267,
+ "output_tokens": 400,
+ "latency_ms": 2449,
+ "stop_reason": "max_tokens"
+}

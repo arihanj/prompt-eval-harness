@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Issue type:** Billing / pricing complaint. The customer is upset about an unannounced $1 increase to their Plus subscription and is asking for an explanation.\n\n**Urgency:** Low to medium. No service is down, no data is lost, and no charge is disputed as an error. But the tone is angry, and the customer says they weren't notified, which could mean a notification gap if other subscribers were also affected. I'd rate it medium priority: reply within a business day, with a clear explanation of the change and whether notice was sent. Escalate to high if you see multiple similar tickets, since that would suggest a communication problem beyond this one account.",
+ "input_tokens": 73,
+ "output_tokens": 205,
+ "latency_ms": 2086,
+ "stop_reason": "end_turn"
+}

@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"account_access\", \"urgency\": \"high\", \"summary\": \"Customer's account is locked after too many failed login attempts, and the unlock link has expired. They run a home bakery, control their oven through the app, and have orders to bake today, so they need access restored urgently.\"}",
+ "input_tokens": 172,
+ "output_tokens": 88,
+ "latency_ms": 879,
+ "stop_reason": "end_turn"
+}

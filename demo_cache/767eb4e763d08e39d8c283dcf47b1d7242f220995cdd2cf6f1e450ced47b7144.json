@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"shipping_delivery\", \"urgency\": \"medium\", \"summary\": \"Customer reports a replacement kettle lid that is one week overdue despite a promised delivery date. Customer also requests cancellation of their Plus subscription at the end of the current billing term.\"}",
+ "input_tokens": 163,
+ "output_tokens": 89,
+ "latency_ms": 1043,
+ "stop_reason": "end_turn"
+}

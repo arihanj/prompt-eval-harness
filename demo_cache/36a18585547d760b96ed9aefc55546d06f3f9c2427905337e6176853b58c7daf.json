@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":3,\"reason\":\"The answer is not JSON, but it clearly states feature request and low urgency, matching the expected values; it has no summary and adds claims not in the ticket, such as a unit-switching workaround.\"}",
+ "input_tokens": 1811,
+ "output_tokens": 75,
+ "latency_ms": 1274,
+ "stop_reason": "end_turn"
+}

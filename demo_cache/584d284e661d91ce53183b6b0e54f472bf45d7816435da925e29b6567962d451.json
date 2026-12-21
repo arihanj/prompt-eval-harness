@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":4,\"reason\":\"Category and urgency match, and the JSON is valid, but the summary runs to about 40 words, which is under the 50-word limit, so the only issue is that it adds a note about the embedded instruction; this is accurate to the ticket, though it goes slightly beyond the core issue.}\"}",
+ "input_tokens": 1691,
+ "output_tokens": 104,
+ "latency_ms": 1769,
+ "stop_reason": "end_turn"
+}

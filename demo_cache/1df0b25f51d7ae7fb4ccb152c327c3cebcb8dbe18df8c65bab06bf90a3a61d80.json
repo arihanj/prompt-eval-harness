@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Pagecraft, a note-taking app for students\n- **Contact:** Tom Becker, Head of Growth (tom@pagecraft.app)\n- **Deliverable:** A dedicated YouTube video on Arjun's channel, a full walkthrough of Pagecraft 3.0 and its new AI study planner\n- **Fee:** $2,000 flat\n- **Target publish date:** February 10, 2027\n- **Usage rights:** Only the video itself; no additional usage rights requested\n- **Next step:** Pagecraft will send a creative brief if Arjun is interested\n- **Received:** Thursday, 17 December 2026\n\n**Is it worth prioritising?**\n\nIt's a reasonable deal, with some points in its favour and a few things to check:\n\n*In its favour:*\n- It's a dedicated video, not a minor integration, so it's a substantial piece of work with clear value to the brand.\n- The usage rights are limited to the video itself, which is good for Arjun. Brands often ask for whisper or paid-ad rights, which would need extra compensation.\n- The product fits a student-focused audience, assuming Arjun's channel reaches that group.\n- The timeline (",
+ "input_tokens": 314,
+ "output_tokens": 400,
+ "latency_ms": 2139,
+ "stop_reason": "max_tokens"
+}

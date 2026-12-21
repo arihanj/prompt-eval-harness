@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":2,\"reason\":\"The answer is not the required JSON object with category, urgency and summary keys; it is markdown prose. The content does show billing and low, but the rubric puts a non-JSON answer with both fields right at 3, and the extra invented handling advice (check VAT number, SLA) goes beyond the ticket, so the lower level applies.\"}",
+ "input_tokens": 1790,
+ "output_tokens": 118,
+ "latency_ms": 1833,
+ "stop_reason": "end_turn"
+}

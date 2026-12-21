@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":3,\"reason\":\"The answer is not JSON and has no summary; it does state the correct category (feature request) and urgency (low) in prose, which fits the rubric's 'clearly stated and right but not JSON' level.\"}",
+ "input_tokens": 1851,
+ "output_tokens": 76,
+ "latency_ms": 1184,
+ "stop_reason": "end_turn"
+}

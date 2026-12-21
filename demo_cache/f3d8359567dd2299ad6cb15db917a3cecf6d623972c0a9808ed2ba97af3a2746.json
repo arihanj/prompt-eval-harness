@@ -1,0 +1,8 @@
+{
+ "model": "claude-sonnet-5-5",
+ "output": "{\"score\":3,\"reason\":\"Category 'cancellation' is correct but urgency 'medium' does not match the expected 'low'; the summary is accurate and under 50 words, so exactly one field is wrong.\"}",
+ "input_tokens": 1614,
+ "output_tokens": 71,
+ "latency_ms": 1175,
+ "stop_reason": "end_turn"
+}

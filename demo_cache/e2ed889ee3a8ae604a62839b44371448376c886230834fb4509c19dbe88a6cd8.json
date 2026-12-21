@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"account_access\", \"urgency\": \"low\", \"summary\": \"Customer forgot their password and the password reset email never arrives, even after checking spam. They can still use the device's buttons but cannot view their saved schedules. They state the issue is not urgent.\"}",
+ "input_tokens": 178,
+ "output_tokens": 84,
+ "latency_ms": 3316,
+ "stop_reason": "end_turn"
+}

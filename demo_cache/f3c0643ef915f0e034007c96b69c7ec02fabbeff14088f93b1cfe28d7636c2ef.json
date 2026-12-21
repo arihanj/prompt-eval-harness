@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "{\"category\": \"technical_issue\", \"urgency\": \"medium\", \"summary\": \"The customer's Kettlebird scale reads about 15 grams heavy and remains inaccurate after recalibrating as the manual describes. They are using an older scale in the meantime.\"}",
+ "input_tokens": 1203,
+ "output_tokens": 85,
+ "latency_ms": 977,
+ "stop_reason": "end_turn"
+}

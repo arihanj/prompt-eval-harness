@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details**\n\n- **Brand:** Zentrix Audio\n- **Contact:** Rohit Kulkarni, Brand Manager (rohit.k@zentrixaudio.in)\n- **Client/talent:** Arjun Mehta\n- **Product:** Zentrix Pulse ANC earbuds (launch in January 2027)\n- **Deliverables:**\n  - One YouTube integration, 60–90 seconds, in one of Arjun's videos\n  - One Instagram story on launch day\n- **Budget:** INR 75,000, inclusive of GST\n- **Deadline:** Video must be live on or before 25 January 2027 (launch date)\n- **Usage rights:** Brand may use the integration clip on its website product page for 3 months\n- **Action requested:** Confirmation of Arjun's participation \"at the earliest\"\n\n**Is it worth prioritising?**\n\nProbably yes, with a few caveats:\n\n- **Pros:** The fee is solid for one integration plus a story. The brand is clearly organised, with a firm launch date and specific deliverables, which usually means a smoother process. The tech category fits most audiences well.\n- **Things to check:**\n  - **Usage rights:** Three months",
+ "input_tokens": 375,
+ "output_tokens": 400,
+ "latency_ms": 2283,
+ "stop_reason": "max_tokens"
+}

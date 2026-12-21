@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal summary**\n\n- **Brand:** Lumora Skincare\n- **Contact:** Priya Raman, Influencer Partnerships Lead (priya.raman@lumoraskin.com)\n- **Talent:** Maya Chen\n- **Product:** Barrier Repair Serum (January launch)\n- **Deliverables:**\n  - 1 Instagram Reel, 30 to 60 seconds, showing Maya's evening routine with the serum\n  - 3 Instagram Stories with a link sticker to the launch page\n- **Fee:** USD 3,500, paid within 30 days of content going live\n- **Deadline:** All content live by 15 January 2027\n- **Usage rights:** Lumora may repost the Reel organically on its own Instagram for 30 days. No paid ads, so no whitelisting or paid amplification.\n- **Other:** Product samples will be sent this week so Maya can test the serum before filming.\n\n**Is it worth prioritising?**\n\nProbably yes, with a few caveats:\n\n- **Pros:** The fee is clear and reasonable for 1 Reel plus 3 Stories. Payment terms are standard (net 30). The usage is limited and doesn't include paid ads",
+ "input_tokens": 461,
+ "output_tokens": 400,
+ "latency_ms": 2234,
+ "stop_reason": "max_tokens"
+}

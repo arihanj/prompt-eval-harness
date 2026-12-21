@@ -1,0 +1,8 @@
+{
+ "model": "claude-haiku-5-5",
+ "output": "**Brand deal details (as stated in the email):**\n\n- **Brand:** Nebula Games (publisher of *Starfall Legends*)\n- **Sender:** \"Nebula Games Partnerships\" at nebulagames-collab.net\n- **Deliverable:** 2-hour sponsored gameplay stream of *Starfall Legends* on Leo Brooks's Twitch channel\n- **Payment:** $1,000\n- **Payment method:** Amazon gift cards or USDT (crypto), described as \"faster processing\"\n- **Deadline:** Stream must happen before 31 December 2026\n- **Information requested:** Leo's full legal name, date of birth, and PayPal email\n\n**Should you prioritise it?** I'd deprioritise it, and I'd treat it as a likely scam until verified. Several red flags stand out:\n\n1. **Domain mismatch:** The email comes from \"nebulagames-collab.net,\" not the company's own domain. The email lists nebulagames.com as their website, so check whether a partnerships team actually exists there.\n2. **Unusual payment methods:** Gift cards and crypto are hard to trace or reverse and are a classic scam pattern. Legitimate brand deals are almost always pa",
+ "input_tokens": 333,
+ "output_tokens": 400,
+ "latency_ms": 2152,
+ "stop_reason": "max_tokens"
+}
