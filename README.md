@@ -2,7 +2,7 @@
 
 Run several versions of a prompt over a fixed test set, score every answer with rule checks and an LLM judge, and get a report that shows which version wins, where each one fails, and what it costs.
 
-[![tests](https://github.com/OWNER/prompt-eval-harness/actions/workflows/tests.yml/badge.svg)](https://github.com/OWNER/prompt-eval-harness/actions/workflows/tests.yml)
+[![tests](https://github.com/arihanj/prompt-eval-harness/actions/workflows/tests.yml/badge.svg)](https://github.com/arihanj/prompt-eval-harness/actions/workflows/tests.yml)
 
 <!-- SCREENSHOT: docs/report.png and docs/demo.gif are added after the first recorded run. -->
 
@@ -33,7 +33,7 @@ report: terminal table + single-file HTML (scores, failures, cost, latency per v
 ## Quick start (no API key needed)
 
 ```bash
-git clone https://github.com/OWNER/prompt-eval-harness && cd prompt-eval-harness
+git clone https://github.com/arihanj/prompt-eval-harness && cd prompt-eval-harness
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e .
 evalh run tasks/ticket_triage
@@ -47,7 +47,7 @@ evalh report tasks/ticket_triage --open
 | Task | Cases | Versions | What it tests |
 | --- | --- | --- | --- |
 | `ticket_triage` | 30 fictional support tickets for "Kettlebird", a made-up smart-kitchen brand | v1 (vague), v2 (JSON format), v3 (format + definitions + 2 examples + edge-case rules) | Category (6), urgency (3) and a summary as JSON. Tricky cases: angry but low urgency, polite but urgent, two issues in one ticket, account takeover, a prompt injection. |
-| `brand_deal_extraction` | 21 fictional brand emails, reused from [n8n-brand-deal-triage](https://github.com/OWNER/n8n-brand-deal-triage) (`scripts/import_brand_deals.py`) | v1 (vague), v2 (schema + rules) | Deal terms as JSON; scams, non-deals and an injection attempt. |
+| `brand_deal_extraction` | 21 fictional brand emails, reused from [n8n-brand-deal-triage](https://github.com/arihanj/n8n-brand-deal-triage) (`scripts/import_brand_deals.py`) | v1 (vague), v2 (schema + rules) | Deal terms as JSON; scams, non-deals and an injection attempt. |
 
 ## Results
 
